@@ -1,0 +1,100 @@
+// ================================================================
+// CART — session only (localStorage), not stored in DB
+// ================================================================
+let CART = [];
+
+function loadCart() {
+  try { CART = JSON.parse(localStorage.getItem('najda_cart') || '[]'); } catch(e) { CART = []; }
+  updateCartUI();
+}
+function saveCart() { localStorage.setItem('najda_cart', JSON.stringify(CART)); updateCartUI(); }
+
+function addToCartWithSize(productId, qty, size) {
+  qty = parseInt(qty) || 1;
+  const p = getProduct(productId); if (!p) return;
+  const itemId = size ? productId + '_' + size : productId;
+  const sizeLabel = size ? ` — Size ${size}` : '';
+  const existing = CART.find(i => i.id === itemId);
+  if (existing) { existing.qty = Math.min(99, existing.qty + qty); }
+  else { CART.push({ id: itemId, name: p.name + sizeLabel, emoji: p.emoji, price: getPriceLabel(p), priceNum: getPriceNum(p), qty, size }); }
+  saveCart();
+  showToast(p.name + (size ? ` (${size})` : '') + ' added to cart!', 'success');
+  openCart();
+}
+
+function addToCart(productId, qty) {
+  qty = parseInt(qty) || 1;
+  const existing = CART.find(i => i.id === productId);
+  if (existing) { existing.qty = Math.min(99, existing.qty + qty); }
+  else { const p = getProduct(productId); if (!p) return; CART.push({ id: productId, name: p.name, emoji: p.emoji, price: getPriceLabel(p), priceNum: getPriceNum(p), qty }); }
+  saveCart();
+  showToast(getProduct(productId)?.name + ' added to cart!', 'success');
+  openCart();
+}
+function removeFromCart(productId) { CART = CART.filter(i => i.id !== productId); saveCart(); renderCartItems(); }
+function updateCartQty(productId, delta) {
+  const item = CART.find(i => i.id === productId);
+  if (!item) return;
+  item.qty = Math.max(1, Math.min(99, item.qty + delta));
+  saveCart(); renderCartItems();
+}
+function getCartTotal() { return CART.reduce((sum, i) => sum + (i.priceNum * i.qty), 0); }
+function getCartCount() { return CART.reduce((sum, i) => sum + i.qty, 0); }
+
+function updateCartUI() {
+  const count = getCartCount();
+  const badge = document.getElementById('cart-badge');
+  const mobileCount = document.getElementById('mobile-cart-count');
+  if (badge) { badge.textContent = count; badge.classList.toggle('hidden', count === 0); }
+  if (mobileCount) mobileCount.textContent = count;
+}
+
+function openCart() {
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-drawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderCartItems();
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderCartItems() {
+  const list = document.getElementById('cart-items-list');
+  const footer = document.getElementById('cart-footer');
+  if (!list) return;
+  if (!CART.length) {
+    list.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty.</p><p style="margin-top:0.5rem;font-size:0.82rem">Add a product to get started.</p></div>';
+    if (footer) footer.style.display = 'none';
+    return;
+  }
+  list.innerHTML = CART.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${item.price}</div>
+        <div class="cart-item-controls">
+          <button class="ci-qty-btn" onclick="updateCartQty('${item.id}',-1)">−</button>
+          <span class="ci-qty">${item.qty}</span>
+          <button class="ci-qty-btn" onclick="updateCartQty('${item.id}',1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart('${item.id}')" title="Remove">✕</button>
+    </div>`).join('');
+  document.getElementById('cart-subtotal-val').textContent = fmtMoney(getCartTotal());
+  if (footer) footer.style.display = 'block';
+}
+
+function startCheckout() {
+  if (!CART.length) { showToast('Your cart is empty.', 'error'); return; }
+  closeCart();
+  const user = AUTH.getCurrentUser();
+  if (!user) {
+    authRedirectToCheckout = true;
+    document.getElementById('auth-checkout-banner').style.display = 'block';
+    showPage('auth'); switchAuthTab('login');
+  } else { showPage('checkout'); initCheckout(); }
+}

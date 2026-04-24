@@ -1,0 +1,97 @@
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+      <a class="nav-logo" onclick="showPage('home')">NAJ<span>DA</span></a>
+      <ul class="nav-links">
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('products')">Products</a></li>
+        <li><a onclick="showPage('about')">About</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <!-- Currency Selector -->
+        <div class="currency-select-wrap" id="currency-select-wrap">
+          <div class="currency-trigger" id="currency-trigger" onclick="toggleCurrencyDropdown()">
+            <span class="cur-flag" id="cur-flag">🇪🇬</span>
+            <span class="cur-code" id="cur-code">EGP</span>
+            <span class="cur-chevron">▼</span>
+          </div>
+          <div class="currency-dropdown" id="currency-dropdown">
+            <div class="cur-dropdown-header">Select Currency</div>
+            <button class="cur-option selected" id="cur-opt-egp" onclick="setCurrency('EGP');closeCurrencyDropdown()">
+              <span class="opt-flag">🇪🇬</span>
+              <div class="cur-option-info">
+                <div class="cur-option-code">EGP</div>
+                <div class="cur-option-name">Egyptian Pound</div>
+              </div>
+              <span class="cur-option-check">✓</span>
+            </button>
+            <button class="cur-option" id="cur-opt-usd" onclick="setCurrency('USD');closeCurrencyDropdown()">
+              <span class="opt-flag">🌍</span>
+              <div class="cur-option-info">
+                <div class="cur-option-code">USD</div>
+                <div class="cur-option-name">US Dollar — International</div>
+              </div>
+              <span class="cur-option-check">✓</span>
+            </button>
+          </div>
+        </div>
+        <!-- Cart Icon -->
+        <div class="cart-icon-wrap" onclick="openCart()" title="Shopping Cart">
+          <span style="font-size:1.2rem">🛒</span>
+          <div class="cart-badge hidden" id="cart-badge">0</div>
+        </div>
+        <!-- Account -->
+        <div class="nav-account-wrap" id="nav-account-wrap">
+          <button class="account-nav-item" onclick="toggleAccountDropdown()" id="account-nav-btn">
+            <span id="account-nav-icon">👤</span>
+            <span id="account-nav-label">Account</span>
+            <span style="font-size:0.65rem;opacity:0.6">▾</span>
+          </button>
+          <div class="account-dropdown" id="account-dropdown">
+            <div id="dd-logged-out">
+              <a onclick="goToAuth('login');closeDropdown()">🔑 Sign In</a>
+              <a onclick="goToAuth('signup');closeDropdown()">✨ Create Account</a>
+            </div>
+            <div id="dd-logged-in" style="display:none">
+              <a onclick="showPage('account');closeDropdown()">👤 My Account</a>
+              <a onclick="showPage('orders');closeDropdown()">📦 My Orders</a>
+              <div class="dropdown-divider"></div>
+              <a class="logout-link" onclick="logout();closeDropdown()">🚪 Sign Out</a>
+            </div>
+          </div>
+        </div>
+        <button class="nav-cta" onclick="showPage('products')">Shop Now</button>
+        <div class="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a onclick="showPage('home');toggleMenu()">Home</a>
+      <a onclick="showPage('products');toggleMenu()">Products</a>
+      <a onclick="showPage('about');toggleMenu()">About</a>
+      <a onclick="showPage('contact');toggleMenu()">Contact</a>
+      <a onclick="openCart();toggleMenu()">🛒 Cart (<span id="mobile-cart-count">0</span>)</a>
+      <a onclick="goToAuth('login');toggleMenu()" id="mobile-login-link">Sign In / Register</a>
+      <a onclick="showPage('account');toggleMenu()" id="mobile-account-link" style="display:none">My Account</a>
+      <a onclick="logout();toggleMenu()" id="mobile-logout-link" style="display:none;color:var(--danger)">Sign Out</a>
+    </div>
+
+    <!-- CART OVERLAY + DRAWER -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3>🛒 Your Cart</h3>
+        <button class="cart-close-btn" onclick="closeCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items-list"></div>
+      <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal-val">$0</strong>
+        </div>
+        <div class="cart-note">⚡ Products are currently available for preorder. Final price confirmed at shipment.</div>
+        <button class="cart-checkout-btn" onclick="startCheckout()">Proceed to Checkout →</button>
+        <button class="cart-continue-btn" onclick="closeCart()">Continue Shopping</button>
+      </div>
+    </div>

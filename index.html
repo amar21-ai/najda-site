@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NAJDA — Maritime Safety Wearables</title>
+    <meta
+      name="description"
+      content="NAJDA smart wearable safety devices designed for sea and water environments. GPS tracking, vital signs monitoring, and emergency response."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles (split by concern) -->
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/pages.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css" />
+
+    <!-- EmailJS CDN (init happens in /assets/js/email.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  </head>
+  <body>
+    <!-- Nav injected by main.js -->
+    <div id="nav-slot"></div>
+
+    <!-- All page fragments injected here by main.js -->
+    <main id="page-slot"></main>
+
+    <!-- Toast injected by main.js -->
+    <div id="toast-slot"></div>
+
+    <!-- Config first (defines window.NAJDA_CONFIG) -->
+    <script src="/config/config.js"></script>
+
+    <!-- Infrastructure -->
+    <script src="/assets/js/supabase.js"></script>
+    <script src="/assets/js/data-loader.js"></script>
+    <script src="/assets/js/fragment-loader.js"></script>
+    <script src="/assets/js/misc.js"></script>
+
+    <!-- Feature modules -->
+    <script src="/assets/js/currency.js"></script>
+    <script src="/assets/js/auth.js"></script>
+    <script src="/assets/js/account.js"></script>
+    <script src="/assets/js/cart.js"></script>
+    <script src="/assets/js/products.js"></script>
+    <script src="/assets/js/pdp.js"></script>
+    <script src="/assets/js/checkout.js"></script>
+    <script src="/assets/js/admin.js"></script>
+    <script src="/assets/js/contact.js"></script>
+    <script src="/assets/js/email.js"></script>
+    <script src="/assets/js/nav.js"></script>
+
+    <!-- Entry point — kicks off initApp() on DOMContentLoaded -->
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>

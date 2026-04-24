@@ -1,0 +1,46 @@
+{
+  "name": "NAJDA",
+  "fullName": "NAJDA Maritime Safety",
+  "tagline": "Every second matters. NAJDA turns data into rescue.",
+  "shortBlurb": "Smart maritime wearables that protect lives at sea. GPS tracking, vital monitoring, and instant emergency response — worn comfortably, trusted absolutely.",
+  "newsletter": {
+    "title": "Stay informed about launch dates:",
+    "placeholder": "your@email.com",
+    "cta": "Notify Me"
+  },
+  "footerColumns": [
+    {
+      "title": "Products",
+      "links": [
+        { "label": "NAJDA Smart Bracelet",   "action": "showProductDetail('bracelet')" },
+        { "label": "NAJDA Smart Life Jacket","action": "showProductDetail('jacket')" },
+        { "label": "Shop Now",               "action": "showPage('products')" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About NAJDA", "action": "showPage('about')"   },
+        { "label": "Contact Us",  "action": "showPage('contact')" },
+        { "label": "Press Kit",   "action": "showPage('home')"    },
+        { "label": "Careers",     "action": "showPage('home')"    }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        { "label": "Help Center",     "action": "showPage('contact')"  },
+        { "label": "Product FAQs",    "action": "showPage('products')" },
+        { "label": "Shipping Info",   "action": "showPage('home')"     },
+        { "label": "Returns Policy",  "action": "showPage('home')"     }
+      ]
+    }
+  ],
+  "legal": {
+    "copyright": "© 2025 NAJDA Maritime Safety. All rights reserved.",
+    "links": [
+      { "label": "Privacy Policy",  "href": "#" },
+      { "label": "Terms of Service","href": "#" }
+    ]
+  }
+}

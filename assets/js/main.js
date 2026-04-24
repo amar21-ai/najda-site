@@ -1,0 +1,48 @@
+// ================================================================
+// BOOTSTRAP — orchestrates the full app startup
+//   1. Inject nav + toast
+//   2. Inject all page fragments into <main id="page-slot">
+//   3. Fetch /data/*.json
+//   4. Initialize cart, auth-aware nav, currency selector
+//   5. Render product cards and show the home page
+// ================================================================
+async function initApp() {
+  try {
+    // 1. Shared components
+    await Promise.all([
+      injectHTML('#nav-slot',   '/components/nav.html'),
+      injectHTML('#toast-slot', '/components/toast.html'),
+    ]);
+
+    // 2. All page fragments (load all at once — they're small now
+    //    that media is extracted to /assets/images/)
+    await loadAllPages('#page-slot');
+
+    // 3. Data
+    await loadData();
+
+    // 4. Session state
+    loadCart();
+    updateNavAuth();
+    initCurrency();
+
+    // 5. Initial render
+    renderProducts('home-products', PRODUCTS);
+    renderProducts('all-products',  PRODUCTS);
+
+    // Show the home page (matches the old default)
+    showPage('home');
+  } catch (err) {
+    console.error('NAJDA init failed:', err);
+    const slot = document.getElementById('page-slot');
+    if (slot) {
+      slot.innerHTML = `<div style="padding:4rem 2rem;text-align:center;color:var(--muted)">
+        <h2 style="color:var(--white);margin-bottom:1rem">Could not load the site</h2>
+        <p>Make sure the site is served over HTTP (not opened as a file://).</p>
+        <p style="font-size:0.85rem;margin-top:1rem;opacity:.6">${err.message}</p>
+      </div>`;
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', initApp);

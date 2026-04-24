@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+.vscode/
+.idea/
+
+# One-shot refactor artifact (safe to regenerate via scripts/extract-media.js)
+scripts/_index.cleaned.html
+
+# Node (if you ever add npm tooling later)
+node_modules/
+npm-debug.log*
+package-lock.json

@@ -1,0 +1,25 @@
+{
+  "email": "contact.najda@gmail.com",
+  "phone": "+201032315689",
+  "address": {
+    "city": "October",
+    "region": "Sheikh Zayed",
+    "country": "Egypt"
+  },
+  "responseTime": "Within 24 hours",
+  "socials": {
+    "linkedin": "",
+    "twitter": "",
+    "instagram": "",
+    "youtube": ""
+  },
+  "subjects": [
+    "Preorder Inquiry",
+    "Product Question",
+    "Bulk / Fleet Order",
+    "Partnership",
+    "Press / Media",
+    "Other"
+  ],
+  "_note": "Set the real email before going live. Current contact.html has a Cloudflare-obfuscated email that was not decodable during the refactor."
+}
