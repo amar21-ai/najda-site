@@ -1,6 +1,9 @@
 {
   "name": "najda-site",
   "compatibility_date": "2026-04-25",
+  "build": {
+    "command": "node scripts/build-config.js"
+  },
   "assets": {
     "directory": "./",
     "html_handling": "none",
