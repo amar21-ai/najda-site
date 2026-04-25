@@ -36,7 +36,7 @@ function sendOrderConfirmationEmail(params) {
     shipping_address: params.shippingAddr,
     payment_method:   params.paymentMethod,
     from_name:        'NAJDA Maritime Safety',
-    reply_to:         'amarelsegaey34@gmail.com',
+    reply_to:         NAJDA_CONFIG.CONTACT_EMAIL,
   }).then(() => {
     console.log('Confirmation email sent to', params.toEmail);
   }).catch(err => {

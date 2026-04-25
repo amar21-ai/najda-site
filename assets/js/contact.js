@@ -29,7 +29,7 @@ async function submitContact(e) {
     formData.append('name', name); formData.append('email', email);
     formData.append('_subject','NAJDA Contact: '+subject);
     formData.append('message', message); formData.append('_captcha','false');
-    fetch('https://formsubmit.co/amarelsegaey34@gmail.com',{method:'POST',body:formData}).catch(()=>{});
+    fetch('https://formsubmit.co/' + encodeURIComponent(NAJDA_CONFIG.CONTACT_EMAIL),{method:'POST',body:formData}).catch(()=>{});
   } catch(err) { console.warn('Contact save error:', err); }
 
   document.getElementById('contact-form').style.display='none';

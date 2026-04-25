@@ -5,6 +5,7 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+.claude/
 
 # One-shot refactor artifact (safe to regenerate via scripts/extract-media.js)
 scripts/_index.cleaned.html
@@ -13,3 +14,8 @@ scripts/_index.cleaned.html
 node_modules/
 npm-debug.log*
 package-lock.json
+
+# Secrets and generated config (build-config.js writes config/config.js from .env)
+.env
+.env.local
+config/config.js
