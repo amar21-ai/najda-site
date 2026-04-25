@@ -13,3 +13,10 @@ scripts/_index.cleaned.html
 node_modules/
 npm-debug.log*
 package-lock.json
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
