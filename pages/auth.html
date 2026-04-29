@@ -45,6 +45,48 @@
             <button class="auth-guest-btn" onclick="continueAsGuest()">Continue as guest</button>
           </div>
 
+          <!-- FORGOT PASSWORD FORM -->
+          <div id="auth-forgot-form" style="display:none">
+            <div class="auth-form">
+              <p style="font-size:0.92rem;color:var(--text-body);line-height:1.55;margin-bottom:0.5rem">
+                Enter the email address on your NAJDA account. We'll send you a link to set a new password.
+              </p>
+              <div class="form-group">
+                <label>Email <span>*</span></label>
+                <input type="email" id="forgot-email" placeholder="you@example.com" />
+              </div>
+              <button class="submit-btn" onclick="doForgotPassword()" style="margin-top: 0.5rem">
+                <span id="forgot-btn-text">Send reset link</span>
+                <span id="forgot-spinner" class="spinner" style="display:none"></span>
+              </button>
+              <div style="text-align:center;font-size:0.85rem;color:var(--muted);margin-top:1rem;">
+                Remembered it? <span style="color:var(--amber);cursor:pointer;font-weight:500" onclick="backToLogin()">Back to sign in</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESET PASSWORD FORM (shown automatically after the user clicks
+               the recovery link in their email and lands back on the site) -->
+          <div id="auth-reset-form" style="display:none">
+            <div class="auth-form">
+              <p style="font-size:0.92rem;color:var(--text-body);line-height:1.55;margin-bottom:0.5rem">
+                Set a new password for your NAJDA account.
+              </p>
+              <div class="form-group">
+                <label>New password <span>*</span></label>
+                <input type="password" id="reset-password" placeholder="Min. 8 characters" />
+              </div>
+              <div class="form-group">
+                <label>Confirm new password <span>*</span></label>
+                <input type="password" id="reset-password2" placeholder="Repeat password" />
+              </div>
+              <button class="submit-btn" onclick="doResetPassword()" style="margin-top: 0.5rem">
+                <span id="reset-btn-text">Update password</span>
+                <span id="reset-spinner" class="spinner" style="display:none"></span>
+              </button>
+            </div>
+          </div>
+
           <!-- SIGNUP FORM -->
           <div id="auth-signup-form" style="display:none">
             <div class="auth-form">

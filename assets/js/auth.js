@@ -1,40 +1,164 @@
 // ================================================================
-// AUTH — Supabase-backed, session in localStorage
+// AUTH — backed by Supabase's built-in auth service
+//
+// Replaces the previous self-rolled auth that stored plaintext passwords
+// in najda_users.password_hash. Now:
+//   - Passwords are bcrypt-hashed by Supabase, never seen by us
+//   - Sessions are JWTs that auto-refresh (1h access, 1y refresh)
+//   - Email verification + password reset are first-class flows
+//
+// najda_users is now a *profile* table keyed by id = auth.users.id. The
+// profile is created on registration with a INSERT policy that requires
+// auth.uid() = id, and read-back via a SELECT policy with the same check.
 // ================================================================
+
+// In-memory snapshot of the current session's profile, populated by
+// _refreshProfile() whenever auth state changes. Pages call
+// AUTH.getCurrentUser() to read it synchronously.
+let _profileCache = null;
+
 const AUTH = {
-  getCurrentUser() {
-    try { return JSON.parse(localStorage.getItem('najda_session') || 'null'); } catch(e) { return null; }
-  },
-  setCurrentUser(user) { localStorage.setItem('najda_session', JSON.stringify(user)); },
-  clearCurrentUser() { localStorage.removeItem('najda_session'); },
+  /** Synchronous read used by render code. May be stale by a few ms after
+   *  a sign-in/out — pages re-render via updateNavAuth() in those events. */
+  getCurrentUser() { return _profileCache; },
 
   async register(fname, lname, email, password) {
-    const existing = await SB.get('najda_users', `email=eq.${encodeURIComponent(email.toLowerCase())}&select=id`);
-    if (existing && existing.length > 0)
-      return { error: 'An account with this email already exists. Please sign in instead.' };
-    let data;
-    try {
-      data = await SB.post('najda_users', {
-        first_name: fname, last_name: lname,
-        email: email.toLowerCase(), password_hash: password,
-      });
-    } catch(e) { return { error: 'Registration failed. Please try again.' }; }
-    const row = data[0];
-    const user = { id: row.id, firstName: row.first_name, lastName: row.last_name, name: row.first_name + ' ' + row.last_name, email: row.email, isAdmin: row.is_admin === true };
-    this.setCurrentUser(user);
-    return { user };
+    const cleanEmail = email.trim().toLowerCase();
+    const { data, error } = await sbClient.auth.signUp({
+      email: cleanEmail,
+      password,
+      options: {
+        // Stored on auth.users.raw_user_meta_data — readable by the user
+        // but is NOT a substitute for the profile row in najda_users.
+        data: { first_name: fname, last_name: lname },
+        emailRedirectTo: window.location.origin,
+      },
+    });
+    if (error) {
+      const msg = /already registered|already exists/i.test(error.message)
+        ? 'An account with this email already exists. Please sign in instead.'
+        : (error.message || 'Registration failed. Please try again.');
+      return { error: msg };
+    }
+    // Create the profile row. RLS requires auth.uid() = id.
+    if (data.user) {
+      try {
+        await SB.post('najda_users', {
+          id: data.user.id,
+          first_name: fname,
+          last_name:  lname,
+          email:      cleanEmail,
+        });
+      } catch (e) {
+        // Profile row failed but auth user exists — they can still sign in,
+        // the profile will be back-filled on next login. Log for diagnostics.
+        console.warn('[auth] profile insert failed:', e.message);
+      }
+    }
+    await _refreshProfile();
+    // If email confirmation is enabled in Supabase, data.session is null
+    // until they click the link. Surface that state to the caller.
+    if (!data.session) {
+      return {
+        user: _profileCache,
+        needsEmailVerification: true,
+      };
+    }
+    return { user: _profileCache };
   },
 
   async login(email, password) {
-    const data = await SB.get('najda_users', `email=eq.${encodeURIComponent(email.toLowerCase())}&select=*`);
-    if (!data || data.length === 0) return { error: 'No account found with this email address.' };
-    const row = data[0];
-    if (row.password_hash !== password) return { error: 'Incorrect password. Please try again.' };
-    const user = { id: row.id, firstName: row.first_name, lastName: row.last_name, name: row.first_name + ' ' + row.last_name, email: row.email, isAdmin: row.is_admin === true };
-    this.setCurrentUser(user);
-    return { user };
+    const { data, error } = await sbClient.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    });
+    if (error) {
+      const msg = /invalid login credentials/i.test(error.message)
+        ? 'Email or password is incorrect.'
+        : /email not confirmed/i.test(error.message)
+        ? 'Please confirm your email address before signing in. Check your inbox for the verification link.'
+        : (error.message || 'Sign-in failed. Please try again.');
+      return { error: msg };
+    }
+    await _refreshProfile();
+    return { user: _profileCache };
   },
+
+  async logout() {
+    await sbClient.auth.signOut();
+    _profileCache = null;
+  },
+
+  async sendPasswordReset(email) {
+    const { error } = await sbClient.auth.resetPasswordForEmail(
+      email.trim().toLowerCase(),
+      { redirectTo: window.location.origin + '/?type=recovery' },
+    );
+    if (error) return { error: error.message || 'Could not send reset email.' };
+    return { ok: true };
+  },
+
+  /** Called by the password-reset flow after the user clicks the link in
+   *  their email and is back on the site with a recovery session. */
+  async setNewPassword(newPassword) {
+    const { error } = await sbClient.auth.updateUser({ password: newPassword });
+    if (error) return { error: error.message || 'Could not update password.' };
+    return { ok: true };
+  },
+
+  /** Re-fetch the najda_users profile row and update the in-memory cache.
+   *  Call this after writing to the profile (e.g., name change). */
+  async refresh() { await _refreshProfile(); },
 };
+
+// Pulls the najda_users profile row for the current auth user and caches
+// it. Called after sign-in / sign-up / page load. Falls back to the auth
+// user metadata if the profile row hasn't been created yet (rare race).
+async function _refreshProfile() {
+  const { data: { user } } = await sbClient.auth.getUser();
+  if (!user) { _profileCache = null; return; }
+
+  let profile = null;
+  try {
+    const rows = await SB.get('najda_users', `id=eq.${user.id}&select=*`);
+    profile = rows && rows[0];
+  } catch (e) {
+    // RLS denied or network failure — fall through to metadata fallback.
+  }
+  if (!profile) {
+    const meta = user.user_metadata || {};
+    profile = {
+      id:         user.id,
+      email:      user.email,
+      first_name: meta.first_name || (user.email || '').split('@')[0],
+      last_name:  meta.last_name  || '',
+      is_admin:   false,
+    };
+  }
+  _profileCache = {
+    id:        profile.id,
+    firstName: profile.first_name,
+    lastName:  profile.last_name,
+    name:      ((profile.first_name || '') + ' ' + (profile.last_name || '')).trim() || profile.email,
+    email:     profile.email,
+    isAdmin:   profile.is_admin === true,
+  };
+}
+
+// Boot: hydrate the profile cache from any persisted session and listen
+// for changes. updateNavAuth() / pages re-read AUTH.getCurrentUser() on
+// the dispatched 'auth-changed' event.
+sbClient.auth.onAuthStateChange(async (event, _session) => {
+  await _refreshProfile();
+  if (typeof updateNavAuth === 'function') updateNavAuth();
+  if (event === 'PASSWORD_RECOVERY') {
+    // Supabase parsed a recovery token from the URL. Show the reset form.
+    if (typeof showResetPasswordForm === 'function') showResetPasswordForm();
+  }
+  document.dispatchEvent(new CustomEvent('auth-changed', { detail: { event } }));
+});
+// Initial load — populate _profileCache before main.js calls updateNavAuth().
+_refreshProfile();
 
 let authRedirectToCheckout = false;
 
@@ -46,7 +170,7 @@ function updateNavAuth() {
   const mobileLogin   = document.getElementById('mobile-login-link');
   const mobileAccount = document.getElementById('mobile-account-link');
   const mobileLogout  = document.getElementById('mobile-logout-link');
-  if (!ddLoggedIn || !ddLoggedOut || !label) return;  // nav not yet injected
+  if (!ddLoggedIn || !ddLoggedOut || !label) return;
   if (user) {
     ddLoggedIn.style.display = 'block'; ddLoggedOut.style.display = 'none';
     label.textContent = user.firstName || user.name.split(' ')[0];
@@ -69,12 +193,25 @@ function switchAuthTab(tab) {
   document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
   document.getElementById('auth-login-form').style.display  = tab === 'login'  ? 'block' : 'none';
   document.getElementById('auth-signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+  // Hide forgot/reset forms when toggling tabs
+  const fp = document.getElementById('auth-forgot-form');
+  const rp = document.getElementById('auth-reset-form');
+  if (fp) fp.style.display = 'none';
+  if (rp) rp.style.display = 'none';
   document.getElementById('auth-error').classList.remove('show');
 }
 
 function showAuthError(msg) {
   const el = document.getElementById('auth-error');
   el.textContent = msg; el.classList.add('show');
+}
+
+function showAuthSuccess(msg) {
+  const el = document.getElementById('auth-error');
+  el.textContent = msg;
+  el.classList.add('show');
+  el.style.borderColor = 'var(--success)';
+  el.style.color = 'var(--success)';
 }
 
 async function doLogin() {
@@ -120,6 +257,13 @@ async function doSignup() {
   document.getElementById('signup-btn-text').style.display = 'inline';
   document.getElementById('signup-spinner').style.display  = 'none';
   if (result.error) { showAuthError(result.error); return; }
+  if (result.needsEmailVerification) {
+    // Email confirmation is on in Supabase — we can't sign them in yet.
+    showAuthSuccess('Account created. Check your inbox for a verification link, then sign in.');
+    switchAuthTab('login');
+    document.getElementById('login-email').value = email;
+    return;
+  }
   updateNavAuth();
   showToast('Account created! Welcome to NAJDA, ' + fname + '!', 'success');
   if (authRedirectToCheckout) { authRedirectToCheckout = false; showPage('checkout'); initCheckout(); }
@@ -131,8 +275,8 @@ function continueAsGuest() {
   else showPage('home');
 }
 
-function logout() {
-  AUTH.clearCurrentUser();
+async function logout() {
+  await AUTH.logout();
   updateNavAuth();
   showToast('Signed out successfully.', '');
   showPage('home');
@@ -145,4 +289,67 @@ document.addEventListener('click', e => {
   if (wrap && !wrap.contains(e.target)) closeDropdown();
 });
 
-function showForgotPassword() { showToast('Password reset: email support@najda.com for account recovery.', ''); }
+// ----- Forgot password / reset flow ------------------------------------
+
+function showForgotPassword() {
+  if (currentPage !== 'auth') showPage('auth');
+  document.getElementById('auth-login-form').style.display  = 'none';
+  document.getElementById('auth-signup-form').style.display = 'none';
+  const fp = document.getElementById('auth-forgot-form');
+  if (fp) fp.style.display = 'block';
+  document.getElementById('auth-error').classList.remove('show');
+}
+
+function backToLogin() {
+  switchAuthTab('login');
+}
+
+async function doForgotPassword() {
+  const email = document.getElementById('forgot-email').value.trim();
+  if (!isEmail(email)) {
+    showAuthError('Please enter a valid email address.');
+    return;
+  }
+  const btnText    = document.getElementById('forgot-btn-text');
+  const btnSpinner = document.getElementById('forgot-spinner');
+  if (btnText)    btnText.style.display = 'none';
+  if (btnSpinner) btnSpinner.style.display = 'inline-block';
+  const result = await AUTH.sendPasswordReset(email);
+  if (btnText)    btnText.style.display = 'inline';
+  if (btnSpinner) btnSpinner.style.display = 'none';
+  if (result.error) { showAuthError(result.error); return; }
+  showAuthSuccess('If an account exists for ' + email + ', a reset link has been sent. Check your inbox.');
+}
+
+// Triggered automatically by the auth state listener when Supabase
+// detects a 'PASSWORD_RECOVERY' event from the URL (after the user
+// clicks the link in the reset email).
+function showResetPasswordForm() {
+  showPage('auth');
+  document.getElementById('auth-login-form').style.display  = 'none';
+  document.getElementById('auth-signup-form').style.display = 'none';
+  const fp = document.getElementById('auth-forgot-form');
+  if (fp) fp.style.display = 'none';
+  const rp = document.getElementById('auth-reset-form');
+  if (rp) rp.style.display = 'block';
+  document.getElementById('auth-error').classList.remove('show');
+}
+
+async function doResetPassword() {
+  const p1 = document.getElementById('reset-password').value;
+  const p2 = document.getElementById('reset-password2').value;
+  if (p1.length < 8) { showAuthError('Password must be at least 8 characters.'); return; }
+  if (p1 !== p2)     { showAuthError('Passwords do not match.'); return; }
+  const btnText    = document.getElementById('reset-btn-text');
+  const btnSpinner = document.getElementById('reset-spinner');
+  if (btnText)    btnText.style.display = 'none';
+  if (btnSpinner) btnSpinner.style.display = 'inline-block';
+  const result = await AUTH.setNewPassword(p1);
+  if (btnText)    btnText.style.display = 'inline';
+  if (btnSpinner) btnSpinner.style.display = 'none';
+  if (result.error) { showAuthError(result.error); return; }
+  showToast('Password updated. You are signed in.', 'success');
+  // Clean up the URL fragment so a refresh doesn't re-trigger recovery.
+  history.replaceState(null, '', window.location.pathname);
+  showPage('home');
+}

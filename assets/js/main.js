@@ -21,8 +21,14 @@ async function initApp() {
     // 3. Data
     await loadData();
 
-    // 4. Session state
+    // 4. Session state.
+    //    Supabase Auth client (in supabase.js) detects any persisted JWT
+    //    and any password-recovery / email-verify URL params on its own.
+    //    AUTH._refreshProfile fires from the auth state listener — we
+    //    wait one tick so the cache is populated before updateNavAuth().
     loadCart();
+    await new Promise(r => setTimeout(r, 0));
+    if (typeof AUTH !== 'undefined' && AUTH.refresh) await AUTH.refresh();
     updateNavAuth();
     initCurrency();
 

@@ -64,10 +64,12 @@ async function saveAccountSettings() {
   const parts = nameVal.split(' ');
   const fname = parts[0], lname = parts.slice(1).join(' ') || parts[0];
   try {
-    await SB.patch('najda_users', `id=eq.${user.id}`, { first_name: fname, last_name: lname, updated_at: new Date().toISOString() });
-    user.firstName = fname; user.lastName = lname; user.name = nameVal;
-    AUTH.setCurrentUser(user);
+    await SB.patch('najda_users', `id=eq.${user.id}`, {
+      first_name: fname, last_name: lname, updated_at: new Date().toISOString(),
+    });
+    await AUTH.refresh();
     updateNavAuth();
+    renderAccountPage();
     showToast('Account settings saved!', 'success');
   } catch(e) {
     showToast('Could not save settings. Please try again.', 'error');
