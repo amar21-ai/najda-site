@@ -112,10 +112,17 @@ const AUTH = {
 };
 
 // Pulls the najda_users profile row for the current auth user and caches
-// it. Called after sign-in / sign-up / page load. Falls back to the auth
-// user metadata if the profile row hasn't been created yet (rare race).
+// it. Called after sign-in / sign-up / page load.
+//
+// IMPORTANT: when email-confirm is enabled, signUp() creates the auth.users
+// row but the user has no session yet, so they can't satisfy our
+// "auth.uid() = id" RLS policy to insert their najda_users row. We
+// therefore backfill the profile row HERE — on first sign-in after
+// verification — when the user has a valid JWT. Without this backfill,
+// orders.user_id has no matching najda_users.id and the FK insert fails.
 async function _refreshProfile() {
-  const { data: { user } } = await sbClient.auth.getUser();
+  const sessRes = await sbClient.auth.getUser();
+  const user = sessRes?.data?.user;
   if (!user) { _profileCache = null; return; }
 
   let profile = null;
@@ -123,18 +130,40 @@ async function _refreshProfile() {
     const rows = await SB.get('najda_users', `id=eq.${user.id}&select=*`);
     profile = rows && rows[0];
   } catch (e) {
-    // RLS denied or network failure — fall through to metadata fallback.
+    // Read failed — log and fall through to the backfill / metadata path.
+    console.warn('[auth] profile read failed:', e.message);
   }
+
+  // Backfill the profile row if it doesn't exist. Now that we have a
+  // session, the RLS policy "users can insert their own profile" will
+  // accept the insert (auth.uid() = id).
   if (!profile) {
     const meta = user.user_metadata || {};
-    profile = {
-      id:         user.id,
-      email:      user.email,
-      first_name: meta.first_name || (user.email || '').split('@')[0],
-      last_name:  meta.last_name  || '',
-      is_admin:   false,
-    };
+    const fname = meta.first_name || '';
+    const lname = meta.last_name  || '';
+    try {
+      const inserted = await SB.post('najda_users', {
+        id:         user.id,
+        email:      user.email,
+        first_name: fname,
+        last_name:  lname,
+      });
+      profile = inserted && inserted[0];
+    } catch (e) {
+      // Insert failed (possibly RLS race or duplicate). Use metadata-only
+      // fallback so the UI still works; orders may still fail until the
+      // row exists in najda_users.
+      console.warn('[auth] profile backfill failed:', e.message);
+      profile = {
+        id:         user.id,
+        email:      user.email,
+        first_name: fname || (user.email || '').split('@')[0],
+        last_name:  lname,
+        is_admin:   false,
+      };
+    }
   }
+
   _profileCache = {
     id:        profile.id,
     firstName: profile.first_name,
@@ -148,14 +177,48 @@ async function _refreshProfile() {
 // Boot: hydrate the profile cache from any persisted session and listen
 // for changes. updateNavAuth() / pages re-read AUTH.getCurrentUser() on
 // the dispatched 'auth-changed' event.
-sbClient.auth.onAuthStateChange(async (event, _session) => {
-  await _refreshProfile();
-  if (typeof updateNavAuth === 'function') updateNavAuth();
-  if (event === 'PASSWORD_RECOVERY') {
-    // Supabase parsed a recovery token from the URL. Show the reset form.
+
+// Detect fresh sign-ups arriving via email verify. When the user clicks
+// the Supabase "Confirm Sign Up" link, the browser lands here with a
+// hash fragment like `#access_token=...&refresh_token=...&type=signup`,
+// which the supabase-js client (detectSessionInUrl) auto-consumes and
+// fires SIGNED_IN. We detect that signup-arrival case and:
+//   - clear the URL fragment so a page refresh doesn't re-trigger
+//   - show a welcome toast and route them to home
+const _signupArrivalDetected = (() => {
+  const h = window.location.hash || '';
+  return h.includes('access_token=') && (h.includes('type=signup') || h.includes('type=email_change'));
+})();
+
+sbClient.auth.onAuthStateChange(async (event, session) => {
+  // SIGNED_OUT: clear synchronously so the nav flips immediately. Calling
+  // _refreshProfile() here would race against signOut's internal cleanup
+  // and could re-fetch a stale user, leaving the nav stuck on the old
+  // identity until a manual page refresh.
+  if (event === 'SIGNED_OUT') {
+    _profileCache = null;
+  } else if (event === 'PASSWORD_RECOVERY') {
+    // Supabase parsed a recovery token from the URL. Don't refresh the
+    // profile (the recovery session has limited scope); just show the
+    // reset form.
     if (typeof showResetPasswordForm === 'function') showResetPasswordForm();
+  } else {
+    // SIGNED_IN, TOKEN_REFRESHED, USER_UPDATED, INITIAL_SESSION → re-pull
+    // the profile from najda_users (and backfill it if missing).
+    await _refreshProfile();
   }
+
+  if (typeof updateNavAuth === 'function') updateNavAuth();
   document.dispatchEvent(new CustomEvent('auth-changed', { detail: { event } }));
+
+  // Special-case the just-verified signup landing.
+  if (event === 'SIGNED_IN' && _signupArrivalDetected && _profileCache) {
+    history.replaceState(null, '', window.location.pathname);
+    if (typeof showToast === 'function') {
+      showToast('Email verified. Welcome to NAJDA, ' + (_profileCache.firstName || '') + '!', 'success');
+    }
+    if (typeof showPage === 'function') showPage('home');
+  }
 });
 // Initial load — populate _profileCache before main.js calls updateNavAuth().
 _refreshProfile();
@@ -193,12 +256,16 @@ function switchAuthTab(tab) {
   document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
   document.getElementById('auth-login-form').style.display  = tab === 'login'  ? 'block' : 'none';
   document.getElementById('auth-signup-form').style.display = tab === 'signup' ? 'block' : 'none';
-  // Hide forgot/reset forms when toggling tabs
+  // Hide forgot/reset/verify cards when toggling tabs
   const fp = document.getElementById('auth-forgot-form');
   const rp = document.getElementById('auth-reset-form');
+  const vc = document.getElementById('auth-verify-card');
   if (fp) fp.style.display = 'none';
   if (rp) rp.style.display = 'none';
+  if (vc) vc.style.display = 'none';
   document.getElementById('auth-error').classList.remove('show');
+  document.getElementById('auth-error').style.borderColor = '';
+  document.getElementById('auth-error').style.color = '';
 }
 
 function showAuthError(msg) {
@@ -251,23 +318,91 @@ async function doSignup() {
   if (pass !== pass2) { p2el.classList.add('error'); p2err.classList.add('show'); valid=false; }
   else { p2el.classList.remove('error'); p2err.classList.remove('show'); }
   if (!valid) return;
-  document.getElementById('signup-btn-text').style.display = 'none';
-  document.getElementById('signup-spinner').style.display  = 'inline-block';
-  const result = await AUTH.register(fname, lname, email, pass);
-  document.getElementById('signup-btn-text').style.display = 'inline';
-  document.getElementById('signup-spinner').style.display  = 'none';
-  if (result.error) { showAuthError(result.error); return; }
-  if (result.needsEmailVerification) {
-    // Email confirmation is on in Supabase — we can't sign them in yet.
-    showAuthSuccess('Account created. Check your inbox for a verification link, then sign in.');
-    switchAuthTab('login');
-    document.getElementById('login-email').value = email;
+
+  const setBusy = (busy) => {
+    document.getElementById('signup-btn-text').style.display = busy ? 'none' : 'inline';
+    document.getElementById('signup-spinner').style.display  = busy ? 'inline-block' : 'none';
+  };
+
+  setBusy(true);
+  let result;
+  try {
+    result = await AUTH.register(fname, lname, email, pass);
+  } catch (err) {
+    // Defensive — register() shouldn't normally throw, but if anything
+    // does (network blip, library bug), unblock the UI so the user can
+    // retry instead of staring at a frozen spinner.
+    console.error('[auth] doSignup unexpected error:', err);
+    setBusy(false);
+    showAuthError('Something went wrong. Please check your connection and try again.');
     return;
   }
+  setBusy(false);
+
+  if (result.error) { showAuthError(result.error); return; }
+
+  if (result.needsEmailVerification) {
+    // Email confirmation is on in Supabase. Replace the form with a
+    // dedicated success card so the user knows exactly what just
+    // happened and what to do next. Auto-tab-switch dropped — it
+    // confused users by hiding the success message under the login form.
+    showSignupVerifyCard(email);
+    return;
+  }
+
   updateNavAuth();
   showToast('Account created! Welcome to NAJDA, ' + fname + '!', 'success');
   if (authRedirectToCheckout) { authRedirectToCheckout = false; showPage('checkout'); initCheckout(); }
   else showPage('home');
+}
+
+function showSignupVerifyCard(email) {
+  // Hide both forms, render a check-your-email card in the auth-card area.
+  document.getElementById('auth-login-form').style.display  = 'none';
+  document.getElementById('auth-signup-form').style.display = 'none';
+  const fp = document.getElementById('auth-forgot-form'); if (fp) fp.style.display = 'none';
+  const rp = document.getElementById('auth-reset-form');  if (rp) rp.style.display = 'none';
+  document.getElementById('auth-error').classList.remove('show');
+
+  // Use the existing success card slot if it exists, otherwise inject one.
+  let card = document.getElementById('auth-verify-card');
+  if (!card) {
+    card = document.createElement('div');
+    card.id = 'auth-verify-card';
+    card.style.cssText = 'padding:1.25rem 0; text-align:center;';
+    document.querySelector('.auth-card').appendChild(card);
+  }
+  card.style.display = 'block';
+  card.innerHTML = `
+    <div style="margin: 0 auto 1.25rem; width:48px; height:48px; border-radius:50%;
+                background: var(--navy-deep); border: 1px solid var(--border-amber);
+                display:flex; align-items:center; justify-content:center; color: var(--amber);">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+           stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+    </div>
+    <h3 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+               color: var(--white); letter-spacing: -0.01em; margin-bottom: 0.75rem;">
+      Check your inbox
+    </h3>
+    <p style="font-size: 0.95rem; color: var(--text-body); line-height: 1.55;
+              max-width: 38ch; margin: 0 auto 1.25rem;">
+      We've sent a verification link to <strong style="color: var(--white)">${esc(email)}</strong>.
+      Click the link in that email to activate your account, then come back here to sign in.
+    </p>
+    <p style="font-size: 0.8rem; color: var(--muted); line-height: 1.55; max-width: 38ch; margin: 0 auto 1.5rem;">
+      Didn't receive it? Check your spam folder, or the email address you entered. The link expires in 24 hours.
+    </p>
+    <button class="auth-guest-btn" onclick="hideSignupVerifyCard();switchAuthTab('login');document.getElementById('login-email').value='${esc(email)}';">
+      Back to sign in
+    </button>
+  `;
+}
+function hideSignupVerifyCard() {
+  const card = document.getElementById('auth-verify-card');
+  if (card) card.style.display = 'none';
 }
 
 function continueAsGuest() {
@@ -277,6 +412,14 @@ function continueAsGuest() {
 
 async function logout() {
   await AUTH.logout();
+  // Clear the cart on sign-out — the cart should not persist across
+  // sessions on a shared device. (Standard e-commerce trades this off
+  // either way; we're choosing privacy/clarity over guest-cart resume.)
+  if (typeof CART !== 'undefined' && typeof saveCart === 'function') {
+    CART = [];
+    saveCart();
+    if (typeof renderCartItems === 'function') renderCartItems();
+  }
   updateNavAuth();
   showToast('Signed out successfully.', '');
   showPage('home');
