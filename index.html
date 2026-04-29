@@ -22,15 +22,25 @@
       rel="stylesheet"
     />
 
-    <!-- Styles (split by concern) -->
-    <link rel="stylesheet" href="/assets/css/base.css" />
-    <link rel="stylesheet" href="/assets/css/layout.css" />
-    <link rel="stylesheet" href="/assets/css/components.css" />
-    <link rel="stylesheet" href="/assets/css/pages.css" />
-    <link rel="stylesheet" href="/assets/css/responsive.css" />
+    <!-- Styles (split by concern) — ?v= cache-busts edits between deploys -->
+    <link rel="stylesheet" href="/assets/css/base.css?v=20260429k" />
+    <link rel="stylesheet" href="/assets/css/layout.css?v=20260429k" />
+    <link rel="stylesheet" href="/assets/css/components.css?v=20260429k" />
+    <link rel="stylesheet" href="/assets/css/pages.css?v=20260429k" />
+    <link rel="stylesheet" href="/assets/css/responsive.css?v=20260429k" />
 
     <!-- EmailJS CDN (init happens in /assets/js/email.js) -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- Three.js import map — used by /assets/js/bracelet-viewer.js for the 3D hero -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three":          "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/":  "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
   </head>
   <body>
     <!-- Live telemetry ticker (brand made literal — see motion.md §3.4) -->
@@ -46,30 +56,30 @@
     <div id="toast-slot"></div>
 
     <!-- Config first (defines window.NAJDA_CONFIG) -->
-    <script src="/config/config.js"></script>
+    <script src="/config/config.js?v=20260429k"></script>
 
     <!-- Infrastructure -->
-    <script src="/assets/js/supabase.js"></script>
-    <script src="/assets/js/data-loader.js"></script>
-    <script src="/assets/js/fragment-loader.js"></script>
-    <script src="/assets/js/misc.js"></script>
+    <script src="/assets/js/supabase.js?v=20260429k"></script>
+    <script src="/assets/js/data-loader.js?v=20260429k"></script>
+    <script src="/assets/js/fragment-loader.js?v=20260429k"></script>
+    <script src="/assets/js/misc.js?v=20260429k"></script>
 
     <!-- Feature modules -->
-    <script src="/assets/js/currency.js"></script>
-    <script src="/assets/js/auth.js"></script>
-    <script src="/assets/js/account.js"></script>
-    <script src="/assets/js/cart.js"></script>
-    <script src="/assets/js/products.js"></script>
-    <script src="/assets/js/pdp.js"></script>
-    <script src="/assets/js/checkout.js"></script>
-    <script src="/assets/js/admin.js"></script>
-    <script src="/assets/js/contact.js"></script>
-    <script src="/assets/js/email.js"></script>
-    <script src="/assets/js/nav.js"></script>
-    <script src="/assets/js/ticker.js"></script>
-    <script src="/assets/js/reveal.js"></script>
+    <script src="/assets/js/currency.js?v=20260429k"></script>
+    <script src="/assets/js/auth.js?v=20260429k"></script>
+    <script src="/assets/js/account.js?v=20260429k"></script>
+    <script src="/assets/js/cart.js?v=20260429k"></script>
+    <script src="/assets/js/products.js?v=20260429k"></script>
+    <script src="/assets/js/pdp.js?v=20260429k"></script>
+    <script src="/assets/js/checkout.js?v=20260429k"></script>
+    <script src="/assets/js/admin.js?v=20260429k"></script>
+    <script src="/assets/js/contact.js?v=20260429k"></script>
+    <script src="/assets/js/email.js?v=20260429k"></script>
+    <script src="/assets/js/nav.js?v=20260429k"></script>
+    <script src="/assets/js/ticker.js?v=20260429k"></script>
+    <script src="/assets/js/reveal.js?v=20260429k"></script>
 
     <!-- Entry point — kicks off initApp() on DOMContentLoaded -->
-    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/main.js?v=20260429k"></script>
   </body>
 </html>

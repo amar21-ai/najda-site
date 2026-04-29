@@ -2,7 +2,10 @@
 // FRAGMENT LOADER — injects /components and /pages HTML into the DOM
 // ================================================================
 async function _fetchText(url) {
-  const res = await fetch(url);
+  // Append a version stamp so browsers can't return a stale cached fragment
+  const sep = url.includes('?') ? '&' : '?';
+  const versioned = `${url}${sep}v=20260429k`;
+  const res = await fetch(versioned);
   if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
   return res.text();
 }

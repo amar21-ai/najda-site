@@ -3,11 +3,12 @@
     "id": "bracelet",
     "name": "NAJDA Smart Bracelet",
     "emoji": null,
-    "cardImage": "/assets/images/products/bracelet-hero.jpg",
+    "cardImage": "/assets/images/products/bracelet-perspective-wide.png",
     "media": [
-      { "type": "image", "src": "/assets/images/products/bracelet-hero.jpg",     "alt": "NAJDA Smart Bracelet — hero" },
-      { "type": "image", "src": "/assets/images/products/bracelet-features.jpg", "alt": "NAJDA Smart Bracelet — features" },
-      { "type": "image", "src": "/assets/images/products/bracelet-user.jpg",     "alt": "NAJDA Smart Bracelet — worn" }
+      { "type": "image", "src": "/assets/images/products/bracelet-macro.png",     "alt": "NAJDA Smart Bracelet — macro detail" },
+      { "type": "image", "src": "/assets/images/products/bracelet-lifestyle.png", "alt": "NAJDA Smart Bracelet — worn at sea" },
+      { "type": "image", "src": "/assets/images/products/bracelet-sensors.png",   "alt": "NAJDA Smart Bracelet — sensor side" },
+      { "type": "image", "src": "/assets/images/products/bracelet-top.png",       "alt": "NAJDA Smart Bracelet — top angled view" }
     ],
     "shortDesc": "GPS, vital signs, and shark deterrence on one wrist. Broadcasts over satellite to family and rescue services in real time.",
     "fullDesc": "A 42mm bracelet engineered in Cairo and tested in the Red Sea. The Smart Bracelet broadcasts location, heart rate, and oxygen saturation over the Iridium satellite network every six seconds — so rescue services and family see not just where the wearer is, but how the wearer is. Always-on electromagnetic shark-deterrent field, IP68 to 50 meters, 72-hour battery on a single charge.",
@@ -62,6 +63,7 @@
     "name": "NAJDA Smart Life Jacket",
     "emoji": null,
     "cardImage": "/assets/images/products/jacket-hero.jpg",
+    "cardImageBg": "white",
     "media": [
       { "type": "image", "src": "/assets/images/products/jacket-hero.jpg",   "alt": "NAJDA Smart Life Jacket — annotated hero" },
       { "type": "image", "src": "/assets/images/products/jacket-labels.jpg", "alt": "NAJDA Smart Life Jacket — feature labels" },
@@ -112,6 +114,6 @@
       { "q": "How often does the CO₂ cylinder need replacing?", "a": "The cylinder should be replaced after each manual or automatic inflation, or every two years as a preventive measure — whichever comes first." }
     ],
     "status": "future",
-    "visible": false
+    "visible": true
   }
 ]

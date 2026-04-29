@@ -20,7 +20,7 @@ function sendOrderConfirmationEmail(params) {
   const ordersArray = (params.cartItems || []).map(item => ({
     name:  item.name,
     units: item.qty,
-    price: Number(item.priceNum * item.qty).toFixed(2),
+    price: Number(getItemPrice(item) * item.qty).toFixed(2),
   }));
   const costObj = {
     shipping: params.codFee > 0 ? Number(params.codFee).toFixed(2) : 'Free',

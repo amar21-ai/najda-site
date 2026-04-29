@@ -1,35 +1,52 @@
 // ================================================================
-// LIVE TELEMETRY TICKER — brand made literal
-// A pseudo-data strip at the very top of the page. Refreshes every
-// 6 seconds (matching the bracelet's actual reporting cadence per
-// the brand book). Operational register, never urgent. See motion.md §3.4.
+// STATUS TICKER — brand-safe rotating product facts
+// A thin status strip at the very top of the page that rotates four
+// short, factual statements about the product on a 6-second cadence
+// (matching the bracelet's intended reporting interval per motion.md §3.4).
+//
+// Earlier iterations rotated fake personal telemetry (names + biometrics
+// + GPS). That presented as real special-category data of identified
+// individuals — replaced here with system-level statements that contain
+// no personal data and only facts the company has published elsewhere.
 // ================================================================
 const TICKER_SAMPLES = [
-  { name: 'Layla',  loc: 'Hurghada Coast',     hr: 62, spo2: 98, batt: 19, lat: '27.2574', lon: '33.8129' },
-  { name: 'Karim',  loc: 'Marsa Alam Bridge',  hr: 71, spo2: 97, batt: 26, lat: '25.0760', lon: '34.8800' },
-  { name: 'Yara',   loc: 'Sharm El Sheikh',    hr: 68, spo2: 99, batt: 14, lat: '27.9158', lon: '34.3300' },
-  { name: 'Omar',   loc: 'Lake Bardawil',      hr: 64, spo2: 98, batt: 31, lat: '31.1500', lon: '33.0500' },
+  { label: 'Engineered in', items: [
+    { kind: 'name',  text: 'Cairo, Egypt' },
+    { kind: 'meta',  text: 'Tested in the Red Sea' },
+    { kind: 'meta',  text: 'Launching July 2026' },
+  ]},
+  { label: 'Satellite uplink', items: [
+    { kind: 'data',  text: 'Iridium SBD' },
+    { kind: 'meta',  text: 'Sub-3 meter GPS' },
+    { kind: 'meta',  text: 'Anywhere on earth' },
+  ]},
+  { label: 'Certifications', items: [
+    { kind: 'data',  text: 'IP68 / 50m' },
+    { kind: 'data',  text: 'CE · FCC' },
+    { kind: 'data',  text: 'SOLAS-aligned' },
+  ]},
+  { label: 'Pre-order open', items: [
+    { kind: 'name',  text: 'Smart Bracelet' },
+    { kind: 'meta',  text: 'From $150' },
+    { kind: 'meta',  text: '$10/month satellite service · cancel anytime' },
+  ]},
 ];
 
 let _tickerIdx = 0;
 let _tickerTimer = null;
 
 function _tickerHTML(s) {
+  const parts = s.items.map(i => {
+    const cls = i.kind === 'name' ? 'tk-name'
+              : i.kind === 'data' ? 'tk-data mono'
+              : 'tk-loc';
+    return `<span class="${cls}">${i.text}</span>`;
+  }).join('<span class="tk-sep">·</span>');
   return `
     <span class="tk-pulse" aria-hidden="true"></span>
-    <span class="tk-label">Watching now</span>
+    <span class="tk-label">${s.label}</span>
     <span class="tk-sep">·</span>
-    <span class="tk-name">${s.name}</span>
-    <span class="tk-sep">·</span>
-    <span class="tk-loc">${s.loc}</span>
-    <span class="tk-sep">·</span>
-    <span class="tk-data mono"><span class="tk-data-num">${s.hr}</span> bpm</span>
-    <span class="tk-sep">·</span>
-    <span class="tk-data mono"><span class="tk-data-num">${s.spo2}</span> %&nbsp;O₂</span>
-    <span class="tk-sep">·</span>
-    <span class="tk-data mono">${s.batt}h&nbsp;battery</span>
-    <span class="tk-sep">·</span>
-    <span class="tk-coord mono">${s.lat}°N&nbsp;/&nbsp;${s.lon}°E</span>
+    ${parts}
   `;
 }
 
@@ -37,7 +54,7 @@ function initTicker() {
   const slot = document.getElementById('ticker-slot');
   if (!slot) return;
   slot.innerHTML = `
-    <div class="ticker" role="status" aria-label="Live demonstration of NAJDA telemetry">
+    <div class="ticker" role="status" aria-label="NAJDA product status">
       <div class="ticker-inner" id="ticker-inner">${_tickerHTML(TICKER_SAMPLES[0])}</div>
     </div>`;
 

@@ -24,7 +24,7 @@ function renderProducts(containerId, products) {
   el.innerHTML = visible.map(p => {
     const cardVisual = p.cardImage
       ? `<img class="product-img-photo" src="${p.cardImage}" alt="${p.name}" />`
-      : `<img class="product-img-symbol" src="/assets/images/brand/najda-symbol-cradle.svg" alt="" style="width:42%;opacity:0.7" />`;
+      : `<img class="product-img-symbol" src="/assets/images/brand/najda-symbol-cradle-transparent.svg" alt="" style="width:42%;opacity:0.7" />`;
 
     const sizeRow = p.sizes ? `
       <div class="card-size-row">
@@ -35,9 +35,13 @@ function renderProducts(containerId, products) {
     const subscriptionLabel = p.subscriptionUSD
       ? `<span>+ $${p.subscriptionUSD}/mo service</span>`
       : `<span>— pre-order</span>`;
+    // Per-product card-image background:
+    //   - cardImageBg: "white" → for product photos shot on a white studio background (e.g. jacket)
+    //   - default → navy-mid, blends with bracelet shots that have dark studio backgrounds
+    const cardBg = p.cardImageBg === 'white' ? '#ffffff' : 'var(--navy-mid)';
     return `
     <div class="product-card">
-      <div class="product-img" style="${p.cardImage?'background:var(--navy-mid);padding:0;':''}">
+      <div class="product-img" style="${p.cardImage?`background:${cardBg};padding:0;`:''}">
         ${cardVisual}
         <div class="product-badge">Pre-order</div>
       </div>
@@ -45,12 +49,14 @@ function renderProducts(containerId, products) {
         <div class="product-name">${p.name}</div>
         <div class="product-desc">${p.shortDesc}</div>
         <ul class="product-features">${p.features.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul>
-        ${sizeRow}
-        <div class="product-price">${getPriceLabel(p)} ${subscriptionLabel}</div>
-        <div class="product-btns">
-          <button class="btn-sm btn-teal" onclick="pdpQuickBuy('${p.id}')">Buy now</button>
-          <button class="btn-sm btn-add-cart" onclick="addToCart('${p.id}',1)">Add to cart</button>
-          <button class="btn-sm btn-ghost" onclick="showProductDetail('${p.id}')">Details</button>
+        <div class="product-cta-block">
+          ${sizeRow}
+          <div class="product-price">${getPriceLabel(p)} ${subscriptionLabel}</div>
+          <div class="product-btns">
+            <button class="btn-sm btn-teal" onclick="pdpQuickBuy('${p.id}')">Buy now</button>
+            <button class="btn-sm btn-add-cart" onclick="addToCart('${p.id}',1)">Add to cart</button>
+            <button class="btn-sm btn-ghost" onclick="showProductDetail('${p.id}')">Details</button>
+          </div>
         </div>
       </div>
     </div>`;

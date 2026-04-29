@@ -38,7 +38,25 @@ function updateCartQty(productId, delta) {
   item.qty = Math.max(1, Math.min(99, item.qty + delta));
   saveCart(); renderCartItems();
 }
-function getCartTotal() { return CART.reduce((sum, i) => sum + (i.priceNum * i.qty), 0); }
+// Cart items keep a snapshot of priceNum at add-time, but rendering and
+// totals must reflect the *current* currency selection, so we resolve the
+// underlying product on every read. Falls back to the snapshot if the
+// product has been removed from PRODUCTS (defensive — shouldn't happen).
+function _resolveCartProduct(item) {
+  const baseId = item.size && item.id.endsWith('_' + item.size)
+    ? item.id.slice(0, -(item.size.length + 1))
+    : item.id;
+  return getProduct(baseId);
+}
+function getItemPrice(item) {
+  const p = _resolveCartProduct(item);
+  return p ? getPriceNum(p) : (item.priceNum || 0);
+}
+function getItemPriceLabel(item) {
+  const p = _resolveCartProduct(item);
+  return p ? getPriceLabel(p) : (item.price || '');
+}
+function getCartTotal() { return CART.reduce((sum, i) => sum + (getItemPrice(i) * i.qty), 0); }
 function getCartCount() { return CART.reduce((sum, i) => sum + i.qty, 0); }
 
 function updateCartUI() {
@@ -75,7 +93,7 @@ function renderCartItems() {
       <div class="cart-item-emoji">${item.emoji || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 4v2M12 18v2"/></svg>'}</div>
       <div class="cart-item-info">
         <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-price">${item.price}</div>
+        <div class="cart-item-price">${getItemPriceLabel(item)}</div>
         <div class="cart-item-controls">
           <button class="ci-qty-btn" onclick="updateCartQty('${item.id}',-1)">−</button>
           <span class="ci-qty">${item.qty}</span>

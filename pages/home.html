@@ -3,15 +3,15 @@
       <section class="hero">
         <div class="hero-inner">
           <div class="reveal">
-            <p class="hero-eyebrow">For the people who watch the water</p>
-            <h1>When she didn't<br />message back at <em>3 p.m.</em>,<br />NAJDA did.</h1>
+            <p class="hero-eyebrow">Maritime Safety Redefined</p>
+            <h1>Safety That Wears<br />With You <em>At Sea</em></h1>
             <p class="hero-sub">
-              The maritime safety wearable that broadcasts location, vital signs, and SOS over satellite —
-              every six seconds, anywhere on earth. Engineered in Cairo. Launching July 2026.
+              NAJDA builds intelligent wearable devices that keep mariners, divers, and water professionals safe —
+              with real-time GPS, vital monitoring, and instant SOS response.
             </p>
             <div class="hero-btns">
               <button class="btn-primary" onclick="showPage('products')">
-                Pre-order — $150 + $10/mo
+                Pre-order
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
               <button class="btn-outline" onclick="showPage('about')">How it works</button>
@@ -23,43 +23,14 @@
             </div>
           </div>
 
-          <!-- Hero panel — live device-mock that demonstrates what NAJDA feels like -->
-          <aside class="hero-panel reveal" aria-label="Live demonstration of NAJDA telemetry">
-            <div class="hp-head">
-              <div class="hp-name">Layla &nbsp;·&nbsp; Hurghada Coast</div>
-              <div class="hp-status">Watching</div>
-            </div>
-            <div class="hp-grid">
-              <div class="hp-cell">
-                <div class="hp-cell-label">Heart rate</div>
-                <div class="hp-cell-value tabular">62<span class="hp-cell-unit">bpm</span></div>
-                <div class="hp-spark" aria-hidden="true">
-                  <span style="height:55%"></span><span style="height:62%"></span><span style="height:48%"></span><span style="height:70%"></span><span style="height:64%"></span><span style="height:58%"></span><span style="height:72%"></span><span style="height:60%"></span><span style="height:55%"></span><span style="height:68%"></span><span style="height:62%"></span><span style="height:74%"></span>
-                </div>
+          <!-- Hero visual — interactive 3D viewer with static fallback -->
+          <aside class="hero-product reveal" aria-label="NAJDA Smart Bracelet">
+            <div class="hero-product-stage">
+              <span class="hero-product-halo" aria-hidden="true"></span>
+              <div id="bracelet-3d-stage" class="hero-3d-stage">
+                <img class="hero-3d-fallback" src="/assets/images/products/bracelet-perspective.png" alt="NAJDA Smart Bracelet" />
               </div>
-              <div class="hp-cell">
-                <div class="hp-cell-label">Blood oxygen</div>
-                <div class="hp-cell-value tabular">98<span class="hp-cell-unit">%</span></div>
-                <div class="hp-spark" aria-hidden="true">
-                  <span style="height:88%"></span><span style="height:92%"></span><span style="height:90%"></span><span style="height:94%"></span><span style="height:91%"></span><span style="height:96%"></span><span style="height:92%"></span><span style="height:95%"></span><span style="height:93%"></span><span style="height:96%"></span><span style="height:94%"></span><span style="height:97%"></span>
-                </div>
-              </div>
-              <div class="hp-cell">
-                <div class="hp-cell-label">Battery</div>
-                <div class="hp-cell-value tabular">19h<span class="hp-cell-unit">remaining</span></div>
-              </div>
-              <div class="hp-cell">
-                <div class="hp-cell-label">Water temp</div>
-                <div class="hp-cell-value tabular">24.6<span class="hp-cell-unit">°C</span></div>
-              </div>
-              <div class="hp-cell full">
-                <div class="hp-cell-label">Position</div>
-                <div class="hp-coord">27.2574° N &nbsp;/&nbsp; 33.8129° E</div>
-              </div>
-            </div>
-            <div class="hp-foot">
-              <span>Last contact <strong>12s</strong> ago</span>
-              <span>Iridium uplink &nbsp;·&nbsp; <strong>locked</strong></span>
+              <span class="hero-3d-hint" aria-hidden="true">Drag to rotate</span>
             </div>
           </aside>
         </div>
@@ -178,17 +149,51 @@
         </div>
       </section>
 
-      <!-- ================== FOUNDER QUOTE BAND ================== -->
-      <section class="quote-band reveal" style="padding: 6rem var(--gutter)">
-        <div class="quote-inner">
-          <div class="quote-mark">"</div>
-          <p class="quote-body">
-            Three years ago, three of us in Cairo started watching the same news cycle: a ferry, a snorkel boat, a fishing crew.
-            The same story ending the same way. <em>We started NAJDA to change it.</em>
-          </p>
-          <div class="quote-attrib">
-            <strong>Amar El Segaey</strong>
-            <span>·&nbsp; Founder, NAJDA &nbsp;·&nbsp; Cairo, 2024</span>
+      <!-- ================== OUR STORY ================== -->
+      <section>
+        <div class="section-inner">
+          <div class="section-head-split reveal">
+            <div>
+              <span class="section-tag">Our story</span>
+              <h2 class="section-title">Three years <em>watching the water.</em></h2>
+            </div>
+            <p class="section-desc">
+              We didn't start with a product idea. We started with a habit — checking the news every summer for the
+              same story to repeat. Eventually we stopped reading and started building.
+            </p>
+          </div>
+
+          <div class="story-grid reveal">
+            <div class="story-body">
+              <p>
+                NAJDA began in Cairo in 2024. Three engineers, one industrial designer, and a recurring summer routine:
+                opening the news to find another ferry, another snorkel boat, another fishing crew that didn't come back.
+                The same story, ending the same way, every season — and the same gap each time between
+                <em>we know roughly where</em> and <em>help arrived in time</em>.
+              </p>
+              <p>
+                We started NAJDA to close that gap. Not with a personal locator beacon — those exist, and they tell rescue
+                services where someone is. NAJDA also tells them <em>how</em> they are: heart rate, oxygen, body temperature,
+                broadcast every six seconds over satellite to family and rescue services on the same dashboard.
+              </p>
+              <p>
+                The bracelet is engineered in Cairo and tested on the Red Sea. It launches July 2026.
+                The Smart Life Jacket follows. The mission stays the same: <em>turn data into rescue.</em>
+              </p>
+              <a class="story-link" onclick="showPage('about')">
+                Read more about NAJDA
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+            <aside class="story-meta">
+              <img class="story-symbol" src="/assets/images/brand/najda-symbol-cradle-transparent.svg" alt="" aria-hidden="true" />
+              <dl class="story-facts">
+                <div><dt>Founded</dt><dd>Cairo, 2024</dd></div>
+                <div><dt>Team</dt><dd>4 engineers</dd></div>
+                <div><dt>Tested</dt><dd>Red Sea, 2025</dd></div>
+                <div><dt>Launching</dt><dd>July 2026</dd></div>
+              </dl>
+            </aside>
           </div>
         </div>
       </section>
@@ -199,11 +204,11 @@
           <div class="section-head-split reveal">
             <div>
               <span class="section-tag">Pre-order</span>
-              <h2 class="section-title">$150 once. $10/month service.</h2>
+              <h2 class="section-title">Our maritime safety lineup.</h2>
             </div>
             <p class="section-desc">
-              The bracelet ships in July 2026. The $10/month service covers satellite bandwidth, family-alert routing,
-              and rescue-services integration. Cancel anytime; the device continues to broadcast SOS.
+              The Smart Bracelet ships in July 2026. The Smart Life Jacket follows. Both broadcast over Iridium —
+              same dashboard for your family and the coast guard. Cancel service anytime; the SOS function never stops.
             </p>
           </div>
           <div class="products-grid" id="home-products"></div>
@@ -272,8 +277,9 @@
           </p>
           <div class="footer-grid">
             <div class="footer-brand">
-              <a class="nav-logo" onclick="showPage('home')" aria-label="NAJDA — home">
-                <img src="/assets/images/brand/najda-lockup-white.svg" alt="NAJDA" />
+              <a class="nav-logo nav-logo-stack" onclick="showPage('home')" aria-label="NAJDA — home">
+                <img class="nav-logo-symbol" src="/assets/images/brand/najda-symbol-cradle-transparent.svg" alt="" aria-hidden="true" />
+                <span class="nav-logo-word">NAJDA</span>
               </a>
               <p>The maritime safety wearable for the people who watch the water. GPS, vital signs, and shark deterrence on one wrist.</p>
               <div class="footer-socials">
@@ -296,6 +302,7 @@
               <h4>Product</h4>
               <ul>
                 <li><a onclick="showProductDetail('bracelet')">Smart Bracelet</a></li>
+                <li><a onclick="showProductDetail('jacket')">Smart Life Jacket</a></li>
                 <li><a onclick="showPage('products')">Pre-order</a></li>
                 <li><a onclick="showPage('about')">How it works</a></li>
               </ul>

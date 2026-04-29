@@ -12,9 +12,10 @@
     {
       "title": "Product",
       "links": [
-        { "label": "Smart Bracelet", "action": "showProductDetail('bracelet')" },
-        { "label": "Pre-order",      "action": "showPage('products')" },
-        { "label": "How it works",   "action": "showPage('about')" }
+        { "label": "Smart Bracelet",   "action": "showProductDetail('bracelet')" },
+        { "label": "Smart Life Jacket","action": "showProductDetail('jacket')" },
+        { "label": "Pre-order",        "action": "showPage('products')" },
+        { "label": "How it works",     "action": "showPage('about')" }
       ]
     },
     {

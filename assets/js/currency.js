@@ -8,14 +8,15 @@ const BASE_PRICE_EGP = NAJDA_CONFIG.BASE_PRICE_EGP;
 
 function getActiveFX()  { return FX[CURRENCY] || FX.EGP; }
 function getPriceNum(p) { return CURRENCY === 'EGP' ? p.priceEGP : p.priceUSD; }
+// Always format with Latin digits (en-US) — only the currency code/symbol changes.
 function getPriceLabel(p) {
   return CURRENCY === 'EGP'
-    ? 'EGP ' + p.priceEGP.toLocaleString('ar-EG')
-    : '$' + p.priceUSD;
+    ? 'EGP ' + p.priceEGP.toLocaleString('en-US')
+    : '$' + p.priceUSD.toLocaleString('en-US');
 }
 function fmtMoney(num) {
   return CURRENCY === 'EGP'
-    ? 'EGP ' + Number(num).toLocaleString('ar-EG')
+    ? 'EGP ' + Number(num).toLocaleString('en-US')
     : '$' + Number(num).toLocaleString('en-US');
 }
 function getCodFee()       { return getActiveFX().cod; }
@@ -34,11 +35,11 @@ function setCurrency(cur) {
   renderCheckoutSummary();
   updateCartUI();
 
-  // Flip checkout COD note
+  // Flip checkout COD note (always English, currency value flips)
   const codNote = document.getElementById('cod-currency-note');
   if (codNote) codNote.textContent =
     cur === 'EGP'
-      ? 'متاح في جميع أنحاء مصر. رسوم التحصيل النقدي: EGP 250.'
+      ? 'Available across Egypt. Cash on delivery fee: EGP 250.'
       : 'Available in Egypt, Saudi Arabia, UAE, Jordan and Kuwait. Handling fee: $5.';
 }
 

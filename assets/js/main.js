@@ -37,6 +37,13 @@ async function initApp() {
 
     // Show the home page (matches the old default)
     showPage('home');
+
+    // 7. 3D bracelet viewer — best-effort, must not block page render.
+    //    Loaded as ES module so it can pull Three.js from the importmap.
+    //    Silently no-ops if the .glb is missing or WebGL unavailable.
+    import('/assets/js/bracelet-viewer.js?v=20260429h')
+      .then(m => m.initBraceletViewer('#bracelet-3d-stage'))
+      .catch(err => console.info('[bracelet-viewer] skipped:', err.message));
   } catch (err) {
     console.error('NAJDA init failed:', err);
     const slot = document.getElementById('page-slot');

@@ -70,7 +70,7 @@ nav {
 .nav-logo {
   display: inline-flex;
   align-items: center;
-  height: 32px;
+  height: auto;
   text-decoration: none;
   cursor: pointer;
 }
@@ -79,6 +79,37 @@ nav {
   width: auto;
   display: block;
 }
+
+/* Stacked symbol + wordmark variant (used in nav + footer brand) */
+.nav-logo-stack {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  gap: 4px;
+  line-height: 1;
+  text-align: center;
+}
+.nav-logo-symbol {
+  height: 40px !important;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+}
+.nav-logo-word {
+  font-family: var(--font-brand);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: var(--white);
+  text-transform: uppercase;
+  text-align: center;
+  display: block;
+  margin: 0;
+  padding-left: 0.34em; /* visually offsets the trailing letter-spacing so the word feels centered */
+}
+nav .nav-logo-word { color: var(--white); }
+footer .nav-logo-word { color: var(--white); }
 .nav-links {
   display: flex;
   align-items: center;
