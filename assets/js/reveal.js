@@ -4,23 +4,40 @@
 // duration with ease-out. Stats counters animate from 0 → final on
 // view. Single axis, single property. No bounce.
 // ================================================================
+let _revealIO = null;
+let _revealReducedMotion = false;
+
 function initReveal() {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-revealed'));
-    document.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.count; });
+  _revealReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (_revealReducedMotion) {
+    rescanReveal();
     return;
   }
-  const io = new IntersectionObserver((entries) => {
+  _revealIO = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       e.target.classList.add('is-revealed');
       if (e.target.dataset && e.target.dataset.count !== undefined) _animateCount(e.target);
-      io.unobserve(e.target);
+      _revealIO.unobserve(e.target);
     }
   }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  rescanReveal();
+}
 
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+// Called by nav.js whenever a new page becomes active so newly-visible
+// .reveal elements get observed (the original IO observed only what was
+// in the DOM at boot — but inactive pages are display:none, so their
+// children weren't picked up).
+function rescanReveal() {
+  const all = document.querySelectorAll('.reveal:not(.is-revealed), [data-count]:not(.is-revealed)');
+  if (_revealReducedMotion || !_revealIO) {
+    all.forEach(el => {
+      el.classList.add('is-revealed');
+      if (el.dataset && el.dataset.count !== undefined) el.textContent = el.dataset.count;
+    });
+    return;
+  }
+  all.forEach(el => _revealIO.observe(el));
 }
 
 function _animateCount(el) {

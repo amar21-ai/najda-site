@@ -17,6 +17,10 @@ function showPage(id) {
   if (id==='home')     renderProducts('home-products', PRODUCTS);
   if (id==='admin')    renderAdmin();
   if (id==='account')  renderAccountPage();
+
+  // Pick up any reveal/data-count elements inside the newly-active
+  // page that weren't visible at bootstrap.
+  if (typeof rescanReveal === 'function') rescanReveal();
 }
 
 function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
