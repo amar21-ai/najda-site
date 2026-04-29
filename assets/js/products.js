@@ -19,10 +19,12 @@ function getSelectedCardSize(productId) {
 function renderProducts(containerId, products) {
   const el = document.getElementById(containerId);
   if (!el) return;
-  el.innerHTML = products.map(p => {
+  // Filter out hidden products (visible: false in products.json)
+  const visible = products.filter(p => p.visible !== false);
+  el.innerHTML = visible.map(p => {
     const cardVisual = p.cardImage
       ? `<img class="product-img-photo" src="${p.cardImage}" alt="${p.name}" />`
-      : `<span style="font-size:5rem">${p.emoji}</span>`;
+      : `<img class="product-img-symbol" src="/assets/images/brand/najda-symbol-cradle.svg" alt="" style="width:42%;opacity:0.7" />`;
 
     const sizeRow = p.sizes ? `
       <div class="card-size-row">
@@ -30,21 +32,24 @@ function renderProducts(containerId, products) {
         ${p.sizes.map(s=>`<button class="card-size-btn${(CARD_SIZES[p.id]===s)?' selected':''}" data-pid="${p.id}" data-size="${s}" onclick="setCardSize('${p.id}','${s}',this)">${s}</button>`).join('')}
       </div>` : '';
 
+    const subscriptionLabel = p.subscriptionUSD
+      ? `<span>+ $${p.subscriptionUSD}/mo service</span>`
+      : `<span>— pre-order</span>`;
     return `
     <div class="product-card">
-      <div class="product-img" style="${p.cardImage?'background:#fff;padding:0;':''}">
+      <div class="product-img" style="${p.cardImage?'background:var(--navy-mid);padding:0;':''}">
         ${cardVisual}
-        <div class="product-badge">⚡ Preorder Open</div>
+        <div class="product-badge">Pre-order</div>
       </div>
       <div class="product-info">
         <div class="product-name">${p.name}</div>
         <div class="product-desc">${p.shortDesc}</div>
         <ul class="product-features">${p.features.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul>
         ${sizeRow}
-        <div class="product-price">${getPriceLabel(p)} <span>— Final price at launch</span></div>
+        <div class="product-price">${getPriceLabel(p)} ${subscriptionLabel}</div>
         <div class="product-btns">
-          <button class="btn-sm btn-teal" onclick="pdpQuickBuy('${p.id}')">⚡ Buy Now</button>
-          <button class="btn-sm btn-add-cart" onclick="addToCart('${p.id}',1)">🛒 Add to Cart</button>
+          <button class="btn-sm btn-teal" onclick="pdpQuickBuy('${p.id}')">Buy now</button>
+          <button class="btn-sm btn-add-cart" onclick="addToCart('${p.id}',1)">Add to cart</button>
           <button class="btn-sm btn-ghost" onclick="showProductDetail('${p.id}')">Details</button>
         </div>
       </div>

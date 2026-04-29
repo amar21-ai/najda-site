@@ -5,119 +5,110 @@
           <div class="pdp-breadcrumb" id="pdp-breadcrumb">
             <span onclick="showPage('home')">Home</span>
             <span class="sep">›</span>
-            <span onclick="showPage('products')">Products</span>
+            <span onclick="showPage('products')">Pre-order</span>
             <span class="sep">›</span>
-            <span id="pdp-bread-name" style="color:var(--white)">Product</span>
+            <span id="pdp-bread-name" style="color:var(--white)">Smart Bracelet</span>
           </div>
 
           <!-- Main PDP Grid -->
           <div class="pdp-grid" id="pdp-main-grid">
             <!-- GALLERY -->
             <div class="pdp-gallery-wrap" id="pdp-gallery">
-              <!-- Main media viewer -->
               <div class="pdp-main-media" id="pdp-main-media">
-                <div class="pdp-stock-label preorder">⚡ Available for Preorder</div>
-                <!-- Jacket: annotated hero (default active) -->
-                <img id="pdp-media-0" class="active" src="/assets/images/products/jacket-hero.jpg" alt="NAJDA Smart Life Jacket — Front View" />
-                <!-- Jacket: annotated with labels -->
-                <img id="pdp-media-1" src="/assets/images/products/jacket-labels.jpg" alt="NAJDA Smart Life Jacket — Features" />
-                <!-- Jacket: back view -->
-                <img id="pdp-media-2" src="/assets/images/products/jacket-back.jpg" alt="NAJDA Smart Life Jacket — Back View" />
-                <!-- Jacket: front flat -->
-                <img id="pdp-media-3" src="/assets/images/products/jacket-front.jpg" alt="NAJDA Smart Life Jacket — Detail View" />
-                <!-- Promotional video -->
+                <div class="pdp-stock-label preorder">Pre-order open</div>
+                <img id="pdp-media-0" class="active" src="/assets/images/products/jacket-hero.jpg" alt="" />
+                <img id="pdp-media-1" src="/assets/images/products/jacket-labels.jpg" alt="" />
+                <img id="pdp-media-2" src="/assets/images/products/jacket-back.jpg" alt="" />
+                <img id="pdp-media-3" src="/assets/images/products/jacket-front.jpg" alt="" />
                 <video id="pdp-media-4" controls muted playsinline src="/assets/images/products/jacket-promo.mp4"></video>
-                <!-- Emoji fallback for bracelet -->
                 <div class="pdp-emoji-fallback" id="pdp-emoji-fallback" style="display:none">
-                  <span id="pdp-emoji">⌚</span>
+                  <img src="/assets/images/brand/najda-symbol-cradle.svg" alt="" style="width:30%;opacity:0.65;" />
+                  <span id="pdp-emoji" style="display:none"></span>
                 </div>
               </div>
 
               <!-- Thumbnails -->
               <div class="pdp-thumbs" id="pdp-thumbs">
                 <div class="pdp-thumb active" id="pdp-thumb-0" onclick="pdpSelectMedia(0)">
-                  <img src="/assets/images/products/jacket-hero.jpg" alt="Front view" />
+                  <img src="/assets/images/products/jacket-hero.jpg" alt="" />
                 </div>
                 <div class="pdp-thumb" id="pdp-thumb-1" onclick="pdpSelectMedia(1)">
-                  <img src="/assets/images/products/jacket-labels.jpg" alt="Features" />
+                  <img src="/assets/images/products/jacket-labels.jpg" alt="" />
                 </div>
                 <div class="pdp-thumb" id="pdp-thumb-2" onclick="pdpSelectMedia(2)">
-                  <img src="/assets/images/products/jacket-back.jpg" alt="Back view" />
+                  <img src="/assets/images/products/jacket-back.jpg" alt="" />
                 </div>
                 <div class="pdp-thumb" id="pdp-thumb-3" onclick="pdpSelectMedia(3)">
-                  <img src="/assets/images/products/jacket-front.jpg" alt="Detail view" />
+                  <img src="/assets/images/products/jacket-front.jpg" alt="" />
                 </div>
                 <div class="pdp-thumb" id="pdp-thumb-4" onclick="pdpSelectMedia(4)">
                   <div class="pdp-thumb-video">
-                    <span>▶</span>
-                    <span>VIDEO</span>
+                    <span>▶</span><span>VIDEO</span>
                   </div>
                 </div>
               </div>
 
               <!-- Trust badges -->
-              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.25rem;">
-                <div style="background:var(--card-bg);border:1px solid rgba(0,180,216,0.3);border-radius:10px;padding:0.6rem 0.9rem;font-size:0.72rem;color:var(--teal);display:flex;align-items:center;gap:0.35rem">✓ ISO Certified</div>
-                <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:0.6rem 0.9rem;font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:0.35rem">🛡️ 2-Year Warranty</div>
-                <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:0.6rem 0.9rem;font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:0.35rem">🔄 30-Day Returns</div>
+              <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.5rem;">
+                <span class="use-case-tag">IP68 / 50m</span>
+                <span class="use-case-tag">Iridium SBD</span>
+                <span class="use-case-tag">CE / FCC</span>
               </div>
             </div>
 
             <!-- INFO COLUMN -->
             <div class="pdp-info" id="pdp-info">
-              <div class="pdp-category" id="pdp-category">Maritime Safety Wearable</div>
+              <div class="pdp-category" id="pdp-category">Maritime safety wearable</div>
               <h1 class="pdp-title" id="pdp-title">NAJDA Smart Bracelet</h1>
 
-              <!-- Rating -->
               <div class="pdp-rating-row">
                 <div class="pdp-stars">
                   <span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span>
                 </div>
                 <span class="pdp-rating-text">5.0</span>
-                <span class="pdp-no-reviews">Be the first to review</span>
-                <span style="font-size:0.78rem;color:var(--muted)">| Early Adopter Product</span>
+                <span class="pdp-no-reviews">Field-tested with prototype users</span>
               </div>
 
               <!-- Price -->
               <div class="pdp-price-row">
-                <div class="pdp-price" id="pdp-price">From $200</div>
-                <div class="pdp-price-note">Final pricing confirmed at shipment. Preorder now to lock in early adopter rate.</div>
+                <div class="pdp-price" id="pdp-price">$150</div>
+                <div class="pdp-price-note">Plus $10/month satellite service. Cancel anytime — the device continues to broadcast SOS.</div>
               </div>
 
               <!-- About -->
               <div class="pdp-about">
-                <h3>About this product</h3>
+                <h3>About this device</h3>
                 <p id="pdp-full-desc">Description here.</p>
               </div>
 
               <!-- Features -->
-              <h3 style="font-size:0.9rem;font-weight:700;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.75rem">Key Features</h3>
+              <h3 style="font-family:var(--font-body);font-size:0.7rem;font-weight:600;color:var(--muted);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1rem">What's inside</h3>
               <ul class="pdp-features-list" id="pdp-features-list"></ul>
 
               <!-- Who it's for -->
               <div style="margin-bottom:1.5rem">
-                <h3 style="font-size:0.9rem;font-weight:700;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.75rem">Ideal For</h3>
+                <h3 style="font-family:var(--font-body);font-size:0.7rem;font-weight:600;color:var(--muted);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.85rem">Made for</h3>
                 <div class="use-case-tags" id="pdp-use-cases"></div>
               </div>
             </div>
 
             <!-- SIDEBAR (Buy Box) -->
             <div class="pdp-sidebar" id="pdp-sidebar">
-              <div class="pdp-sidebar-price" id="pdp-sidebar-price">From $200</div>
+              <div class="pdp-sidebar-price tabular" id="pdp-sidebar-price">$150</div>
               <div class="pdp-delivery-note">
-                <strong>Preorder today</strong> — Priority shipping when production completes (estimated Q3 2025).
+                <strong>Pre-order today.</strong> Ships the week of July 14, 2026.
               </div>
               <div class="pdp-availability">
                 <div class="avail-dot"></div>
-                <span style="color:var(--gold)">Available for Preorder</span>
+                <span style="color:var(--amber)">Pre-order open</span>
               </div>
 
               <!-- Size selector (jacket only) -->
               <div class="size-selector" id="pdp-size-selector" style="display:none">
                 <div class="size-selector-label">Size: <strong id="pdp-selected-size-label">Select a size</strong></div>
                 <div class="size-btns" id="pdp-size-btns"></div>
-                <div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem">
-                  Not sure? <span style="color:var(--teal);cursor:pointer" onclick="showSizeGuide()">View Size Guide</span>
+                <div style="font-size:0.72rem;color:var(--muted);margin-top:0.4rem">
+                  Not sure? <span style="color:var(--amber);cursor:pointer" onclick="showSizeGuide()">View size guide</span>
                 </div>
               </div>
 
@@ -130,63 +121,57 @@
                 </select>
               </div>
 
-              <button class="pdp-buy-btn" id="pdp-buy-btn" onclick="pdpBuyNow()">⚡ Buy Now</button>
-              <button class="pdp-add-cart-btn" id="pdp-add-cart-btn" onclick="pdpAddToCart()">🛒 Add to Cart</button>
+              <button class="pdp-buy-btn" id="pdp-buy-btn" onclick="pdpBuyNow()">Buy now</button>
+              <button class="pdp-add-cart-btn" id="pdp-add-cart-btn" onclick="pdpAddToCart()">Add to cart</button>
 
-              <div class="pdp-secure-note">🔒 Secure preorder · No charge until shipment</div>
+              <div class="pdp-secure-note">No charge until shipment.</div>
 
               <div class="pdp-sidebar-trust">
-                <div class="pdp-trust-item"><span>🛡️</span> 2-Year Manufacturer Warranty</div>
-                <div class="pdp-trust-item"><span>🔄</span> 30-Day Return Policy</div>
-                <div class="pdp-trust-item"><span>🚚</span> Free Shipping on Orders 3+</div>
-                <div class="pdp-trust-item"><span>🌍</span> Ships to 160+ Countries</div>
-                <div class="pdp-trust-item"><span>💬</span> 24/7 Expert Support</div>
+                <div class="pdp-trust-item">2-year manufacturer warranty</div>
+                <div class="pdp-trust-item">30-day return policy</div>
+                <div class="pdp-trust-item">Free shipping on orders of 3+</div>
+                <div class="pdp-trust-item">Ships globally</div>
+                <div class="pdp-trust-item">Email support — within 24h</div>
               </div>
             </div>
           </div>
 
           <!-- TECHNICAL SPECS SECTION -->
           <div class="pdp-section">
-            <div class="pdp-section-title">Technical Specifications</div>
-            <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;">
+            <div class="pdp-section-title">Specifications</div>
+            <div style="background:transparent;border:1px solid var(--border-strong);border-radius:4px;overflow:hidden;">
               <table class="specs-table" id="pdp-specs-table"></table>
             </div>
           </div>
 
           <!-- RATINGS & REVIEWS -->
           <div class="pdp-section">
-            <div class="pdp-section-title">Customer Ratings & Reviews</div>
+            <div class="pdp-section-title">Reviews</div>
             <div class="review-placeholder">
               <div class="big-stars">★★★★★</div>
-              <p style="font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.5rem">No reviews yet — be the first.</p>
-              <p>This product is currently in preorder. Reviews will appear here once customers receive and use their devices. Early testers have rated prototype units 5/5 in field conditions.</p>
-              <div style="margin-top:1.5rem;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap">
-                <div style="text-align:center">
-                  <div style="font-family:'Inter',sans-serif;font-size:3rem;font-weight:800;color:var(--white);line-height:1">5.0</div>
-                  <div style="color:var(--gold);font-size:1rem;margin:0.3rem 0">★★★★★</div>
-                  <div style="font-size:0.75rem;color:var(--muted)">Prototype Testing</div>
-                </div>
-                <div style="border-left:1px solid var(--border);padding-left:1.5rem;text-align:left">
-                  <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.3rem">⭐⭐⭐⭐⭐ — Prototype testers</div>
-                  <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.3rem">🏅 Marine-grade certified</div>
-                  <div style="font-size:0.82rem;color:var(--muted)">💬 Reviews open at launch</div>
-                </div>
-              </div>
+              <p style="font-size:1rem;font-weight:600;color:var(--white);margin-bottom:0.5rem">Field-tested with prototype users.</p>
+              <p>The bracelet is in pre-order. Real customer reviews appear here once units ship in July 2026. Prototype testers in Hurghada and Marsa Alam rated field performance 5/5.</p>
             </div>
           </div>
 
           <!-- FAQ SECTION -->
           <div class="pdp-section">
-            <div class="pdp-section-title">Frequently Asked Questions</div>
+            <div class="pdp-section-title">Frequently asked</div>
             <div class="faq-list" id="pdp-faqs"></div>
           </div>
 
           <!-- RELATED PRODUCTS -->
-          <div class="pdp-section">
-            <div class="pdp-section-title">Customers Also Viewed</div>
+          <div class="pdp-section" id="pdp-related-section">
+            <div class="pdp-section-title">More from NAJDA</div>
             <div class="products-grid" style="margin-top:1rem" id="pdp-related"></div>
           </div>
         </div>
       </div>
-      <footer><div class="footer-inner"><div class="footer-bottom" style="border-top:none;padding-top:0"><p>© 2025 NAJDA Maritime Safety.</p></div></div></footer>
+      <footer>
+        <div class="footer-inner">
+          <div class="footer-bottom" style="border-top: none; padding-top: 0">
+            <p>© 2026 NAJDA &nbsp;·&nbsp; Engineered in Cairo</p>
+          </div>
+        </div>
+      </footer>
     </div>

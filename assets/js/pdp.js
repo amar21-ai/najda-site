@@ -97,7 +97,15 @@ function showProductDetail(productId) {
     window._pdpSelectedSize = null;
   }
 
-  renderProducts('pdp-related', PRODUCTS.filter(op=>op.id!==productId));
+  // Related list — only show if there's at least one *visible* peer
+  const peers = PRODUCTS.filter(op => op.id !== productId && op.visible !== false);
+  const relatedSection = document.getElementById('pdp-related-section');
+  if (peers.length === 0) {
+    if (relatedSection) relatedSection.style.display = 'none';
+  } else {
+    if (relatedSection) relatedSection.style.display = '';
+    renderProducts('pdp-related', peers);
+  }
   showPage('detail');
 }
 
