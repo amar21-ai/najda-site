@@ -1,31 +1,30 @@
     <div id="page-auth" class="page">
       <div class="auth-wrap">
-        <div style="text-align:center;margin-bottom:2rem">
-          <div class="section-tag" style="text-align:center">Your Account</div>
-          <h1 style="font-family:'Inter',sans-serif;font-size:2rem;font-weight:800;color:var(--white)">Welcome to NAJDA</h1>
-          <p style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem">Sign in or create an account to place your order</p>
+        <div style="margin-bottom: 2rem">
+          <span class="section-tag">Account</span>
+          <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; color: var(--white); letter-spacing: -0.02em; line-height: 1.05;">Sign in or create<br />an account.</h1>
+          <p style="color: var(--text-body); font-size: 0.95rem; margin-top: 1rem; max-width: 50ch">Save your shipping details for next time, and keep a record of every pre-order under one email.</p>
         </div>
 
         <!-- Checkout context banner -->
-        <div id="auth-checkout-banner" style="display:none;background:rgba(0,180,216,0.08);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:0.85rem;color:var(--text-body)">
-          🔒 You're one step away from completing your order. Sign in or create a free account to continue.
+        <div id="auth-checkout-banner" style="display:none; border: 1px solid var(--border-amber); border-left: 3px solid var(--amber); border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-body); background: var(--navy-mid);">
+          You're one step away. Sign in or create a free account to finish your pre-order.
         </div>
 
         <div class="auth-card">
           <div class="auth-tabs">
-            <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
-            <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+            <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign in</button>
+            <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create account</button>
           </div>
 
-          <!-- Error box -->
           <div class="auth-error" id="auth-error"></div>
 
           <!-- LOGIN FORM -->
           <div id="auth-login-form">
             <div class="auth-form">
               <div class="form-group">
-                <label>Email Address <span>*</span></label>
-                <input type="email" id="login-email" placeholder="your@email.com" />
+                <label>Email <span>*</span></label>
+                <input type="email" id="login-email" placeholder="you@example.com" />
                 <div class="field-error" id="lerr-email">Please enter a valid email.</div>
               </div>
               <div class="form-group">
@@ -33,37 +32,37 @@
                 <input type="password" id="login-password" placeholder="Your password" />
                 <div class="field-error" id="lerr-password">Please enter your password.</div>
               </div>
-              <button class="submit-btn" onclick="doLogin()" style="margin-top:0.5rem">
-                <span id="login-btn-text">Sign In</span>
+              <button class="submit-btn" onclick="doLogin()" style="margin-top: 0.5rem">
+                <span id="login-btn-text">Sign in</span>
                 <span id="login-spinner" class="spinner" style="display:none"></span>
               </button>
-              <div style="text-align:center;font-size:0.8rem;color:var(--muted)">
-                Forgot your password? <span style="color:var(--teal);cursor:pointer" onclick="showForgotPassword()">Reset it</span>
+              <div style="text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 1rem;">
+                Forgot your password? <span style="color: var(--amber); cursor: pointer; font-weight: 500" onclick="showForgotPassword()">Reset it</span>
               </div>
             </div>
 
             <div class="auth-divider">or</div>
-            <button class="auth-guest-btn" onclick="continueAsGuest()">Continue as Guest →</button>
+            <button class="auth-guest-btn" onclick="continueAsGuest()">Continue as guest</button>
           </div>
 
           <!-- SIGNUP FORM -->
           <div id="auth-signup-form" style="display:none">
             <div class="auth-form">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem">
                 <div class="form-group">
-                  <label>First Name <span>*</span></label>
+                  <label>First name <span>*</span></label>
                   <input type="text" id="signup-fname" placeholder="Ahmed" />
                   <div class="field-error" id="serr-fname">Required.</div>
                 </div>
                 <div class="form-group">
-                  <label>Last Name <span>*</span></label>
+                  <label>Last name <span>*</span></label>
                   <input type="text" id="signup-lname" placeholder="Al-Rashidi" />
                   <div class="field-error" id="serr-lname">Required.</div>
                 </div>
               </div>
               <div class="form-group">
-                <label>Email Address <span>*</span></label>
-                <input type="email" id="signup-email" placeholder="your@email.com" />
+                <label>Email <span>*</span></label>
+                <input type="email" id="signup-email" placeholder="you@example.com" />
                 <div class="field-error" id="serr-email">Please enter a valid email.</div>
               </div>
               <div class="form-group">
@@ -72,22 +71,28 @@
                 <div class="field-error" id="serr-password">Password must be at least 8 characters.</div>
               </div>
               <div class="form-group">
-                <label>Confirm Password <span>*</span></label>
+                <label>Confirm password <span>*</span></label>
                 <input type="password" id="signup-password2" placeholder="Repeat password" />
                 <div class="field-error" id="serr-password2">Passwords do not match.</div>
               </div>
-              <button class="submit-btn" onclick="doSignup()" style="margin-top:0.5rem">
-                <span id="signup-btn-text">Create Account</span>
+              <button class="submit-btn" onclick="doSignup()" style="margin-top: 0.5rem">
+                <span id="signup-btn-text">Create account</span>
                 <span id="signup-spinner" class="spinner" style="display:none"></span>
               </button>
-              <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;text-align:center">
-                By creating an account you agree to our <span style="color:var(--teal);cursor:pointer">Terms of Service</span> and <span style="color:var(--teal);cursor:pointer">Privacy Policy</span>.
+              <div style="font-size: 0.75rem; color: var(--muted); line-height: 1.55; text-align: center; margin-top: 1rem;">
+                By creating an account you agree to our <span style="color: var(--amber); cursor: pointer">Terms</span> and <span style="color: var(--amber); cursor: pointer">Privacy Policy</span>.
               </div>
             </div>
             <div class="auth-divider">or</div>
-            <button class="auth-guest-btn" onclick="continueAsGuest()">Continue as Guest →</button>
+            <button class="auth-guest-btn" onclick="continueAsGuest()">Continue as guest</button>
           </div>
         </div>
       </div>
-      <footer><div class="footer-inner"><div class="footer-bottom" style="border-top:none;padding-top:0"><p>© 2025 NAJDA Maritime Safety.</p></div></div></footer>
+      <footer>
+        <div class="footer-inner">
+          <div class="footer-bottom" style="border-top: none; padding-top: 0">
+            <p>© 2026 NAJDA &nbsp;·&nbsp; Engineered in Cairo</p>
+          </div>
+        </div>
+      </footer>
     </div>

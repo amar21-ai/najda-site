@@ -112,10 +112,12 @@ function buildReview() {
   document.getElementById('review-total').textContent = fmtMoney(total);
   document.getElementById('cod-fee-row').style.display = selectedPayment==='cod'?'flex':'none';
   document.getElementById('review-items').innerHTML = CART.map(item=>`
-    <div style="display:flex;gap:0.75rem;align-items:center;padding:0.75rem 0;border-bottom:1px solid rgba(0,180,216,0.06)">
-      <span style="font-size:1.5rem">${item.emoji}</span>
-      <div style="flex:1"><div style="font-size:0.88rem;font-weight:600;color:var(--white)">${item.name}</div><div style="font-size:0.78rem;color:var(--muted)">Qty: ${item.qty}</div></div>
-      <div style="font-size:0.88rem;font-weight:700;color:var(--white);font-family:'Inter',sans-serif">${fmtMoney(item.priceNum*item.qty)}</div>
+    <div style="display:flex;gap:0.85rem;align-items:center;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+      <div style="width:36px;height:36px;border:1px solid var(--border-strong);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:var(--amber);flex-shrink:0">
+        ${item.emoji || '<svg viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;6&quot;/></svg>'}
+      </div>
+      <div style="flex:1"><div style="font-size:0.9rem;font-weight:600;color:var(--white)">${item.name}</div><div style="font-size:0.78rem;color:var(--muted)">Qty: ${item.qty}</div></div>
+      <div class="tabular" style="font-size:0.92rem;font-weight:700;color:var(--white);letter-spacing:-0.01em">${fmtMoney(item.priceNum*item.qty)}</div>
     </div>`).join('');
 }
 
@@ -124,7 +126,7 @@ function renderCheckoutSummary() {
   if (!container) return;
   container.innerHTML = CART.map(item=>`
     <div class="order-summary-item">
-      <div class="osi-emoji">${item.emoji}<div class="osi-qty-badge">${item.qty}</div></div>
+      <div class="osi-emoji">${item.emoji || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 4v2M12 18v2"/></svg>'}<div class="osi-qty-badge">${item.qty}</div></div>
       <div class="osi-info"><div class="osi-name">${item.name}</div><div class="osi-variant">Preorder · Est. Q3 2025</div></div>
       <div class="osi-price">${fmtMoney(item.priceNum*item.qty)}</div>
     </div>`).join('');

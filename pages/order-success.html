@@ -1,45 +1,53 @@
     <div id="page-order-success" class="page">
       <div class="order-success-wrap">
-        <div class="order-success-icon">✓</div>
-        <div class="order-success-title">Order Confirmed!</div>
-        <p style="color:var(--text-body);font-size:1rem;line-height:1.7;margin-bottom:0.5rem">
-          Thank you for your preorder. We've received it and sent a confirmation to your email.
+        <div class="order-success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="order-success-title">Pre-order received.</div>
+        <p style="color: var(--text-body); font-size: 1.05rem; line-height: 1.6; margin-bottom: 0.5rem; max-width: 52ch; margin-left: auto; margin-right: auto;">
+          Thank you. We've sent a confirmation to your email. Your reference is below — keep it for any follow-up.
         </p>
-        <div class="order-success-ref" id="success-ref-display">NJD-XXXXXX</div>
+        <div class="order-success-ref mono" id="success-ref-display">NJD-XXXXXX</div>
 
         <div class="order-success-details" id="success-details">
           <div class="order-success-row"><span>Customer</span><span id="success-customer-name">—</span></div>
-          <div class="order-success-row"><span>Email</span><span id="success-customer-email">—</span></div>
-          <div class="order-success-row"><span>Product(s)</span><span id="success-products">—</span></div>
-          <div class="order-success-row"><span>Shipping To</span><span id="success-shipping">—</span></div>
+          <div class="order-success-row"><span>Email</span><span id="success-customer-email" class="mono">—</span></div>
+          <div class="order-success-row"><span>Items</span><span id="success-products">—</span></div>
+          <div class="order-success-row"><span>Shipping to</span><span id="success-shipping">—</span></div>
           <div class="order-success-row"><span>Payment</span><span id="success-payment">—</span></div>
-          <div class="order-success-row"><span>Order Total</span><span id="success-total" style="color:var(--teal);font-weight:700">—</span></div>
-          <div class="order-success-row"><span>Status</span><span style="color:var(--gold);font-weight:600">⚡ Preorder Received</span></div>
+          <div class="order-success-row"><span>Total</span><span id="success-total" class="tabular" style="color: var(--white); font-weight: 700">—</span></div>
+          <div class="order-success-row"><span>Status</span><span style="color: var(--amber); font-weight: 600; letter-spacing: 0.04em">Pre-order received</span></div>
         </div>
 
-        <div style="background:rgba(0,180,216,0.06);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:1.5rem 0;text-align:left">
-          <h4 style="font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:0.75rem;font-family:'Inter',sans-serif">What happens next?</h4>
-          <div style="display:flex;flex-direction:column;gap:0.6rem">
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;font-size:0.85rem;color:var(--text-body)">
-              <span style="color:var(--teal);font-weight:700;flex-shrink:0">1.</span>
-              You'll receive a <strong style="color:var(--white)">confirmation email</strong> within 5 minutes with your order reference.
+        <div style="background: var(--navy-mid); border: 1px solid var(--border-strong); border-radius: 4px; padding: 1.5rem 1.75rem; margin: 1.5rem 0; text-align: left">
+          <h4 style="font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; color: var(--muted); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.18em">What happens next</h4>
+          <div style="display: flex; flex-direction: column; gap: 0.85rem">
+            <div style="display: flex; align-items: flex-start; gap: 0.85rem; font-size: 0.92rem; color: var(--text-body); line-height: 1.55">
+              <span class="mono" style="color: var(--amber); font-weight: 600; flex-shrink: 0">01</span>
+              You'll receive a <strong style="color: var(--white)">confirmation email</strong> within five minutes with your reference.
             </div>
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;font-size:0.85rem;color:var(--text-body)">
-              <span style="color:var(--teal);font-weight:700;flex-shrink:0">2.</span>
-              Our team will <strong style="color:var(--white)">contact you</strong> with production and shipping timeline updates.
+            <div style="display: flex; align-items: flex-start; gap: 0.85rem; font-size: 0.92rem; color: var(--text-body); line-height: 1.55">
+              <span class="mono" style="color: var(--amber); font-weight: 600; flex-shrink: 0">02</span>
+              We <strong style="color: var(--white)">email production and shipping updates</strong> as your unit moves through the build queue.
             </div>
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;font-size:0.85rem;color:var(--text-body)">
-              <span style="color:var(--teal);font-weight:700;flex-shrink:0">3.</span>
-              You will be <strong style="color:var(--white)">charged only when your device ships</strong>. Cancellations are free before that.
+            <div style="display: flex; align-items: flex-start; gap: 0.85rem; font-size: 0.92rem; color: var(--text-body); line-height: 1.55">
+              <span class="mono" style="color: var(--amber); font-weight: 600; flex-shrink: 0">03</span>
+              You're <strong style="color: var(--white)">charged only when your device ships</strong>. Cancel anytime up to 30 days before.
             </div>
           </div>
         </div>
 
-        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-          <button class="btn-primary" onclick="showPage('home')">Back to Home</button>
-          <button class="btn-outline" onclick="showPage('products')">Continue Shopping</button>
-          <button class="btn-outline" onclick="showPage('account')" id="success-account-btn" style="display:none">View My Orders</button>
+        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap">
+          <button class="btn-primary" onclick="showPage('home')">Back to home</button>
+          <button class="btn-outline" onclick="showPage('products')">Continue browsing</button>
+          <button class="btn-outline" onclick="showPage('account')" id="success-account-btn" style="display: none">View my orders</button>
         </div>
       </div>
-      <footer><div class="footer-inner"><div class="footer-bottom" style="border-top:none;padding-top:0"><p>© 2025 NAJDA Maritime Safety.</p></div></div></footer>
+      <footer>
+        <div class="footer-inner">
+          <div class="footer-bottom" style="border-top: none; padding-top: 0">
+            <p>© 2026 NAJDA &nbsp;·&nbsp; Engineered in Cairo</p>
+          </div>
+        </div>
+      </footer>
     </div>
