@@ -26,9 +26,14 @@ async function initApp() {
     updateNavAuth();
     initCurrency();
 
-    // 5. Initial render
-    renderProducts('home-products', PRODUCTS);
-    renderProducts('all-products',  PRODUCTS);
+    // 5. Initial render — visible products only
+    const visibleProducts = PRODUCTS.filter(p => p.visible !== false);
+    renderProducts('home-products', visibleProducts);
+    renderProducts('all-products',  visibleProducts);
+
+    // 6. Brand-level UI
+    initTicker();
+    initReveal();
 
     // Show the home page (matches the old default)
     showPage('home');

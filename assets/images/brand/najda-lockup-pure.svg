@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200" role="img" aria-label="NAJDA — maritime safety brand">
+  <title>NAJDA wordmark — pure typographic (no rule)</title>
+  <desc>English-only wordmark with no decorative element. NAJDA in the chosen display font (Cropar or Bocures). Most disciplined typographic register.</desc>
+  <defs>
+    <style><![CDATA[
+      @font-face {
+        font-family: 'NAJDA Display';
+        src: url('../../fonts/najda-display.woff2') format('woff2'),
+             url('../../fonts/najda-display.otf') format('opentype'),
+             url('../../fonts/najda-display.ttf') format('truetype');
+        font-weight: 400 900;
+        font-display: swap;
+      }
+      @import url('https://fonts.googleapis.com/css2?family=Sora:wght@800&display=swap');
+      .bg     { fill: #0a1628; }
+      .latin  { font-family: 'NAJDA Display', 'Sora', system-ui, sans-serif; font-weight: 800; font-size: 100px; letter-spacing: -2px; fill: #f8faff; }
+    ]]></style>
+  </defs>
+  <rect class="bg" width="600" height="200"/>
+  <text class="latin" x="300" y="120" text-anchor="middle">NAJDA</text>
+</svg>

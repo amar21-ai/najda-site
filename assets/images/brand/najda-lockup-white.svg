@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240" role="img" aria-label="NAJDA — maritime safety brand">
+  <title>NAJDA wordmark — white / inverse</title>
+  <desc>English-only wordmark for use on white or light backgrounds (B2B documents, partner decks, print). Navy text in the chosen display font (Cropar or Bocures), amber rule.</desc>
+  <defs>
+    <style><![CDATA[
+      @font-face {
+        font-family: 'NAJDA Display';
+        src: url('../../fonts/najda-display.woff2') format('woff2'),
+             url('../../fonts/najda-display.otf') format('opentype'),
+             url('../../fonts/najda-display.ttf') format('truetype');
+        font-weight: 400 900;
+        font-display: swap;
+      }
+      @import url('https://fonts.googleapis.com/css2?family=Sora:wght@800&display=swap');
+      .bg     { fill: #f8faff; }
+      .latin  { font-family: 'NAJDA Display', 'Sora', system-ui, sans-serif; font-weight: 800; font-size: 100px; letter-spacing: -2px; fill: #0a1628; }
+      .rule   { stroke: #f5a25d; stroke-width: 2; stroke-linecap: round; }
+    ]]></style>
+  </defs>
+  <rect class="bg" width="600" height="240"/>
+  <text class="latin" x="300" y="135" text-anchor="middle">NAJDA</text>
+  <line class="rule"  x1="240" y1="170" x2="360" y2="170"/>
+</svg>
