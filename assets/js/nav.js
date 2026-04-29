@@ -6,6 +6,16 @@ let currentPage = 'home';
 
 function showPage(id) {
   if (id === 'orders') { id = 'account'; }
+  // Admin page is gated client-side on AUTH.getCurrentUser().isAdmin.
+  // The real defense is Supabase RLS — see SECURITY.md. This is just to
+  // hide the dashboard UI from casual visitors who try showPage('admin').
+  if (id === 'admin') {
+    const u = (typeof AUTH !== 'undefined') ? AUTH.getCurrentUser() : null;
+    if (!u || !u.isAdmin) {
+      if (typeof showToast === 'function') showToast('You do not have access to this page.', 'error');
+      id = u ? 'account' : 'home';
+    }
+  }
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const target = document.getElementById('page-'+id);
   if (!target) return;

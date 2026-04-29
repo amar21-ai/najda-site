@@ -34,20 +34,20 @@ async function renderAccountOrders() {
     container.innerHTML = orders.map(o => {
       const items = o.order_items || [];
       const emoji = items.map(i => getProduct(i.product_slug)?.emoji || '📦').join('') || '📦';
-      const itemsLabel = items.map(i => i.product_name + ' ×' + i.quantity).join(', ');
+      const itemsLabel = items.map(i => esc(i.product_name) + ' ×' + esc(i.quantity)).join(', ');
       const statusColor = statusColors[o.status] || 'var(--muted)';
       const typeTag = o.order_type === 'preorder' ? '⚡ Preorder' : '✅ Order';
       return `<div class="account-order-card">
         <div class="aoc-emoji">${emoji}</div>
         <div class="aoc-info">
           <div class="aoc-name">${itemsLabel || '—'}</div>
-          <div class="aoc-ref">Ref: <strong style="color:var(--teal)">${o.ref_code}</strong></div>
-          <div class="aoc-meta">${new Date(o.created_at).toLocaleDateString()} · ${o.payment_method} · ${o.shipping_country}</div>
+          <div class="aoc-ref">Ref: <strong style="color:var(--teal)">${esc(o.ref_code)}</strong></div>
+          <div class="aoc-meta">${esc(new Date(o.created_at).toLocaleDateString())} · ${esc(o.payment_method)} · ${esc(o.shipping_country)}</div>
         </div>
         <div class="aoc-status">
           <span class="status-badge" style="background:rgba(0,180,216,0.1);border:1px solid rgba(0,180,216,0.2);color:${statusColor}">${typeTag}</span>
-          <div style="font-size:0.82rem;color:var(--text-body);margin-top:0.4rem;font-family:'Inter',sans-serif;font-weight:700">$${o.total_amount}</div>
-          <div style="font-size:0.72rem;color:${statusColor};margin-top:0.2rem;text-transform:capitalize">${o.status.replace(/_/g,' ')}</div>
+          <div style="font-size:0.82rem;color:var(--text-body);margin-top:0.4rem;font-family:'Inter',sans-serif;font-weight:700">$${esc(o.total_amount)}</div>
+          <div style="font-size:0.72rem;color:${statusColor};margin-top:0.2rem;text-transform:capitalize">${esc(String(o.status||'').replace(/_/g,' '))}</div>
         </div>
       </div>`;
     }).join('');

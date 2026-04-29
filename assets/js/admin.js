@@ -40,15 +40,15 @@ function filterOrders() {
     const items = o.order_items||[];
     const totalQty = items.reduce((a,i)=>a+i.quantity,0);
     const itemNames = items.map(i=>getProduct(i.product_slug)?.name||i.product_slug).join(', ');
-    return `<tr onclick="showOrderDetail('${o.id}')" style="cursor:pointer">
-      <td style="color:var(--teal);font-size:.78rem;font-family:'Inter',sans-serif">${o.ref_code}</td>
-      <td class="td-name">${o.shipping_name}</td>
-      <td style="font-size:.82rem">${o.shipping_email}</td>
-      <td>${o.shipping_country}</td>
-      <td style="font-size:.82rem">${itemNames}</td>
+    return `<tr onclick="showOrderDetail('${esc(o.id)}')" style="cursor:pointer">
+      <td style="color:var(--teal);font-size:.78rem;font-family:'Inter',sans-serif">${esc(o.ref_code)}</td>
+      <td class="td-name">${esc(o.shipping_name)}</td>
+      <td style="font-size:.82rem">${esc(o.shipping_email)}</td>
+      <td>${esc(o.shipping_country)}</td>
+      <td style="font-size:.82rem">${esc(itemNames)}</td>
       <td style="text-align:center;font-weight:600;color:var(--teal)">${totalQty}</td>
-      <td><span class="status-badge status-preorder" style="text-transform:capitalize">${o.status.replace(/_/g,' ')}</span></td>
-      <td style="font-size:.78rem;color:var(--muted)">${new Date(o.created_at).toLocaleDateString()}</td>
+      <td><span class="status-badge status-preorder" style="text-transform:capitalize">${esc(String(o.status||'').replace(/_/g,' '))}</span></td>
+      <td style="font-size:.78rem;color:var(--muted)">${esc(new Date(o.created_at).toLocaleDateString())}</td>
     </tr>`;
   }).join('');
 }
@@ -66,21 +66,21 @@ function showOrderDetail(orderId) {
   const panel = document.getElementById('order-detail-panel');
   document.getElementById('order-detail-content').innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
-      <div><div class="spec-label">Reference</div><div class="spec-val" style="color:var(--teal)">${o.ref_code}</div></div>
-      <div><div class="spec-label">Date</div><div class="spec-val">${new Date(o.created_at).toLocaleString()}</div></div>
-      <div><div class="spec-label">Type</div><div class="spec-val" style="text-transform:capitalize">${o.order_type}</div></div>
-      <div><div class="spec-label">Status</div><div class="spec-val"><span class="status-badge status-preorder" style="text-transform:capitalize">${o.status.replace(/_/g,' ')}</span></div></div>
-      <div><div class="spec-label">Name</div><div class="spec-val">${o.shipping_name}</div></div>
-      <div><div class="spec-label">Email</div><div class="spec-val">${o.shipping_email}</div></div>
-      <div><div class="spec-label">Phone</div><div class="spec-val">${o.shipping_phone||'—'}</div></div>
-      <div><div class="spec-label">Country</div><div class="spec-val">${o.shipping_country}</div></div>
-      <div><div class="spec-label">City</div><div class="spec-val">${o.shipping_city}</div></div>
-      <div><div class="spec-label">Company</div><div class="spec-val">${o.shipping_company||'—'}</div></div>
-      <div style="grid-column:1/-1"><div class="spec-label">Address</div><div class="spec-val">${o.shipping_address}</div></div>
-      <div><div class="spec-label">Payment</div><div class="spec-val">${o.payment_method}</div></div>
-      <div><div class="spec-label">Total</div><div class="spec-val" style="color:var(--teal);font-family:'Inter',sans-serif;font-size:1.1rem">$${o.total_amount}</div></div>
-      <div style="grid-column:1/-1"><div class="spec-label">Items</div><div class="spec-val">${items.map(i=>`${getProduct(i.product_slug)?.name||i.product_slug} × ${i.quantity}`).join('<br>')}</div></div>
-      ${o.notes?`<div style="grid-column:1/-1"><div class="spec-label">Notes</div><div class="spec-val">${o.notes}</div></div>`:''}
+      <div><div class="spec-label">Reference</div><div class="spec-val" style="color:var(--teal)">${esc(o.ref_code)}</div></div>
+      <div><div class="spec-label">Date</div><div class="spec-val">${esc(new Date(o.created_at).toLocaleString())}</div></div>
+      <div><div class="spec-label">Type</div><div class="spec-val" style="text-transform:capitalize">${esc(o.order_type)}</div></div>
+      <div><div class="spec-label">Status</div><div class="spec-val"><span class="status-badge status-preorder" style="text-transform:capitalize">${esc(String(o.status||'').replace(/_/g,' '))}</span></div></div>
+      <div><div class="spec-label">Name</div><div class="spec-val">${esc(o.shipping_name)}</div></div>
+      <div><div class="spec-label">Email</div><div class="spec-val">${esc(o.shipping_email)}</div></div>
+      <div><div class="spec-label">Phone</div><div class="spec-val">${esc(o.shipping_phone||'—')}</div></div>
+      <div><div class="spec-label">Country</div><div class="spec-val">${esc(o.shipping_country)}</div></div>
+      <div><div class="spec-label">City</div><div class="spec-val">${esc(o.shipping_city)}</div></div>
+      <div><div class="spec-label">Company</div><div class="spec-val">${esc(o.shipping_company||'—')}</div></div>
+      <div style="grid-column:1/-1"><div class="spec-label">Address</div><div class="spec-val">${esc(o.shipping_address)}</div></div>
+      <div><div class="spec-label">Payment</div><div class="spec-val">${esc(o.payment_method)}</div></div>
+      <div><div class="spec-label">Total</div><div class="spec-val" style="color:var(--teal);font-family:'Inter',sans-serif;font-size:1.1rem">$${esc(o.total_amount)}</div></div>
+      <div style="grid-column:1/-1"><div class="spec-label">Items</div><div class="spec-val">${items.map(i=>`${esc(getProduct(i.product_slug)?.name||i.product_slug)} × ${esc(i.quantity)}`).join('<br>')}</div></div>
+      ${o.notes?`<div style="grid-column:1/-1"><div class="spec-label">Notes</div><div class="spec-val">${esc(o.notes)}</div></div>`:''}
     </div>`;
   panel.style.display='block';
   panel.scrollIntoView({behavior:'smooth',block:'nearest'});

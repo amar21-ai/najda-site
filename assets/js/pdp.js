@@ -75,12 +75,12 @@ function showProductDetail(productId) {
   document.getElementById('pdp-title').textContent = p.name;
   document.getElementById('pdp-price').textContent = getPriceLabel(p);
   document.getElementById('pdp-full-desc').textContent = p.fullDesc;
-  document.getElementById('pdp-features-list').innerHTML = p.features.map(f=>`<li>${f}</li>`).join('');
-  document.getElementById('pdp-use-cases').innerHTML = p.useCases.map(u=>`<span class="use-case-tag">${u}</span>`).join('');
+  document.getElementById('pdp-features-list').innerHTML = p.features.map(f=>`<li>${esc(f)}</li>`).join('');
+  document.getElementById('pdp-use-cases').innerHTML = p.useCases.map(u=>`<span class="use-case-tag">${esc(u)}</span>`).join('');
   document.getElementById('pdp-sidebar-price').textContent = getPriceLabel(p);
   document.getElementById('pdp-qty-select').value = '1';
-  document.getElementById('pdp-specs-table').innerHTML = p.specs.map(s=>`<tr><td>${s.l}</td><td>${s.v}</td></tr>`).join('');
-  document.getElementById('pdp-faqs').innerHTML = p.faqs.map(f=>`<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">${f.q}<span>+</span></div><div class="faq-a">${f.a}</div></div>`).join('');
+  document.getElementById('pdp-specs-table').innerHTML = p.specs.map(s=>`<tr><td>${esc(s.l)}</td><td>${esc(s.v)}</td></tr>`).join('');
+  document.getElementById('pdp-faqs').innerHTML = p.faqs.map(f=>`<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">${esc(f.q)}<span>+</span></div><div class="faq-a">${esc(f.a)}</div></div>`).join('');
 
   const sizeSelector = document.getElementById('pdp-size-selector');
   const sizeBtns     = document.getElementById('pdp-size-btns');
@@ -88,7 +88,7 @@ function showProductDetail(productId) {
   if (p.sizes && p.sizes.length > 0) {
     sizeSelector.style.display = 'flex';
     sizeBtns.innerHTML = p.sizes.map(s =>
-      `<button class="size-btn" data-size="${s}" onclick="pdpSelectSize('${s}',this)">${s}</button>`
+      `<button class="size-btn" data-size="${esc(s)}" onclick="pdpSelectSize('${esc(s)}',this)">${esc(s)}</button>`
     ).join('');
     if (sizeLbl) sizeLbl.textContent = 'Select a size';
     window._pdpSelectedSize = null;

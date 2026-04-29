@@ -103,7 +103,7 @@ function buildReview() {
   const city = document.getElementById('co-city').value;
   const address = document.getElementById('co-address').value;
   const company = document.getElementById('co-company').value;
-  document.getElementById('review-shipping').innerHTML = `<strong style="color:var(--white)">${name}</strong>${company?' · '+company:''}<br>${email}<br>${phone}<br>${address}, ${city}, ${country}`;
+  document.getElementById('review-shipping').innerHTML = `<strong style="color:var(--white)">${esc(name)}</strong>${company?' · '+esc(company):''}<br>${esc(email)}<br>${esc(phone)}<br>${esc(address)}, ${esc(city)}, ${esc(country)}`;
   const payLabels = { card:'💳 Credit / Debit Card', bank:'🏦 Bank Transfer', cod:'💵 Cash on Delivery' };
   document.getElementById('review-payment').textContent = payLabels[selectedPayment] || selectedPayment;
   const codFee = selectedPayment==='cod' ? getCodFee() : 0;
@@ -116,7 +116,7 @@ function buildReview() {
       <div style="width:36px;height:36px;border:1px solid var(--border-strong);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:var(--amber);flex-shrink:0">
         ${item.emoji || '<svg viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;6&quot;/></svg>'}
       </div>
-      <div style="flex:1"><div style="font-size:0.9rem;font-weight:600;color:var(--white)">${item.name}</div><div style="font-size:0.78rem;color:var(--muted)">Qty: ${item.qty}</div></div>
+      <div style="flex:1"><div style="font-size:0.9rem;font-weight:600;color:var(--white)">${esc(item.name)}</div><div style="font-size:0.78rem;color:var(--muted)">Qty: ${esc(item.qty)}</div></div>
       <div class="tabular" style="font-size:0.92rem;font-weight:700;color:var(--white);letter-spacing:-0.01em">${fmtMoney(getItemPrice(item)*item.qty)}</div>
     </div>`).join('');
 }
@@ -126,8 +126,8 @@ function renderCheckoutSummary() {
   if (!container) return;
   container.innerHTML = CART.map(item=>`
     <div class="order-summary-item">
-      <div class="osi-emoji">${item.emoji || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 4v2M12 18v2"/></svg>'}<div class="osi-qty-badge">${item.qty}</div></div>
-      <div class="osi-info"><div class="osi-name">${item.name}</div></div>
+      <div class="osi-emoji">${item.emoji || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 4v2M12 18v2"/></svg>'}<div class="osi-qty-badge">${esc(item.qty)}</div></div>
+      <div class="osi-info"><div class="osi-name">${esc(item.name)}</div></div>
       <div class="osi-price">${fmtMoney(getItemPrice(item)*item.qty)}</div>
     </div>`).join('');
   const _codFee = selectedPayment==='cod' ? getCodFee() : 0;

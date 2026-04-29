@@ -20,7 +20,7 @@ const AUTH = {
       });
     } catch(e) { return { error: 'Registration failed. Please try again.' }; }
     const row = data[0];
-    const user = { id: row.id, firstName: row.first_name, lastName: row.last_name, name: row.first_name + ' ' + row.last_name, email: row.email };
+    const user = { id: row.id, firstName: row.first_name, lastName: row.last_name, name: row.first_name + ' ' + row.last_name, email: row.email, isAdmin: row.is_admin === true };
     this.setCurrentUser(user);
     return { user };
   },
@@ -30,7 +30,7 @@ const AUTH = {
     if (!data || data.length === 0) return { error: 'No account found with this email address.' };
     const row = data[0];
     if (row.password_hash !== password) return { error: 'Incorrect password. Please try again.' };
-    const user = { id: row.id, firstName: row.first_name, lastName: row.last_name, name: row.first_name + ' ' + row.last_name, email: row.email };
+    const user = { id: row.id, firstName: row.first_name, lastName: row.last_name, name: row.first_name + ' ' + row.last_name, email: row.email, isAdmin: row.is_admin === true };
     this.setCurrentUser(user);
     return { user };
   },

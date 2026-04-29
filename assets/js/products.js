@@ -28,8 +28,8 @@ function renderProducts(containerId, products) {
 
     const sizeRow = p.sizes ? `
       <div class="card-size-row">
-        <span class="card-size-label" id="card-size-lbl-${p.id}">Size: <strong>${CARD_SIZES[p.id]||'—'}</strong></span>
-        ${p.sizes.map(s=>`<button class="card-size-btn${(CARD_SIZES[p.id]===s)?' selected':''}" data-pid="${p.id}" data-size="${s}" onclick="setCardSize('${p.id}','${s}',this)">${s}</button>`).join('')}
+        <span class="card-size-label" id="card-size-lbl-${esc(p.id)}">Size: <strong>${esc(CARD_SIZES[p.id]||'—')}</strong></span>
+        ${p.sizes.map(s=>`<button class="card-size-btn${(CARD_SIZES[p.id]===s)?' selected':''}" data-pid="${esc(p.id)}" data-size="${esc(s)}" onclick="setCardSize('${esc(p.id)}','${esc(s)}',this)">${esc(s)}</button>`).join('')}
       </div>` : '';
 
     const subscriptionLabel = p.subscriptionUSD
@@ -46,16 +46,16 @@ function renderProducts(containerId, products) {
         <div class="product-badge">Pre-order</div>
       </div>
       <div class="product-info">
-        <div class="product-name">${p.name}</div>
-        <div class="product-desc">${p.shortDesc}</div>
-        <ul class="product-features">${p.features.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul>
+        <div class="product-name">${esc(p.name)}</div>
+        <div class="product-desc">${esc(p.shortDesc)}</div>
+        <ul class="product-features">${p.features.slice(0,4).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
         <div class="product-cta-block">
           ${sizeRow}
-          <div class="product-price">${getPriceLabel(p)} ${subscriptionLabel}</div>
+          <div class="product-price">${esc(getPriceLabel(p))} ${subscriptionLabel}</div>
           <div class="product-btns">
-            <button class="btn-sm btn-teal" onclick="pdpQuickBuy('${p.id}')">Buy now</button>
-            <button class="btn-sm btn-add-cart" onclick="addToCart('${p.id}',1)">Add to cart</button>
-            <button class="btn-sm btn-ghost" onclick="showProductDetail('${p.id}')">Details</button>
+            <button class="btn-sm btn-teal" onclick="pdpQuickBuy('${esc(p.id)}')">Buy now</button>
+            <button class="btn-sm btn-add-cart" onclick="addToCart('${esc(p.id)}',1)">Add to cart</button>
+            <button class="btn-sm btn-ghost" onclick="showProductDetail('${esc(p.id)}')">Details</button>
           </div>
         </div>
       </div>

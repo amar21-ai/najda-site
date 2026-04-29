@@ -3,6 +3,16 @@
 // ================================================================
 function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 function isPhone(v) { return v.replace(/[\s\-\+\(\)]/g,'').length>=7; }
+
+// HTML-escape helper — use for any string that's interpolated into innerHTML
+// where the source could be attacker-influenced (DB rows, form input, URL).
+// Returns '' for null/undefined so templates don't print "undefined".
+function esc(v) {
+  if (v == null) return '';
+  return String(v).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
 function validateField(id, errId, check) {
   const el=document.getElementById(id); const err=document.getElementById(errId);
   if (!el||!err) return true;

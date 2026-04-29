@@ -92,15 +92,15 @@ function renderCartItems() {
     <div class="cart-item">
       <div class="cart-item-emoji">${item.emoji || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 4v2M12 18v2"/></svg>'}</div>
       <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-price">${getItemPriceLabel(item)}</div>
+        <div class="cart-item-name">${esc(item.name)}</div>
+        <div class="cart-item-price">${esc(getItemPriceLabel(item))}</div>
         <div class="cart-item-controls">
-          <button class="ci-qty-btn" onclick="updateCartQty('${item.id}',-1)">−</button>
-          <span class="ci-qty">${item.qty}</span>
-          <button class="ci-qty-btn" onclick="updateCartQty('${item.id}',1)">+</button>
+          <button class="ci-qty-btn" onclick="updateCartQty('${esc(item.id)}',-1)">−</button>
+          <span class="ci-qty">${esc(item.qty)}</span>
+          <button class="ci-qty-btn" onclick="updateCartQty('${esc(item.id)}',1)">+</button>
         </div>
       </div>
-      <button class="cart-item-remove" onclick="removeFromCart('${item.id}')" title="Remove">✕</button>
+      <button class="cart-item-remove" onclick="removeFromCart('${esc(item.id)}')" title="Remove">✕</button>
     </div>`).join('');
   document.getElementById('cart-subtotal-val').textContent = fmtMoney(getCartTotal());
   if (footer) footer.style.display = 'block';
