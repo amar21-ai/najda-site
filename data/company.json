@@ -1,46 +1,46 @@
 {
   "name": "NAJDA",
-  "fullName": "NAJDA Maritime Safety",
+  "fullName": "NAJDA",
   "tagline": "Every second matters. NAJDA turns data into rescue.",
-  "shortBlurb": "Smart maritime wearables that protect lives at sea. GPS tracking, vital monitoring, and instant emergency response — worn comfortably, trusted absolutely.",
+  "shortBlurb": "The maritime safety wearable for the people who watch the water. Engineered in Cairo. Launching July 2026.",
   "newsletter": {
-    "title": "Stay informed about launch dates:",
-    "placeholder": "your@email.com",
-    "cta": "Notify Me"
+    "title": "We'll tell you when it ships.",
+    "placeholder": "you@example.com",
+    "cta": "Notify me"
   },
   "footerColumns": [
     {
-      "title": "Products",
+      "title": "Product",
       "links": [
-        { "label": "NAJDA Smart Bracelet",   "action": "showProductDetail('bracelet')" },
-        { "label": "NAJDA Smart Life Jacket","action": "showProductDetail('jacket')" },
-        { "label": "Shop Now",               "action": "showPage('products')" }
+        { "label": "Smart Bracelet", "action": "showProductDetail('bracelet')" },
+        { "label": "Pre-order",      "action": "showPage('products')" },
+        { "label": "How it works",   "action": "showPage('about')" }
       ]
     },
     {
       "title": "Company",
       "links": [
-        { "label": "About NAJDA", "action": "showPage('about')"   },
-        { "label": "Contact Us",  "action": "showPage('contact')" },
-        { "label": "Press Kit",   "action": "showPage('home')"    },
-        { "label": "Careers",     "action": "showPage('home')"    }
+        { "label": "About NAJDA",   "action": "showPage('about')" },
+        { "label": "Contact",       "action": "showPage('contact')" },
+        { "label": "Press",         "action": "showPage('contact')" },
+        { "label": "Fleet pricing", "action": "showPage('contact')" }
       ]
     },
     {
       "title": "Support",
       "links": [
-        { "label": "Help Center",     "action": "showPage('contact')"  },
-        { "label": "Product FAQs",    "action": "showPage('products')" },
-        { "label": "Shipping Info",   "action": "showPage('home')"     },
-        { "label": "Returns Policy",  "action": "showPage('home')"     }
+        { "label": "Help",           "action": "showPage('contact')" },
+        { "label": "Specifications", "action": "showPage('products')" },
+        { "label": "Shipping",       "action": "showPage('contact')" },
+        { "label": "Returns",        "action": "showPage('contact')" }
       ]
     }
   ],
   "legal": {
-    "copyright": "© 2025 NAJDA Maritime Safety. All rights reserved.",
+    "copyright": "© 2026 NAJDA · Engineered in Cairo · Launching July 2026",
     "links": [
-      { "label": "Privacy Policy",  "href": "#" },
-      { "label": "Terms of Service","href": "#" }
+      { "label": "Privacy", "href": "#" },
+      { "label": "Terms",   "href": "#" }
     ]
   }
 }

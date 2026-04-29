@@ -1,7 +1,8 @@
 {
   "contactPage": [
-    { "q": "When will devices ship?",               "a": "We are targeting Q3 2025 for first-batch preorder shipments. You'll receive regular updates via email from the moment your preorder is placed." },
-    { "q": "Do you offer bulk or fleet pricing?",   "a": "Yes. For orders of 10+ units (maritime companies, dive schools, fishing fleets), we offer customized fleet pricing and management dashboards. Contact us directly." },
-    { "q": "Can I cancel my preorder?",             "a": "Preorders can be cancelled or modified up to 30 days before your confirmed ship date. Full refunds are processed within 5–7 business days." }
+    { "q": "When does the bracelet ship?",          "a": "First-batch pre-order shipments are scheduled for the week of July 14, 2026. We email a tracking number 48 hours before yours leaves the warehouse." },
+    { "q": "Do you offer fleet pricing?",            "a": "Yes. For orders of 8 or more — dive operators, fishing fleets, resorts, schools — we offer fleet pricing, a shared dashboard, and direct support. Tell us about your operation in the message form." },
+    { "q": "Can I cancel my pre-order?",             "a": "Yes — up to 30 days before your confirmed ship date. Full refunds clear within 5–7 business days. The bracelet hasn't shipped, so nothing has been charged yet." },
+    { "q": "Is the $10/month service required?",     "a": "The bracelet's SOS function works without a subscription — it broadcasts a distress signal regardless. The $10/month covers the satellite uplink for routine vital-sign and location reporting to family and rescue services. Cancel anytime." }
   ]
 }

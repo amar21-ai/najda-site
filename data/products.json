@@ -2,61 +2,65 @@
   {
     "id": "bracelet",
     "name": "NAJDA Smart Bracelet",
-    "emoji": "⌚",
+    "emoji": null,
     "cardImage": "/assets/images/products/bracelet-hero.jpg",
     "media": [
       { "type": "image", "src": "/assets/images/products/bracelet-hero.jpg",     "alt": "NAJDA Smart Bracelet — hero" },
       { "type": "image", "src": "/assets/images/products/bracelet-features.jpg", "alt": "NAJDA Smart Bracelet — features" },
       { "type": "image", "src": "/assets/images/products/bracelet-user.jpg",     "alt": "NAJDA Smart Bracelet — worn" }
     ],
-    "shortDesc": "The most advanced wearable maritime safety device ever made. Worn like a watch, trusted like a lifeline.",
-    "fullDesc": "The NAJDA Smart Bracelet is the culmination of three years of research with maritime rescue services, deep-sea divers, and offshore professionals. It fits comfortably on your wrist — indistinguishable from a high-end sports watch — but packs military-grade GPS tracking, two-way satellite communication, and medical-grade biometric monitoring into a 42mm waterproof case.",
+    "shortDesc": "GPS, vital signs, and shark deterrence on one wrist. Broadcasts over satellite to family and rescue services in real time.",
+    "fullDesc": "A 42mm bracelet engineered in Cairo and tested in the Red Sea. The Smart Bracelet broadcasts location, heart rate, and oxygen saturation over the Iridium satellite network every six seconds — so rescue services and family see not just where the wearer is, but how the wearer is. Always-on electromagnetic shark-deterrent field, IP68 to 50 meters, 72-hour battery on a single charge.",
     "features": [
-      "GPS tracking (sub-3m accuracy)",
-      "Two-way satellite communication",
-      "One-touch SOS emergency trigger",
-      "Heart rate monitoring (24/7)",
-      "SpO2 blood oxygen monitoring",
-      "IP68 waterproof (50m rated)",
-      "72-hour battery life",
-      "Emergency LED beacon"
+      "GPS — sub-3 meter accuracy",
+      "Two-way satellite uplink (Iridium)",
+      "One-touch SOS to rescue services",
+      "Heart rate, every six seconds",
+      "Blood oxygen monitoring (SpO₂)",
+      "Electromagnetic shark deterrent",
+      "IP68 — depth-tested to 50m",
+      "72-hour battery, 7-day standby"
     ],
     "specs": [
       { "l": "Weight", "v": "58g" },
-      { "l": "Battery", "v": "72 hours" },
-      { "l": "Water Rating", "v": "IP68 / 50m" },
-      { "l": "GPS Accuracy", "v": "Sub-3 meters" },
-      { "l": "Satellite Network", "v": "Iridium / Starlink" },
+      { "l": "Battery", "v": "72 hours active · 7 days standby" },
+      { "l": "Water rating", "v": "IP68 / 50m continuous" },
+      { "l": "GPS accuracy", "v": "Sub-3 meters" },
+      { "l": "Satellite", "v": "Iridium SBD" },
       { "l": "Display", "v": "1.4\" AMOLED" },
-      { "l": "Connectivity", "v": "BLE 5.3 + Satellite" },
-      { "l": "SOS Response", "v": "< 30 seconds" },
-      { "l": "Case Size", "v": "42mm" },
-      { "l": "Strap Material", "v": "Marine-grade silicone" },
-      { "l": "Operating Temp", "v": "-20°C to +60°C" },
-      { "l": "Certifications", "v": "IP68, CE, FCC, SOLAS" }
+      { "l": "Connectivity", "v": "BLE 5.3 + Iridium" },
+      { "l": "SOS response", "v": "< 30 seconds" },
+      { "l": "Case size", "v": "42mm" },
+      { "l": "Strap", "v": "Marine-grade silicone" },
+      { "l": "Operating range", "v": "-20°C to +60°C" },
+      { "l": "Certifications", "v": "IP68 · CE · FCC · SOLAS-aligned" }
     ],
-    "priceUSD": 200,
-    "priceEGP": 9999,
+    "priceUSD": 150,
+    "priceEGP": 7499,
+    "subscriptionUSD": 10,
+    "subscriptionEGP": 499,
     "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
     "useCases": [
-      "Offshore sailors and racing crew",
-      "Open-water swimmers and triathletes",
-      "Maritime workers and fishing crews",
-      "Recreational boaters and kayakers",
-      "Dive instructors and technical divers"
+      "Snorkelers and recreational divers",
+      "Open-water swimmers",
+      "Fishing crews",
+      "Dive-tour operators",
+      "Offshore workers"
     ],
     "faqs": [
-      { "q": "How waterproof is the bracelet?",           "a": "Rated IP68 and tested to 50 meters continuous submersion. Suitable for diving, swimming, and all maritime conditions." },
-      { "q": "Does GPS work offshore?",                   "a": "Yes. The bracelet uses both cellular GPS and satellite-based positioning via our Iridium/Starlink integration — works anywhere on earth." },
-      { "q": "How does the SOS trigger work?",            "a": "Press and hold the SOS button for 3 seconds. It broadcasts your GPS position, vitals, and emergency alert to rescue services and your registered contacts simultaneously." },
-      { "q": "What's the battery life in emergency mode?","a": "In SOS mode with continuous GPS broadcasting, the bracelet maintains 24 hours of operation — sufficient for most maritime search and rescue scenarios." }
+      { "q": "How waterproof is the bracelet?",            "a": "Rated IP68 and tested to 50 meters of continuous submersion. Suitable for diving, snorkeling, and survival conditions." },
+      { "q": "Does GPS work offshore?",                    "a": "Yes. The bracelet broadcasts over the Iridium satellite network — anywhere on earth, no phone or cellular coverage required." },
+      { "q": "How does the SOS trigger work?",             "a": "Press and hold the side button for 3 seconds. The bracelet broadcasts your GPS position, vital signs, and a distress signal to rescue services and your family at the same time." },
+      { "q": "What's the battery life in SOS mode?",       "a": "In continuous SOS broadcast, the bracelet maintains 24 hours of operation — sufficient for the great majority of maritime search-and-rescue scenarios." },
+      { "q": "Is the $10 / month service required?",       "a": "The SOS function works without a subscription — the bracelet broadcasts a distress signal regardless. The subscription covers the satellite uplink for routine vital-sign and location reporting to family and rescue services. Cancel anytime." }
     ],
-    "status": "preorder"
+    "status": "preorder",
+    "visible": true
   },
   {
     "id": "jacket",
     "name": "NAJDA Smart Life Jacket",
-    "emoji": "🦺",
+    "emoji": null,
     "cardImage": "/assets/images/products/jacket-hero.jpg",
     "media": [
       { "type": "image", "src": "/assets/images/products/jacket-hero.jpg",   "alt": "NAJDA Smart Life Jacket — annotated hero" },
@@ -65,48 +69,49 @@
       { "type": "image", "src": "/assets/images/products/jacket-front.jpg",  "alt": "NAJDA Smart Life Jacket — front flat" },
       { "type": "video", "src": "/assets/images/products/jacket-promo.mp4",  "alt": "NAJDA Smart Life Jacket — promotional video" }
     ],
-    "shortDesc": "A certified life jacket reinvented with intelligent sensors, GPS tracking, and active rescue coordination technology.",
-    "fullDesc": "The NAJDA Smart Life Jacket takes the most fundamental piece of maritime safety equipment and adds a layer of intelligence that changes everything. When you go in the water — intentionally or not — the jacket works for you: auto-deploying, broadcasting your position, monitoring your condition, and actively coordinating with rescue services so help reaches you faster.",
+    "shortDesc": "A certified life jacket with intelligent sensors, GPS, and rescue-coordination uplink. Coming after the bracelet launch.",
+    "fullDesc": "The NAJDA Smart Life Jacket adds intelligence to the most fundamental piece of maritime safety equipment. On water contact, the jacket auto-inflates, broadcasts its position, monitors the wearer's vital signs, and coordinates with rescue services so help reaches the wearer faster.",
     "features": [
       "Auto-inflation on water contact",
       "GPS location broadcasting",
       "Vital signs monitoring",
-      "Night vision LED strips (360°)",
+      "360° LED visibility strips",
       "Integrated heating elements",
       "Rescue coordination uplink",
-      "Water entry detection",
+      "Water-entry detection",
       "72-hour emergency beacon"
     ],
     "specs": [
-      { "l": "Buoyancy", "v": "275N ISO 12402-2" },
+      { "l": "Buoyancy", "v": "275N — ISO 12402-2" },
       { "l": "Auto-inflation", "v": "< 5 seconds" },
-      { "l": "GPS Beacon", "v": "Active on water contact" },
-      { "l": "LED Visibility", "v": "360° / 2 nautical miles" },
+      { "l": "GPS beacon", "v": "Active on water contact" },
+      { "l": "LED visibility", "v": "360° / 2 nautical miles" },
       { "l": "Battery", "v": "7 days standby" },
-      { "l": "Heating Range", "v": "+8°C body temp hold" },
-      { "l": "Satellite", "v": "Automatic on activation" },
+      { "l": "Heating", "v": "+8°C body-temp hold" },
+      { "l": "Satellite", "v": "Iridium · automatic on activation" },
       { "l": "Certification", "v": "ISO 12402 Class A" },
       { "l": "Sizes", "v": "XS, S, M, L, XL, XXL" },
       { "l": "Weight", "v": "850g" },
-      { "l": "CO2 Cylinder", "v": "33g replaceable" },
-      { "l": "Operating Temp", "v": "-30°C to +60°C" }
+      { "l": "CO₂ cylinder", "v": "33g replaceable" },
+      { "l": "Operating range", "v": "-30°C to +60°C" }
     ],
     "priceUSD": 200,
     "priceEGP": 9999,
     "sizes": null,
     "useCases": [
       "Commercial maritime crew",
-      "Offshore wind farm workers",
+      "Offshore wind-farm workers",
       "Coast guard and rescue services",
       "Deep-sea fishing fleets",
-      "Military and naval personnel"
+      "Naval personnel"
     ],
     "faqs": [
-      { "q": "Is it a certified life jacket?",                    "a": "Yes. The NAJDA Smart Life Jacket meets ISO 12402 Class A certification (275N buoyancy) — the highest standard for offshore survival." },
-      { "q": "Does the heating actually work?",                   "a": "The integrated heating elements maintain core temperature in water down to 5°C — significantly extending survival time in cold water emergencies." },
-      { "q": "Can rescue services see me?",                       "a": "Yes. On water activation, the jacket immediately transmits your GPS position and vital signs to maritime rescue coordination centers and your vessel's bridge." },
-      { "q": "How often does the CO2 cylinder need replacing?",   "a": "The cylinder should be replaced after each manual or automatic inflation, or every 2 years as a preventive measure — whichever comes first." }
+      { "q": "Is it a certified life jacket?",                  "a": "Yes. The NAJDA Smart Life Jacket meets ISO 12402 Class A certification (275N buoyancy) — the highest standard for offshore survival." },
+      { "q": "Does the heating actually work?",                 "a": "The integrated heating elements maintain core temperature in water down to 5°C — significantly extending survival time in cold-water emergencies." },
+      { "q": "Can rescue services see me?",                     "a": "Yes. On water activation, the jacket transmits GPS position and vital signs to maritime rescue coordination centers and the vessel's bridge." },
+      { "q": "How often does the CO₂ cylinder need replacing?", "a": "The cylinder should be replaced after each manual or automatic inflation, or every two years as a preventive measure — whichever comes first." }
     ],
-    "status": "preorder"
+    "status": "future",
+    "visible": false
   }
 ]
