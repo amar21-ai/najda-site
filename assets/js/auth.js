@@ -17,6 +17,65 @@
 // AUTH.getCurrentUser() to read it synchronously.
 let _profileCache = null;
 
+// Map a Supabase AuthError to a user-facing message. Handles:
+//   - AuthRetryableFetchError (5xx from Supabase, often empty body)
+//   - AuthApiError with a real text message
+//   - Network failures (TypeError "Failed to fetch")
+//   - Empty error bodies that previously rendered as "{}"
+// `flow` is "register" or "login" so we can pick the right fallback copy.
+function _friendlyAuthError(error, flow) {
+  const name = (error && error.name)    || '';
+  const raw  = (error && error.message) || '';
+  const status = (error && error.status) || 0;
+
+  // 5xx / retryable transport errors — Supabase project is overloaded
+  // OR the server-side email send (custom SMTP) failed/timed out.
+  if (
+    name === 'AuthRetryableFetchError' ||
+    name === 'AuthUnknownError' ||
+    (status >= 500 && status < 600)
+  ) {
+    return flow === 'register'
+      ? "We couldn't reach our auth server right now. This often means the email service is misconfigured. Please try again in a moment, or contact support if it keeps happening."
+      : "We couldn't reach our auth server right now. Please try again in a moment.";
+  }
+
+  // Network-layer failure (browser couldn't even open the connection).
+  if (name === 'TypeError' && /failed to fetch|network/i.test(raw)) {
+    return 'Network problem. Please check your internet connection and try again.';
+  }
+
+  // Known semantic errors with text messages we recognize.
+  if (/already registered|already exists|user already/i.test(raw)) {
+    return 'An account with this email already exists. Please sign in instead.';
+  }
+  if (/invalid login credentials/i.test(raw)) {
+    return 'Email or password is incorrect.';
+  }
+  if (/email not confirmed/i.test(raw)) {
+    return 'Please confirm your email address before signing in. Check your inbox for the verification link.';
+  }
+  if (/invalid.*email|email.*invalid/i.test(raw)) {
+    return 'Please enter a valid email address.';
+  }
+  if (/password.*weak|weak.*password|password.*at least|password should be at least/i.test(raw)) {
+    return 'Password is too weak. Use at least 8 characters with a mix of letters and numbers.';
+  }
+  if (/rate.?limit|too many/i.test(raw)) {
+    return flow === 'register'
+      ? "We've sent too many emails to this address recently. Please wait a few minutes and try again."
+      : 'Too many sign-in attempts. Please wait a moment and try again.';
+  }
+
+  // Pass through anything that looks like a real human-readable message.
+  if (raw && raw.length > 1 && raw.length < 200 && raw[0] !== '{') return raw;
+
+  // Last resort.
+  return flow === 'register'
+    ? 'Registration failed. Please try again or contact support.'
+    : 'Sign-in failed. Please try again.';
+}
+
 const AUTH = {
   /** Synchronous read used by render code. May be stale by a few ms after
    *  a sign-in/out — pages re-render via updateNavAuth() in those events. */
@@ -35,27 +94,8 @@ const AUTH = {
       },
     });
     if (error) {
-      console.warn('[auth] signUp error:', error);
-      const raw = (error && error.message) || '';
-      // Map known patterns to friendly copy. Anything that doesn't match
-      // and looks like raw JSON / unhelpful content gets a generic fallback
-      // instead of being shown verbatim ("{}" was leaking through before).
-      let msg;
-      if (/already registered|already exists|user already/i.test(raw)) {
-        msg = 'An account with this email already exists. Please sign in instead.';
-      } else if (/invalid.*email|email.*invalid/i.test(raw)) {
-        msg = 'Please enter a valid email address.';
-      } else if (/password.*weak|weak.*password|password.*at least/i.test(raw)) {
-        msg = 'Password is too weak. Use at least 8 characters with a mix of letters and numbers.';
-      } else if (/rate.?limit|too many/i.test(raw)) {
-        msg = "We've sent too many emails to this address recently. Please wait a few minutes and try again.";
-      } else if (raw && raw.length > 1 && raw.length < 200 && raw[0] !== '{') {
-        // Looks like a real human-readable error message — pass it through.
-        msg = raw;
-      } else {
-        msg = 'Registration failed. Please try again or contact support.';
-      }
-      return { error: msg };
+      console.warn('[auth] signUp error:', error, 'name:', error?.name, 'status:', error?.status);
+      return { error: _friendlyAuthError(error, 'register') };
     }
     // Create the profile row. RLS requires auth.uid() = id.
     if (data.user) {
@@ -90,21 +130,8 @@ const AUTH = {
       password,
     });
     if (error) {
-      console.warn('[auth] signIn error:', error);
-      const raw = (error && error.message) || '';
-      let msg;
-      if (/invalid login credentials/i.test(raw)) {
-        msg = 'Email or password is incorrect.';
-      } else if (/email not confirmed/i.test(raw)) {
-        msg = 'Please confirm your email address before signing in. Check your inbox for the verification link.';
-      } else if (/rate.?limit|too many/i.test(raw)) {
-        msg = 'Too many sign-in attempts. Please wait a moment and try again.';
-      } else if (raw && raw.length > 1 && raw.length < 200 && raw[0] !== '{') {
-        msg = raw;
-      } else {
-        msg = 'Sign-in failed. Please try again.';
-      }
-      return { error: msg };
+      console.warn('[auth] signIn error:', error, 'name:', error?.name, 'status:', error?.status);
+      return { error: _friendlyAuthError(error, 'login') };
     }
     await _refreshProfile();
     return { user: _profileCache };
