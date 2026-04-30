@@ -49,23 +49,62 @@ function _authHeaders() {
   };
 }
 
+// fetch() with timeout — browsers don't kill hanging requests by default,
+// so a slow Supabase response would freeze the UI indefinitely. AbortController
+// fires after `timeoutMs` and the wrapper throws a friendly Error.
+const _DEFAULT_TIMEOUT_MS = 8000;
+async function _fetchWithTimeout(url, options, timeoutMs) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs || _DEFAULT_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...options, signal: ctrl.signal });
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('Request timed out. Please check your connection and try again.');
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Pull a human-readable message out of a PostgREST / Supabase error body.
+// Never returns the empty-object dump "{}" that we used to throw.
+function _extractErrorMessage(data, status) {
+  if (!data || typeof data !== 'object') return `Request failed (HTTP ${status || '?'}).`;
+  return data.message
+      || data.error_description
+      || data.msg
+      || data.error
+      || data.hint
+      || data.details
+      || `Request failed (HTTP ${status || '?'}).`;
+}
+
 const SB = {
   async get(table, query) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, { headers: _authHeaders() });
-    return res.json();
+    const res = await _fetchWithTimeout(
+      `${SUPABASE_URL}/rest/v1/${table}?${query}`,
+      { headers: _authHeaders() }
+    );
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(_extractErrorMessage(data, res.status));
+    return data;
   },
   async post(table, body) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
-      method: 'POST', headers: _authHeaders(), body: JSON.stringify(body),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(JSON.stringify(data));
+    const res = await _fetchWithTimeout(
+      `${SUPABASE_URL}/rest/v1/${table}`,
+      { method: 'POST', headers: _authHeaders(), body: JSON.stringify(body) }
+    );
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(_extractErrorMessage(data, res.status));
     return data;
   },
   async patch(table, query, body) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, {
-      method: 'PATCH', headers: _authHeaders(), body: JSON.stringify(body),
-    });
-    return res.json();
+    const res = await _fetchWithTimeout(
+      `${SUPABASE_URL}/rest/v1/${table}?${query}`,
+      { method: 'PATCH', headers: _authHeaders(), body: JSON.stringify(body) }
+    );
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(_extractErrorMessage(data, res.status));
+    return data;
   },
 };

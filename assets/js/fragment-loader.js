@@ -4,7 +4,7 @@
 async function _fetchText(url) {
   // Append a version stamp so browsers can't return a stale cached fragment
   const sep = url.includes('?') ? '&' : '?';
-  const versioned = `${url}${sep}v=20260430e`;
+  const versioned = `${url}${sep}v=20260430f`;
   const res = await fetch(versioned);
   if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
   return res.text();

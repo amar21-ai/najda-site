@@ -35,9 +35,26 @@ const AUTH = {
       },
     });
     if (error) {
-      const msg = /already registered|already exists/i.test(error.message)
-        ? 'An account with this email already exists. Please sign in instead.'
-        : (error.message || 'Registration failed. Please try again.');
+      console.warn('[auth] signUp error:', error);
+      const raw = (error && error.message) || '';
+      // Map known patterns to friendly copy. Anything that doesn't match
+      // and looks like raw JSON / unhelpful content gets a generic fallback
+      // instead of being shown verbatim ("{}" was leaking through before).
+      let msg;
+      if (/already registered|already exists|user already/i.test(raw)) {
+        msg = 'An account with this email already exists. Please sign in instead.';
+      } else if (/invalid.*email|email.*invalid/i.test(raw)) {
+        msg = 'Please enter a valid email address.';
+      } else if (/password.*weak|weak.*password|password.*at least/i.test(raw)) {
+        msg = 'Password is too weak. Use at least 8 characters with a mix of letters and numbers.';
+      } else if (/rate.?limit|too many/i.test(raw)) {
+        msg = "We've sent too many emails to this address recently. Please wait a few minutes and try again.";
+      } else if (raw && raw.length > 1 && raw.length < 200 && raw[0] !== '{') {
+        // Looks like a real human-readable error message — pass it through.
+        msg = raw;
+      } else {
+        msg = 'Registration failed. Please try again or contact support.';
+      }
       return { error: msg };
     }
     // Create the profile row. RLS requires auth.uid() = id.
@@ -73,11 +90,20 @@ const AUTH = {
       password,
     });
     if (error) {
-      const msg = /invalid login credentials/i.test(error.message)
-        ? 'Email or password is incorrect.'
-        : /email not confirmed/i.test(error.message)
-        ? 'Please confirm your email address before signing in. Check your inbox for the verification link.'
-        : (error.message || 'Sign-in failed. Please try again.');
+      console.warn('[auth] signIn error:', error);
+      const raw = (error && error.message) || '';
+      let msg;
+      if (/invalid login credentials/i.test(raw)) {
+        msg = 'Email or password is incorrect.';
+      } else if (/email not confirmed/i.test(raw)) {
+        msg = 'Please confirm your email address before signing in. Check your inbox for the verification link.';
+      } else if (/rate.?limit|too many/i.test(raw)) {
+        msg = 'Too many sign-in attempts. Please wait a moment and try again.';
+      } else if (raw && raw.length > 1 && raw.length < 200 && raw[0] !== '{') {
+        msg = raw;
+      } else {
+        msg = 'Sign-in failed. Please try again.';
+      }
       return { error: msg };
     }
     await _refreshProfile();
