@@ -121,8 +121,13 @@ const AUTH = {
 // verification — when the user has a valid JWT. Without this backfill,
 // orders.user_id has no matching najda_users.id and the FK insert fails.
 async function _refreshProfile() {
-  const sessRes = await sbClient.auth.getUser();
-  const user = sessRes?.data?.user;
+  // Use getSession() (local-only, instant) instead of getUser() which
+  // makes a blocking network round-trip to Supabase to validate the JWT.
+  // A hanging getUser() call locks the bootstrap and the page never
+  // renders. getSession() returns the cached session immediately and
+  // supabase-js auto-refreshes the JWT in the background.
+  const sessRes = await sbClient.auth.getSession();
+  const user = sessRes?.data?.session?.user;
   if (!user) { _profileCache = null; return; }
 
   let profile = null;

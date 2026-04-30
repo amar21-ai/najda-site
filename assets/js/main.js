@@ -28,7 +28,18 @@ async function initApp() {
     //    wait one tick so the cache is populated before updateNavAuth().
     loadCart();
     await new Promise(r => setTimeout(r, 0));
-    if (typeof AUTH !== 'undefined' && AUTH.refresh) await AUTH.refresh();
+    // Defensive: if AUTH.refresh hangs or throws, do NOT block the
+    // bootstrap. The page must render even if auth state can't be loaded.
+    try {
+      if (typeof AUTH !== 'undefined' && AUTH.refresh) {
+        await Promise.race([
+          AUTH.refresh(),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('auth refresh timeout')), 3000)),
+        ]);
+      }
+    } catch (e) {
+      console.warn('[main] AUTH.refresh failed/timed out — continuing without session:', e.message);
+    }
     updateNavAuth();
     initCurrency();
 
