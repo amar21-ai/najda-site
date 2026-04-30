@@ -14,11 +14,20 @@ function pdpSelectMedia(idx) {
   });
 }
 
-function showProductDetail(productId) {
+function showProductDetail(productId, opts) {
   const p = getProduct(productId);
   if (!p) return;
   currentPdpProduct = p;
   document.getElementById('pdp-bread-name').textContent = p.name;
+
+  // URL: /products/<productId>. Skipped when invoked from popstate /
+  // initial-route (the URL is already correct in those cases).
+  if (!opts || opts.skipUrlUpdate !== true) {
+    const path = '/products/' + encodeURIComponent(productId);
+    if (window.location.pathname !== path) {
+      history.pushState({ page: 'detail', productId }, '', path);
+    }
+  }
 
   const thumbsEl   = document.getElementById('pdp-thumbs');
   const fallbackEl = document.getElementById('pdp-emoji-fallback');
@@ -106,7 +115,9 @@ function showProductDetail(productId) {
     if (relatedSection) relatedSection.style.display = '';
     renderProducts('pdp-related', peers);
   }
-  showPage('detail');
+  // skipUrlUpdate — showProductDetail already pushed /products/<id> above
+  // (or the URL is already correct when this came from popstate).
+  showPage('detail', { skipUrlUpdate: true });
 }
 
 function pdpSelectSize(size, btn) {

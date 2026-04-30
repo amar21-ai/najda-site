@@ -52,8 +52,11 @@ async function initApp() {
     initTicker();
     initReveal();
 
-    // Show the home page (matches the old default)
-    showPage('home');
+    // Route based on the current URL — so direct hits on /products,
+    // /about, /products/bracelet etc. land on the right page on first
+    // paint instead of always defaulting to home.
+    if (typeof routeFromURL === 'function') routeFromURL();
+    else showPage('home');
 
     // 7. 3D bracelet viewer — best-effort, must not block page render.
     //    Loaded as ES module so it can pull Three.js from the importmap.
