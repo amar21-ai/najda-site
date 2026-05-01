@@ -9,7 +9,7 @@ let FAQS     = null;
 
 async function loadData() {
   const urls = NAJDA_CONFIG.DATA_URLS;
-  const v = '?v=20260430h';
+  const v = '?v=20260502a';
   const [p, c, co, f] = await Promise.all([
     fetch(urls.products + v).then(r => r.json()),
     fetch(urls.contact  + v).then(r => r.json()),
