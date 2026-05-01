@@ -166,16 +166,12 @@
         }
 
         /* ── Mobile UX cleanup ──────────────────────────────────────────
-           Three changes here, all mobile-only (≤680px):
-           1. Hide the telemetry ticker — its content overflows narrow
-              viewports and gets clipped mid-word ("RED IN", "TE UPLINK").
-              It's brand decoration, not critical info; reclaiming the
-              32px also gives the hero more breathing room.
-           2. Compensate for the hidden ticker — nav was at top:32px to
-              clear it, now sits flush at top:0.
-           3. Make the 3D bracelet stage smaller and quieter — kill the
-              heavy filter:blur halo + float animations that were the
-              other half of the scroll-lag story.
+           Hide the ticker (its content overflows narrow viewports and gets
+           clipped mid-word — it's brand decoration, not critical info).
+           Compensate for the hidden ticker — nav was at top:32px to clear
+           it, now flush at top:0.
+           Make the 3D bracelet stage smaller and quieter — kill the heavy
+           filter:blur halo + float animations that contributed to scroll lag.
         */
         .ticker { display: none; }
         nav { top: 0; }
@@ -189,6 +185,59 @@
         .hero-product-img,
         .hero-3d-fallback { animation: none; }   /* no float */
         .hero-3d-hint { display: none; }
+
+        /* ── Stats bar ─────────────────────────────────────────────────
+           Was: 1 column on small phones, with hard amber-tinted divider
+           lines between every stat (created by gap + .stats-inner's
+           background:var(--border)). Felt like an endless ladder.
+           Now: 2-column grid with bordered cards, no divider lines.
+           The trailing 5th stat spans full width so the row pattern looks
+           intentional instead of ragged.
+        */
+        .stats-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: 0.75rem;
+          background: transparent;
+        }
+        .stat-item {
+          padding: 1rem 1.1rem;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: var(--navy-deep);
+        }
+        .stat-item:last-child {
+          grid-column: 1 / -1;
+          text-align: center;
+        }
+        .stat-num { font-size: 1.6rem; }
+
+        /* ── Trust / Certifications ────────────────────────────────────
+           Was: single column, four full-width cards stacked vertically —
+           occupied a huge amount of scroll real estate.
+           Now: 2x2 grid with internal hairline borders, tighter padding.
+           Renders compact and scannable.
+        */
+        .trust-strip { grid-template-columns: 1fr 1fr; }
+        .trust-cell {
+          padding: 1rem 0.85rem;
+          border-right: 1px solid var(--border);
+          border-bottom: 1px solid var(--border);
+        }
+        .trust-cell:nth-child(2n) { border-right: none; }
+        .trust-cell:nth-last-child(-n+2) { border-bottom: none; }
+        .trust-cell-head { font-size: 0.95rem; }
+        .trust-cell-body { font-size: 0.78rem; line-height: 1.45; }
+
+        /* ── CTA buttons ──────────────────────────────────────────────
+           Was: button stack hugged the left edge because .cta-actions has
+           max-width:320px but no auto-margin to center within the column.
+           Heading stays left-aligned for readability; only the button
+           cluster gets centered.
+        */
+        .cta-section .cta-actions {
+          margin-left: auto;
+          margin-right: auto;
+        }
       }
 
       /* Small phones */
