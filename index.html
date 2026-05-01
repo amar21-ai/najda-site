@@ -29,12 +29,22 @@
     <link rel="stylesheet" href="/assets/css/pages.css?v=20260430g" />
     <link rel="stylesheet" href="/assets/css/responsive.css?v=20260430g" />
 
-    <!-- EmailJS CDN (init happens in /assets/js/email.js) -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- EmailJS CDN (init happens in /assets/js/email.js).
+         Version pinned + SRI'd so a compromised jsdelivr can't substitute
+         a malicious script. Bump version: re-run scripts/regen-sri.py -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"
+      integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"></script>
 
     <!-- Supabase JS client — provides built-in Auth (signUp / signInWithPassword
          / resetPasswordForEmail / JWT sessions). Used by /assets/js/supabase.js -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.1/dist/umd/supabase.min.js"
+      integrity="sha384-sfbOag7cEcqn2DK53T/iBNAH/2cMCf7bSzJDwBhV117A0z/NIj9Usei1jKIBY1Ae"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"></script>
 
     <!-- Three.js import map — used by /assets/js/bracelet-viewer.js for the 3D hero -->
     <script type="importmap">
@@ -70,13 +80,13 @@
 
     <!-- Feature modules -->
     <script src="/assets/js/currency.js?v=20260430g"></script>
-    <script src="/assets/js/auth.js?v=20260430g"></script>
+    <script src="/assets/js/auth.js?v=20260501e"></script>
     <script src="/assets/js/account.js?v=20260430g"></script>
     <script src="/assets/js/cart.js?v=20260430g"></script>
-    <script src="/assets/js/products.js?v=20260430g"></script>
+    <script src="/assets/js/products.js?v=20260501e"></script>
     <script src="/assets/js/pdp.js?v=20260430g"></script>
-    <script src="/assets/js/checkout.js?v=20260430g"></script>
-    <script src="/assets/js/admin.js?v=20260430g"></script>
+    <script src="/assets/js/checkout.js?v=20260501e"></script>
+    <script src="/assets/js/admin.js?v=20260501e"></script>
     <script src="/assets/js/contact.js?v=20260430g"></script>
     <script src="/assets/js/email.js?v=20260430g"></script>
     <script src="/assets/js/nav.js?v=20260430g"></script>

@@ -19,3 +19,11 @@ package-lock.json
 .env
 .env.local
 config/config.js
+
+# Local-only review/audit reports — describe vulnerabilities; never publish.
+SECURITY-AUDIT.md
+CAPACITY-REPORT.md
+
+# Brand PNG exports — generated for off-site use (slides, social, partner decks).
+# Source SVGs in assets/images/brand/ are committed; the rasterized exports stay local.
+assets/images/brand/exports/

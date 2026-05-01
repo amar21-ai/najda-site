@@ -1,0 +1,10 @@
+# NAJDA security disclosure policy
+# https://www.rfc-editor.org/rfc/rfc9116
+#
+# If you've found a security issue, please email us first before
+# publicly disclosing it. We aim to respond within 72 hours.
+
+Contact: mailto:security@najdasafety.com
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: en, ar
+Canonical: https://najdasafety.com/.well-known/security.txt

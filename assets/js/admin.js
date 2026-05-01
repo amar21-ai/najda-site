@@ -6,6 +6,31 @@ let adminFilter = 'all';
 async function renderAdmin() {
   const container = document.getElementById('admin-stats');
   container.innerHTML = '<div style="color:var(--muted);font-size:0.85rem">Loading…</div>';
+
+  // DB-side admin gate. The check in nav.js only hides the menu — anyone
+  // can still call renderAdmin() from DevTools. The real defense is RLS
+  // (which should already block non-admins from reading other users' orders),
+  // but we layer a fresh DB read of `is_admin` as a second gate so the
+  // dashboard never even paints for a non-admin.
+  try {
+    const u = (typeof AUTH !== 'undefined') ? AUTH.getCurrentUser() : null;
+    if (!u) {
+      container.innerHTML = '<div style="color:var(--danger);font-size:0.85rem">Not signed in.</div>';
+      if (typeof showPage === 'function') showPage('home');
+      return;
+    }
+    const rows = await SB.get('najda_users', `id=eq.${encodeURIComponent(u.id)}&select=is_admin&limit=1`);
+    if (!rows || !rows[0] || rows[0].is_admin !== true) {
+      container.innerHTML = '<div style="color:var(--danger);font-size:0.85rem">Access denied.</div>';
+      if (typeof showToast === 'function') showToast('You do not have access to this page.', 'error');
+      if (typeof showPage === 'function') showPage('home');
+      return;
+    }
+  } catch (e) {
+    container.innerHTML = '<div style="color:var(--danger);font-size:0.85rem">Failed to verify access.</div>';
+    return;
+  }
+
   try {
     const orders = await SB.get('orders','select=*,order_items(product_slug,quantity)&order=created_at.desc');
     const braceletOrders = orders.filter(o=>(o.order_items||[]).some(i=>i.product_slug==='bracelet'));

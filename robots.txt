@@ -1,0 +1,14 @@
+# NAJDA — robots.txt
+# Allow indexing of public pages; keep auth/account/checkout/admin
+# out of search engines (they're useless without a session and would
+# just create soft-404 noise on Google).
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /auth
+Disallow: /checkout
+Disallow: /order-success
+
+Sitemap: https://najdasafety.com/sitemap.xml

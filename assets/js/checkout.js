@@ -238,7 +238,9 @@ async function placeOrder() {
     });
 
   } catch(err) {
-    console.error('Order placement error:', err);
+    // Don't log the err object — order placement carries PII (name, email,
+    // address) that could end up in a future Sentry/PostHog capture.
+    console.error('Order placement failed');
     btn.disabled=false; txt.style.display='inline'; spin.style.display='none';
     showToast('Something went wrong. Please try again or contact support.', 'error');
   }

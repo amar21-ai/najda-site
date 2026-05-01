@@ -94,7 +94,9 @@ const AUTH = {
       },
     });
     if (error) {
-      console.warn('[auth] signUp error:', error, 'name:', error?.name, 'status:', error?.status);
+      // Don't log the full error object — leaks Supabase internals to the
+      // user's DevTools and shows up in error trackers if one is added later.
+      console.warn('[auth] signUp failed');
       return { error: _friendlyAuthError(error, 'register') };
     }
     // Create the profile row. RLS requires auth.uid() = id.
@@ -130,7 +132,7 @@ const AUTH = {
       password,
     });
     if (error) {
-      console.warn('[auth] signIn error:', error, 'name:', error?.name, 'status:', error?.status);
+      console.warn('[auth] signIn failed');
       return { error: _friendlyAuthError(error, 'login') };
     }
     await _refreshProfile();
@@ -390,7 +392,7 @@ async function doSignup() {
     // Defensive — register() shouldn't normally throw, but if anything
     // does (network blip, library bug), unblock the UI so the user can
     // retry instead of staring at a frozen spinner.
-    console.error('[auth] doSignup unexpected error:', err);
+    console.error('[auth] doSignup unexpected error');
     setBusy(false);
     showAuthError('Something went wrong. Please check your connection and try again.');
     return;

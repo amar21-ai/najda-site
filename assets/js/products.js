@@ -23,7 +23,7 @@ function renderProducts(containerId, products) {
   const visible = products.filter(p => p.visible !== false);
   el.innerHTML = visible.map(p => {
     const cardVisual = p.cardImage
-      ? `<img class="product-img-photo" src="${p.cardImage}" alt="${p.name}" />`
+      ? `<img class="product-img-photo" src="${esc(p.cardImage)}" alt="${esc(p.name)}" />`
       : `<img class="product-img-symbol" src="/assets/images/brand/najda-symbol-cradle-transparent.svg" alt="" style="width:42%;opacity:0.7" />`;
 
     const sizeRow = p.sizes ? `
