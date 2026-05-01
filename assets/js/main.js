@@ -61,7 +61,7 @@ async function initApp() {
     // 7. 3D bracelet viewer — best-effort, must not block page render.
     //    Loaded as ES module so it can pull Three.js from the importmap.
     //    Silently no-ops if the .glb is missing or WebGL unavailable.
-    import('/assets/js/bracelet-viewer.js?v=20260429h')
+    import('/assets/js/bracelet-viewer.js?v=20260501d')
       .then(m => m.initBraceletViewer('#bracelet-3d-stage'))
       .catch(err => console.info('[bracelet-viewer] skipped:', err.message));
   } catch (err) {

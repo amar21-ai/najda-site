@@ -1,6 +1,6 @@
 // ================================================================
 // BRACELET 3D VIEWER
-// Premium product showcase using Three.js. Loads /assets/models/najda-bracelet.glb,
+// Premium product showcase using Three.js. Loads /assets/models/bracelet.glb,
 // allows mouse-drag rotation, auto-rotates when idle, falls back gracefully to
 // a static image when the model or WebGL isn't available.
 //
@@ -9,10 +9,17 @@
 //   m.initBraceletViewer('#bracelet-3d-stage');
 // ================================================================
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls }    from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader }       from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader }      from 'three/addons/loaders/DRACOLoader.js';
+import { RoomEnvironment }  from 'three/addons/environments/RoomEnvironment.js';
 
-const MODEL_URL = '/assets/models/najda-bracelet.glb';
+const MODEL_URL = '/assets/models/bracelet.glb?v=20260501d';
+
+// DRACO decoder served from the same jsdelivr CDN as Three.js (CSP-allowed).
+// The decoder spawns a Web Worker from a blob: URL, so production CSP must
+// allow worker-src 'self' blob: — see _headers.
+const DRACO_DECODER_PATH = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/';
 
 export async function initBraceletViewer(stageSelector) {
   const stage = document.querySelector(stageSelector);
@@ -30,11 +37,14 @@ export async function initBraceletViewer(stageSelector) {
 
   // 2. Try to load the .glb. If it's missing or fails, leave the fallback in place.
   const loader = new GLTFLoader();
+  const draco = new DRACOLoader();
+  draco.setDecoderPath(DRACO_DECODER_PATH);
+  loader.setDRACOLoader(draco);
   let gltf;
   try {
     gltf = await loader.loadAsync(MODEL_URL);
   } catch (err) {
-    console.info(`[bracelet-viewer] No model at ${MODEL_URL} — keeping fallback image.`);
+    console.info(`[bracelet-viewer] Failed to load ${MODEL_URL}: ${err.message || err} — keeping fallback image.`);
     return;
   }
 
@@ -42,21 +52,28 @@ export async function initBraceletViewer(stageSelector) {
 
   // 3. Scene
   const scene = new THREE.Scene();
+  // environment is set after pmrem is built (see step 5b)
 
   // 4. Renderer (transparent — let the page halo/background show through)
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace   = THREE.SRGBColorSpace;
   renderer.toneMapping        = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.4;
   renderer.domElement.classList.add('hero-3d-canvas');
   renderer.domElement.setAttribute('aria-label', 'NAJDA Smart Bracelet — drag to rotate');
   renderer.domElement.setAttribute('role', 'img');
   stage.appendChild(renderer.domElement);
 
-  // 5. Camera
+  // 5. Camera — tilted slightly above so the watch face is visible by default
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(0, 0.4, 3.4);
+  camera.position.set(0, 1.4, 3.2);
+
+  // 5b. Environment map — gives PBR materials something to reflect.
+  //     Without this, metal/glass look flat and dark. RoomEnvironment is a
+  //     procedural studio HDRI built into Three.js (no external download).
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   // 6. Lighting — dark ocean theme: navy ambient, white key, cyan rim, warm amber fill
   const hemi = new THREE.HemisphereLight(0x4a90c2, 0x0a1628, 0.55);
@@ -77,6 +94,9 @@ export async function initBraceletViewer(stageSelector) {
   const ambient = new THREE.AmbientLight(0x223a55, 0.4);
   scene.add(ambient);
 
+  // Apply the environment map now that the scene exists
+  scene.environment = envTexture;
+
   // 7. Center, scale, and add the model
   const model = gltf.scene;
   const box = new THREE.Box3().setFromObject(model);
@@ -94,7 +114,7 @@ export async function initBraceletViewer(stageSelector) {
       obj.castShadow = false;
       obj.receiveShadow = false;
       // Slight metallic/roughness pop without completely overriding the asset's PBR
-      if ('envMapIntensity' in obj.material) obj.material.envMapIntensity = 1.0;
+      if ('envMapIntensity' in obj.material) obj.material.envMapIntensity = 1.2;
     }
   });
   scene.add(model);
@@ -107,8 +127,8 @@ export async function initBraceletViewer(stageSelector) {
   controls.enableZoom     = false;
   controls.autoRotate     = true;
   controls.autoRotateSpeed = 0.7;
-  controls.minPolarAngle  = Math.PI * 0.30;   // don't let user flip past horizontal
-  controls.maxPolarAngle  = Math.PI * 0.70;
+  controls.minPolarAngle  = Math.PI * 0.05;   // allow near-top-down view of the face
+  controls.maxPolarAngle  = Math.PI * 0.95;   // allow near-bottom-up view of the sensors
   controls.rotateSpeed    = 0.7;
 
   // Pause auto-rotate during interaction; resume after 2.5s of idle
