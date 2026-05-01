@@ -125,33 +125,55 @@ export async function initBraceletViewer(stageSelector) {
   controls.dampingFactor  = 0.08;
   controls.enablePan      = false;
   controls.enableZoom     = false;
-  controls.autoRotate     = true;
   controls.autoRotateSpeed = 0.7;
   controls.minPolarAngle  = Math.PI * 0.05;   // allow near-top-down view of the face
   controls.maxPolarAngle  = Math.PI * 0.95;   // allow near-bottom-up view of the sensors
   controls.rotateSpeed    = 0.7;
 
-  // Pause auto-rotate during interaction; resume after 2.5s of idle
+  // Mobile detection — touch-only / coarse pointer / narrow viewport.
+  // On mobile we disable auto-rotate so the WebGL render loop is event-driven
+  // (only renders during user drag + damping). Saves significant battery and
+  // dramatically reduces scroll-time GPU pressure that was causing scroll jank.
+  const isMobile = window.matchMedia('(hover: none) and (pointer: coarse)').matches
+                || window.innerWidth < 768;
+  controls.autoRotate = !isMobile;
+
+  // Render-loop state — declared up here so callbacks that fire before
+  // step 11 (fit() calls requestRender, ResizeObserver fires immediately)
+  // don't trip on the TDZ.
+  let running   = true;    // tab visible
+  let onScreen  = true;    // stage in viewport
+  let scheduled = false;   // a rAF is queued
+
+  // Pause auto-rotate during interaction; resume after 2.5s of idle (desktop only)
   let idleTimer = null;
   const onStart = () => {
     controls.autoRotate = false;
     if (idleTimer) clearTimeout(idleTimer);
     stage.classList.add('is-interacted');
+    requestRender();
   };
   const onEnd = () => {
     if (idleTimer) clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { controls.autoRotate = true; }, 2500);
+    if (!isMobile) {
+      idleTimer = setTimeout(() => { controls.autoRotate = true; requestRender(); }, 2500);
+    }
   };
   controls.addEventListener('start', onStart);
   controls.addEventListener('end',   onEnd);
 
-  // 9. Sizing — keep the canvas at the stage's actual rendered size
+  // 9. Sizing — keep the canvas at the stage's actual rendered size.
+  // After every resize we paint once unconditionally: on mobile (where
+  // autoRotate is off) tick() would otherwise skip the render because
+  // controls.update() returns false when nothing's moving, leaving the
+  // canvas blank until first user touch.
   const fit = () => {
     const w = stage.clientWidth || 400;
     const h = stage.clientHeight || 400;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
   };
   fit();
   const ro = new ResizeObserver(fit);
@@ -164,20 +186,57 @@ export async function initBraceletViewer(stageSelector) {
   // Auto-hide hint after 4 seconds even without interaction
   setTimeout(() => stage.classList.add('is-interacted'), 4000);
 
-  // 11. Animate — render only while the page is visible (saves CPU)
-  let running = true;
-  const tick = () => {
-    if (!running) return;
-    controls.update();
-    renderer.render(scene, camera);
-    requestAnimationFrame(tick);
-  };
-  tick();
+  // 11. Render-on-demand animation loop.
+  //
+  // The previous implementation called requestAnimationFrame every frame
+  // forever, which kept the GPU busy even when:
+  //   - the canvas was scrolled off-screen
+  //   - nothing was actually moving (idle damping settled)
+  //   - the user was on mobile with autoRotate disabled
+  //
+  // Now: we only run rAF while there's actual animation in progress
+  // (autoRotate active, user dragging, or damping settling). The loop
+  // self-perpetuates while OrbitControls.update() returns true (camera
+  // moved); it dies when the scene is fully at rest. requestRender()
+  // wakes it back up on user interaction or scroll-into-view.
+  function tick() {
+    scheduled = false;
+    if (!running || !onScreen) return;
+    const moved = controls.update();
+    if (moved) renderer.render(scene, camera);
+    if (controls.autoRotate || moved) {
+      scheduled = true;
+      requestAnimationFrame(tick);
+    }
+  }
+
+  function requestRender() {
+    if (!scheduled && running && onScreen) {
+      scheduled = true;
+      requestAnimationFrame(tick);
+    }
+  }
+
+  // Pause when the stage scrolls out of viewport. This is the single
+  // biggest fix for mobile scroll lag — without it the WebGL loop fights
+  // the compositor for the GPU even while you're 5 sections below.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      onScreen = e.isIntersecting;
+      if (onScreen) requestRender();
+    }
+  }, { threshold: 0 });
+  io.observe(stage);
 
   document.addEventListener('visibilitychange', () => {
     running = !document.hidden;
-    if (running) tick();
+    if (running) requestRender();
   });
+
+  // Kick off the loop only if there's something to animate (autoRotate on).
+  // On mobile (autoRotate off) the initial paint from fit() suffices and the
+  // loop stays dormant until user interaction or scroll-into-view.
+  if (controls.autoRotate) requestRender();
 }
 
 function hasWebGL() {

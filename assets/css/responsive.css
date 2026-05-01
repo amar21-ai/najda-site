@@ -164,6 +164,31 @@
         .table-wrap {
           font-size: 0.78rem;
         }
+
+        /* ── Mobile UX cleanup ──────────────────────────────────────────
+           Three changes here, all mobile-only (≤680px):
+           1. Hide the telemetry ticker — its content overflows narrow
+              viewports and gets clipped mid-word ("RED IN", "TE UPLINK").
+              It's brand decoration, not critical info; reclaiming the
+              32px also gives the hero more breathing room.
+           2. Compensate for the hidden ticker — nav was at top:32px to
+              clear it, now sits flush at top:0.
+           3. Make the 3D bracelet stage smaller and quieter — kill the
+              heavy filter:blur halo + float animations that were the
+              other half of the scroll-lag story.
+        */
+        .ticker { display: none; }
+        nav { top: 0; }
+        .hero-product { min-height: 280px; }
+        .hero-product-stage { max-width: 300px; }
+        .hero-product-halo {
+          animation: none;          /* no continuous filter:blur breathe */
+          filter: blur(12px);
+          opacity: 0.7;
+        }
+        .hero-product-img,
+        .hero-3d-fallback { animation: none; }   /* no float */
+        .hero-3d-hint { display: none; }
       }
 
       /* Small phones */
