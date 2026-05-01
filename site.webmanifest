@@ -1,0 +1,24 @@
+{
+  "name": "NAJDA \u2014 Maritime Safety",
+  "short_name": "NAJDA",
+  "description": "Maritime safety wearables. GPS, vital signs, and shark deterrence on one wrist.",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#0a1628",
+  "background_color": "#0a1628",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/"
+}
