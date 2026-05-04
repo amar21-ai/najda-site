@@ -27,7 +27,7 @@ function _withAuthTimeout(promise, ms) {
     promise,
     new Promise((_, rej) => setTimeout(
       () => rej(Object.assign(new Error('Auth request timed out'), { name: 'TimeoutError' })),
-      ms || 15000
+      ms || 25000
     )),
   ]);
 }
@@ -43,11 +43,15 @@ function _friendlyAuthError(error, flow) {
   const raw  = (error && error.message) || '';
   const status = (error && error.status) || 0;
 
-  // Client-side timeout (we abort hung requests after _withAuthTimeout's ms).
+  // Client-side timeout. For sign-in this almost always means Supabase
+  // rate-limited the request at the gateway (failed attempts pile up,
+  // gateway holds requests instead of fast-rejecting). For signup it
+  // typically means custom SMTP is slow or misconfigured.
   if (name === 'TimeoutError') {
-    return flow === 'register'
-      ? "The auth server didn't respond in time. This usually means email delivery is misconfigured (custom SMTP needs to be set up in Supabase). Please contact support."
-      : "The auth server didn't respond in time. Please try again in a moment.";
+    if (flow === 'register') {
+      return "The auth server didn't respond in time. This usually means email delivery is misconfigured (custom SMTP needs to be set up in Supabase). Please contact support.";
+    }
+    return "Too many sign-in attempts in a short window — the server has temporarily slowed your requests. Please wait 15-20 minutes, then try once with a known-good password (or reset it via the link below).";
   }
 
   // 5xx / retryable transport errors — Supabase project is overloaded
