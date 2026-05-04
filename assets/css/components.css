@@ -269,16 +269,16 @@
       .faq-item.open .faq-q span { transform: rotate(45deg); }
 
 /* ================== NOTICE + TOAST ================== */
-      /* NOTICE + TOAST */
+      /* Variant cue is the full-edge border color plus a leading status dot,
+         not a side-stripe (DESIGN.md §6 Don'ts: side-stripe ban). */
       .toast {
         position: fixed;
         bottom: 2rem;
         right: 2rem;
         background: var(--navy-mid);
-        border: 1px solid var(--border-strong);
-        border-left: 3px solid var(--amber);
+        border: 1px solid var(--amber);
         border-radius: 4px;
-        padding: 1rem 1.5rem;
+        padding: 1rem 1.5rem 1rem 2.4rem;
         font-size: 0.9rem;
         color: var(--white);
         z-index: 9999;
@@ -288,9 +288,22 @@
                     opacity var(--motion-base) var(--ease-out);
         max-width: 380px;
       }
+      .toast::before {
+        content: '';
+        position: absolute;
+        left: 1.05rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--amber);
+      }
       .toast.show { transform: translateY(0); opacity: 1; }
-      .toast.success { border-left-color: var(--success); }
-      .toast.error-t { border-left-color: var(--danger-soft); }
+      .toast.success { border-color: var(--success); }
+      .toast.success::before { background: var(--success); }
+      .toast.error-t { border-color: var(--danger-soft); }
+      .toast.error-t::before { background: var(--danger-soft); }
 
 /* ================== LOADING ================== */
       /* LOADING */
@@ -336,8 +349,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 36px;
-        height: 36px;
+        width: 44px;
+        height: 44px;
         background: transparent;
         border: 1px solid var(--border-strong);
         border-radius: 4px;
@@ -403,6 +416,32 @@
         color: var(--white);
       }
       .btn-add-cart:hover { border-color: var(--amber); color: var(--amber); }
+      /* Keyboard focus rings — visible only for keyboard tab, not mouse click. */
+      .btn-sm:focus-visible,
+      .btn-ghost:focus-visible,
+      .btn-add-cart:focus-visible,
+      .nav-cta:focus-visible,
+      .cart-icon-wrap:focus-visible,
+      .text-link:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(245, 162, 93, 0.30);
+      }
+      /* Text-styled <button> for inline SPA actions. Looks like an amber inline
+         link, behaves like a real button (focusable, Enter/Space activates). */
+      .text-link {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        font: inherit;
+        color: var(--amber);
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 2px;
+        transition: color var(--motion-fast) var(--ease-in-out);
+      }
+      .text-link:hover { color: var(--amber-bright); }
 
       /* Use case tags — sharp, restrained */
       .use-case-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
@@ -592,6 +631,12 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 0;
+        font: inherit;
+      }
+      .pdp-thumb:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(245, 162, 93, 0.30);
       }
       .pdp-thumb:hover { border-color: var(--border-amber); transform: translateY(-2px); }
       .pdp-thumb.active {
@@ -668,14 +713,14 @@
         flex-wrap: wrap;
       }
       .size-btn {
-        width: 42px;
-        height: 36px;
-        border-radius: 7px;
+        width: 48px;
+        height: 44px;
+        border-radius: 4px;
         border: 1px solid var(--border);
         background: rgba(255,255,255,0.04);
         color: var(--text-body);
         font-family: 'Inter', sans-serif;
-        font-size: 0.75rem;
+        font-size: 0.78rem;
         font-weight: 700;
         cursor: pointer;
         transition: all 0.18s;

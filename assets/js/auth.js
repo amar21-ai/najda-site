@@ -17,6 +17,21 @@
 // AUTH.getCurrentUser() to read it synchronously.
 let _profileCache = null;
 
+// Wrap a Promise with a hard client-side timeout. supabase-js auth
+// methods have no built-in timeout, so a slow or broken email service
+// can hang signUp / resetPasswordForEmail / updateUser indefinitely.
+// On timeout, reject with a TimeoutError that the friendly handler
+// can recognise.
+function _withAuthTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, rej) => setTimeout(
+      () => rej(Object.assign(new Error('Auth request timed out'), { name: 'TimeoutError' })),
+      ms || 15000
+    )),
+  ]);
+}
+
 // Map a Supabase AuthError to a user-facing message. Handles:
 //   - AuthRetryableFetchError (5xx from Supabase, often empty body)
 //   - AuthApiError with a real text message
@@ -27,6 +42,13 @@ function _friendlyAuthError(error, flow) {
   const name = (error && error.name)    || '';
   const raw  = (error && error.message) || '';
   const status = (error && error.status) || 0;
+
+  // Client-side timeout (we abort hung requests after _withAuthTimeout's ms).
+  if (name === 'TimeoutError') {
+    return flow === 'register'
+      ? "The auth server didn't respond in time. This usually means email delivery is misconfigured (custom SMTP needs to be set up in Supabase). Please contact support."
+      : "The auth server didn't respond in time. Please try again in a moment.";
+  }
 
   // 5xx / retryable transport errors — Supabase project is overloaded
   // OR the server-side email send (custom SMTP) failed/timed out.
@@ -83,16 +105,22 @@ const AUTH = {
 
   async register(fname, lname, email, password) {
     const cleanEmail = email.trim().toLowerCase();
-    const { data, error } = await sbClient.auth.signUp({
-      email: cleanEmail,
-      password,
-      options: {
-        // Stored on auth.users.raw_user_meta_data — readable by the user
-        // but is NOT a substitute for the profile row in najda_users.
-        data: { first_name: fname, last_name: lname },
-        emailRedirectTo: window.location.origin,
-      },
-    });
+    let data, error;
+    try {
+      ({ data, error } = await _withAuthTimeout(sbClient.auth.signUp({
+        email: cleanEmail,
+        password,
+        options: {
+          // Stored on auth.users.raw_user_meta_data — readable by the user
+          // but is NOT a substitute for the profile row in najda_users.
+          data: { first_name: fname, last_name: lname },
+          emailRedirectTo: window.location.origin,
+        },
+      })));
+    } catch (e) {
+      console.warn('[auth] signUp threw:', e.name);
+      return { error: _friendlyAuthError(e, 'register') };
+    }
     if (error) {
       // Don't log the full error object — leaks Supabase internals to the
       // user's DevTools and shows up in error trackers if one is added later.
@@ -127,10 +155,16 @@ const AUTH = {
   },
 
   async login(email, password) {
-    const { data, error } = await sbClient.auth.signInWithPassword({
-      email: email.trim().toLowerCase(),
-      password,
-    });
+    let data, error;
+    try {
+      ({ data, error } = await _withAuthTimeout(sbClient.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password,
+      })));
+    } catch (e) {
+      console.warn('[auth] signIn threw:', e.name);
+      return { error: _friendlyAuthError(e, 'login') };
+    }
     if (error) {
       console.warn('[auth] signIn failed');
       return { error: _friendlyAuthError(error, 'login') };
@@ -145,10 +179,16 @@ const AUTH = {
   },
 
   async sendPasswordReset(email) {
-    const { error } = await sbClient.auth.resetPasswordForEmail(
-      email.trim().toLowerCase(),
-      { redirectTo: window.location.origin + '/?type=recovery' },
-    );
+    let error;
+    try {
+      ({ error } = await _withAuthTimeout(sbClient.auth.resetPasswordForEmail(
+        email.trim().toLowerCase(),
+        { redirectTo: window.location.origin + '/?type=recovery' },
+      )));
+    } catch (e) {
+      console.warn('[auth] resetPasswordForEmail threw:', e.name);
+      return { error: _friendlyAuthError(e, 'login') };
+    }
     if (error) return { error: error.message || 'Could not send reset email.' };
     return { ok: true };
   },
@@ -156,7 +196,13 @@ const AUTH = {
   /** Called by the password-reset flow after the user clicks the link in
    *  their email and is back on the site with a recovery session. */
   async setNewPassword(newPassword) {
-    const { error } = await sbClient.auth.updateUser({ password: newPassword });
+    let error;
+    try {
+      ({ error } = await _withAuthTimeout(sbClient.auth.updateUser({ password: newPassword })));
+    } catch (e) {
+      console.warn('[auth] updateUser threw:', e.name);
+      return { error: _friendlyAuthError(e, 'login') };
+    }
     if (error) return { error: error.message || 'Could not update password.' };
     return { ok: true };
   },
@@ -260,8 +306,10 @@ sbClient.auth.onAuthStateChange(async (event, session) => {
   } else if (event === 'PASSWORD_RECOVERY') {
     // Supabase parsed a recovery token from the URL. Don't refresh the
     // profile (the recovery session has limited scope); just show the
-    // reset form.
-    if (typeof showResetPasswordForm === 'function') showResetPasswordForm();
+    // reset form. The supabase client races initApp's loadAllPages, so
+    // the auth fragment may not be in the DOM yet — _showResetWhenReady
+    // polls until it is, then renders.
+    _showResetWhenReady();
   } else {
     // SIGNED_IN, TOKEN_REFRESHED, USER_UPDATED, INITIAL_SESSION → re-pull
     // the profile from najda_users (and backfill it if missing).
@@ -536,6 +584,24 @@ function showResetPasswordForm() {
   const rp = document.getElementById('auth-reset-form');
   if (rp) rp.style.display = 'block';
   document.getElementById('auth-error').classList.remove('show');
+}
+
+// Poll until the auth page fragment is in the DOM, then show the reset
+// form. supabase-js fires PASSWORD_RECOVERY during client init, which
+// can land before main.js's loadAllPages() finishes injecting fragments.
+// Without this poll, the recovery handler runs against an empty DOM and
+// silently no-ops, so clicking the email link "does nothing."
+function _showResetWhenReady(retries) {
+  retries = retries || 0;
+  if (document.getElementById('auth-reset-form') && typeof showPage === 'function') {
+    showResetPasswordForm();
+    return;
+  }
+  if (retries > 100) {  // ~10 seconds total
+    console.warn('[auth] PASSWORD_RECOVERY: page fragments never loaded, giving up');
+    return;
+  }
+  setTimeout(() => _showResetWhenReady(retries + 1), 100);
 }
 
 async function doResetPassword() {

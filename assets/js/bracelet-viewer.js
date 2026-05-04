@@ -179,9 +179,14 @@ export async function initBraceletViewer(stageSelector) {
   const ro = new ResizeObserver(fit);
   ro.observe(stage);
 
-  // 10. Hide the fallback image; reveal the rotate hint
-  if (fallback) fallback.style.display = 'none';
+  // 10. Cross-fade the fallback out (CSS handles the opacity transition off
+  //     the .is-ready class on the stage); reveal the rotate hint.
   stage.classList.add('is-ready');
+  // Drop the fallback from the DOM after the fade so it can't intercept
+  // pointer events or be re-rendered on resize.
+  if (fallback) {
+    setTimeout(() => { fallback.style.display = 'none'; }, 400);
+  }
 
   // Auto-hide hint after 4 seconds even without interaction
   setTimeout(() => stage.classList.add('is-interacted'), 4000);

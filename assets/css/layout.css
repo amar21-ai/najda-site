@@ -487,8 +487,6 @@ footer .nav-logo-word { color: var(--white); }
         margin-bottom: 1.25rem;
         line-height: 1.55;
         text-align: left;
-        padding-left: 0.75rem;
-        border-left: 2px solid var(--amber);
       }
       .cart-checkout-btn {
         width: 100%;

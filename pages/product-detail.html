@@ -2,13 +2,13 @@
       <div style="padding-top:1rem">
         <div class="pdp-wrap">
           <!-- Breadcrumb -->
-          <div class="pdp-breadcrumb" id="pdp-breadcrumb">
-            <span onclick="showPage('home')">Home</span>
-            <span class="sep">›</span>
-            <span onclick="showPage('products')">Pre-order</span>
-            <span class="sep">›</span>
-            <span id="pdp-bread-name" style="color:var(--white)">Smart Bracelet</span>
-          </div>
+          <nav class="pdp-breadcrumb" id="pdp-breadcrumb" aria-label="Breadcrumb">
+            <button type="button" class="text-link" onclick="showPage('home')">Home</button>
+            <span class="sep" aria-hidden="true">›</span>
+            <button type="button" class="text-link" onclick="showPage('products')">Pre-order</button>
+            <span class="sep" aria-hidden="true">›</span>
+            <span id="pdp-bread-name" style="color:var(--white)" aria-current="page">Smart Bracelet</span>
+          </nav>
 
           <!-- Main PDP Grid -->
           <div class="pdp-grid" id="pdp-main-grid">
@@ -16,36 +16,36 @@
             <div class="pdp-gallery-wrap" id="pdp-gallery">
               <div class="pdp-main-media" id="pdp-main-media">
                 <div class="pdp-stock-label preorder">Pre-order open</div>
-                <img id="pdp-media-0" class="active" src="/assets/images/products/jacket-hero.jpg" alt="" />
-                <img id="pdp-media-1" src="/assets/images/products/jacket-labels.jpg" alt="" />
-                <img id="pdp-media-2" src="/assets/images/products/jacket-back.jpg" alt="" />
-                <img id="pdp-media-3" src="/assets/images/products/jacket-front.jpg" alt="" />
+                <img id="pdp-media-0" class="active" src="/assets/images/products/jacket-hero.jpg" alt="NAJDA Smart Life Jacket, three-quarter hero view" loading="lazy" decoding="async" />
+                <img id="pdp-media-1" src="/assets/images/products/jacket-labels.jpg" alt="Smart Life Jacket label callouts: certifications, capacity, beacon module" loading="lazy" decoding="async" />
+                <img id="pdp-media-2" src="/assets/images/products/jacket-back.jpg" alt="Smart Life Jacket, back panel with inflation pull cord" loading="lazy" decoding="async" />
+                <img id="pdp-media-3" src="/assets/images/products/jacket-front.jpg" alt="Smart Life Jacket, front view with NAJDA monitoring patch" loading="lazy" decoding="async" />
                 <video id="pdp-media-4" controls muted playsinline src="/assets/images/products/jacket-promo.mp4"></video>
                 <div class="pdp-emoji-fallback" id="pdp-emoji-fallback" style="display:none">
-                  <img src="/assets/images/brand/najda-symbol-cradle-transparent.svg" alt="" style="width:30%;opacity:0.65;" />
+                  <img src="/assets/images/brand/najda-symbol-cradle-transparent.svg" alt="" aria-hidden="true" loading="lazy" style="width:30%;opacity:0.65;" />
                   <span id="pdp-emoji" style="display:none"></span>
                 </div>
               </div>
 
               <!-- Thumbnails -->
               <div class="pdp-thumbs" id="pdp-thumbs">
-                <div class="pdp-thumb active" id="pdp-thumb-0" onclick="pdpSelectMedia(0)">
-                  <img src="/assets/images/products/jacket-hero.jpg" alt="" />
-                </div>
-                <div class="pdp-thumb" id="pdp-thumb-1" onclick="pdpSelectMedia(1)">
-                  <img src="/assets/images/products/jacket-labels.jpg" alt="" />
-                </div>
-                <div class="pdp-thumb" id="pdp-thumb-2" onclick="pdpSelectMedia(2)">
-                  <img src="/assets/images/products/jacket-back.jpg" alt="" />
-                </div>
-                <div class="pdp-thumb" id="pdp-thumb-3" onclick="pdpSelectMedia(3)">
-                  <img src="/assets/images/products/jacket-front.jpg" alt="" />
-                </div>
-                <div class="pdp-thumb" id="pdp-thumb-4" onclick="pdpSelectMedia(4)">
+                <button type="button" class="pdp-thumb active" id="pdp-thumb-0" onclick="pdpSelectMedia(0)" aria-label="View hero image">
+                  <img src="/assets/images/products/jacket-hero.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="pdp-thumb" id="pdp-thumb-1" onclick="pdpSelectMedia(1)" aria-label="View label callouts">
+                  <img src="/assets/images/products/jacket-labels.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="pdp-thumb" id="pdp-thumb-2" onclick="pdpSelectMedia(2)" aria-label="View back panel">
+                  <img src="/assets/images/products/jacket-back.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="pdp-thumb" id="pdp-thumb-3" onclick="pdpSelectMedia(3)" aria-label="View front view">
+                  <img src="/assets/images/products/jacket-front.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="pdp-thumb" id="pdp-thumb-4" onclick="pdpSelectMedia(4)" aria-label="Play product video">
                   <div class="pdp-thumb-video">
-                    <span>▶</span><span>VIDEO</span>
+                    <span aria-hidden="true">▶</span><span>VIDEO</span>
                   </div>
-                </div>
+                </button>
               </div>
 
               <!-- Trust badges -->
@@ -72,7 +72,7 @@
               <!-- Price -->
               <div class="pdp-price-row">
                 <div class="pdp-price" id="pdp-price">$150</div>
-                <div class="pdp-price-note">Plus $10/month satellite service. Cancel anytime — the device continues to broadcast SOS.</div>
+                <div class="pdp-price-note">Plus $10/month satellite service. Cancel anytime; the device continues to broadcast SOS.</div>
               </div>
 
               <!-- About -->
@@ -108,7 +108,7 @@
                 <div class="size-selector-label">Size: <strong id="pdp-selected-size-label">Select a size</strong></div>
                 <div class="size-btns" id="pdp-size-btns"></div>
                 <div style="font-size:0.72rem;color:var(--muted);margin-top:0.4rem">
-                  Not sure? <span style="color:var(--amber);cursor:pointer" onclick="showSizeGuide()">View size guide</span>
+                  Not sure? <button type="button" class="text-link" onclick="showSizeGuide()">View size guide</button>
                 </div>
               </div>
 
@@ -131,7 +131,7 @@
                 <div class="pdp-trust-item">30-day return policy</div>
                 <div class="pdp-trust-item">Free shipping on orders of 3+</div>
                 <div class="pdp-trust-item">Ships globally</div>
-                <div class="pdp-trust-item">Email support — within 24h</div>
+                <div class="pdp-trust-item">Email support, within 24h</div>
               </div>
             </div>
           </div>

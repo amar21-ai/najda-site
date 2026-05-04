@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-05-03T00:00:00Z",
+  "title": "Design System: NAJDA",
+  "extensions": {
+    "colorMeta": {
+      "open-ocean-navy": {
+        "role": "neutral",
+        "displayName": "Open Ocean Navy",
+        "canonical": "oklch(20% 0.040 254)",
+        "purpose": "Primary background, the world the wearer is in.",
+        "tonalRamp": [
+          "oklch(12% 0.030 254)",
+          "oklch(18% 0.038 254)",
+          "oklch(24% 0.045 254)",
+          "oklch(34% 0.055 254)",
+          "oklch(46% 0.060 254)",
+          "oklch(60% 0.055 254)",
+          "oklch(76% 0.040 254)",
+          "oklch(92% 0.020 254)"
+        ]
+      },
+      "bridge-console-navy": {
+        "role": "neutral",
+        "displayName": "Bridge Console Navy",
+        "canonical": "oklch(24% 0.060 264)",
+        "purpose": "Card and panel surfaces, slightly lifted bands.",
+        "tonalRamp": [
+          "oklch(14% 0.045 264)",
+          "oklch(20% 0.055 264)",
+          "oklch(26% 0.065 264)",
+          "oklch(36% 0.075 264)",
+          "oklch(48% 0.080 264)",
+          "oklch(62% 0.075 264)",
+          "oklch(78% 0.055 264)",
+          "oklch(93% 0.025 264)"
+        ]
+      },
+      "sextant-steel": {
+        "role": "neutral",
+        "displayName": "Sextant Steel",
+        "canonical": "oklch(34% 0.075 252)",
+        "purpose": "Hairlines, dividers, 1px borders.",
+        "tonalRamp": [
+          "oklch(15% 0.040 252)",
+          "oklch(22% 0.055 252)",
+          "oklch(30% 0.070 252)",
+          "oklch(40% 0.080 252)",
+          "oklch(52% 0.085 252)",
+          "oklch(66% 0.075 252)",
+          "oklch(80% 0.055 252)",
+          "oklch(94% 0.025 252)"
+        ]
+      },
+      "abyssal-black": {
+        "role": "neutral",
+        "displayName": "Abyssal Black",
+        "canonical": "oklch(13% 0.030 254)",
+        "purpose": "Inset surfaces, ticker bar, input field background.",
+        "tonalRamp": [
+          "oklch(8% 0.020 254)",
+          "oklch(13% 0.030 254)",
+          "oklch(20% 0.040 254)",
+          "oklch(30% 0.050 254)",
+          "oklch(42% 0.055 254)",
+          "oklch(58% 0.050 254)",
+          "oklch(74% 0.035 254)",
+          "oklch(90% 0.020 254)"
+        ]
+      },
+      "rescue-beacon-amber": {
+        "role": "primary",
+        "displayName": "Rescue Beacon Amber",
+        "canonical": "oklch(76% 0.105 56)",
+        "purpose": "The single warm accent. CTAs, focus rings, bracelet halo, eyebrow rule, badge text.",
+        "tonalRamp": [
+          "oklch(28% 0.060 56)",
+          "oklch(40% 0.085 56)",
+          "oklch(52% 0.105 56)",
+          "oklch(64% 0.115 56)",
+          "oklch(76% 0.105 56)",
+          "oklch(84% 0.090 56)",
+          "oklch(91% 0.060 56)",
+          "oklch(96% 0.030 56)"
+        ]
+      },
+      "sunrise-amber": {
+        "role": "primary",
+        "displayName": "Sunrise Amber",
+        "canonical": "oklch(82% 0.115 60)",
+        "purpose": "Hover state for primary amber.",
+        "tonalRamp": [
+          "oklch(30% 0.065 60)",
+          "oklch(44% 0.090 60)",
+          "oklch(56% 0.110 60)",
+          "oklch(68% 0.120 60)",
+          "oklch(82% 0.115 60)",
+          "oklch(88% 0.095 60)",
+          "oklch(93% 0.060 60)",
+          "oklch(97% 0.030 60)"
+        ]
+      },
+      "foam-crest": {
+        "role": "neutral",
+        "displayName": "Foam Crest",
+        "canonical": "oklch(98% 0.005 254)",
+        "purpose": "Primary text on navy. Tinted toward the brand hue, never #fff.",
+        "tonalRamp": [
+          "oklch(20% 0.005 254)",
+          "oklch(40% 0.005 254)",
+          "oklch(60% 0.005 254)",
+          "oklch(75% 0.005 254)",
+          "oklch(85% 0.005 254)",
+          "oklch(92% 0.005 254)",
+          "oklch(98% 0.005 254)",
+          "oklch(100% 0.000 254)"
+        ]
+      },
+      "horizon-mist": {
+        "role": "neutral",
+        "displayName": "Horizon Mist",
+        "canonical": "oklch(83% 0.020 250)",
+        "purpose": "Default body copy on navy.",
+        "tonalRamp": [
+          "oklch(25% 0.015 250)",
+          "oklch(40% 0.018 250)",
+          "oklch(55% 0.020 250)",
+          "oklch(68% 0.022 250)",
+          "oklch(78% 0.022 250)",
+          "oklch(83% 0.020 250)",
+          "oklch(91% 0.012 250)",
+          "oklch(97% 0.006 250)"
+        ]
+      },
+      "fog-light": {
+        "role": "neutral",
+        "displayName": "Fog Light",
+        "canonical": "oklch(67% 0.030 252)",
+        "purpose": "Metadata, eyebrow labels, axis labels, placeholder text.",
+        "tonalRamp": [
+          "oklch(22% 0.020 252)",
+          "oklch(34% 0.025 252)",
+          "oklch(48% 0.030 252)",
+          "oklch(60% 0.032 252)",
+          "oklch(67% 0.030 252)",
+          "oklch(78% 0.025 252)",
+          "oklch(88% 0.015 252)",
+          "oklch(96% 0.008 252)"
+        ]
+      },
+      "iridium-teal": {
+        "role": "secondary",
+        "displayName": "Iridium Signal Teal",
+        "canonical": "oklch(73% 0.130 215)",
+        "purpose": "Data-viz only. Map traces, signal strength, telemetry deltas. Forbidden on brand surfaces.",
+        "tonalRamp": [
+          "oklch(28% 0.075 215)",
+          "oklch(40% 0.105 215)",
+          "oklch(52% 0.125 215)",
+          "oklch(63% 0.135 215)",
+          "oklch(73% 0.130 215)",
+          "oklch(83% 0.110 215)",
+          "oklch(91% 0.075 215)",
+          "oklch(97% 0.040 215)"
+        ]
+      },
+      "sos-red": {
+        "role": "tertiary",
+        "displayName": "SOS Red",
+        "canonical": "oklch(64% 0.235 26)",
+        "purpose": "Emergency state in product surface. Forbidden on marketing pages.",
+        "tonalRamp": [
+          "oklch(28% 0.130 26)",
+          "oklch(40% 0.180 26)",
+          "oklch(52% 0.220 26)",
+          "oklch(64% 0.235 26)",
+          "oklch(74% 0.205 26)",
+          "oklch(83% 0.150 26)",
+          "oklch(91% 0.090 26)",
+          "oklch(97% 0.040 26)"
+        ]
+      },
+      "hi-vis-yellow": {
+        "role": "tertiary",
+        "displayName": "Hi-Vis Yellow",
+        "canonical": "oklch(91% 0.180 100)",
+        "purpose": "In-product warning. Forbidden on marketing pages.",
+        "tonalRamp": [
+          "oklch(35% 0.100 100)",
+          "oklch(48% 0.135 100)",
+          "oklch(62% 0.160 100)",
+          "oklch(75% 0.175 100)",
+          "oklch(85% 0.180 100)",
+          "oklch(91% 0.180 100)",
+          "oklch(95% 0.140 100)",
+          "oklch(98% 0.075 100)"
+        ]
+      },
+      "vital-green": {
+        "role": "tertiary",
+        "displayName": "Vital Green",
+        "canonical": "oklch(78% 0.150 167)",
+        "purpose": "Success state in product surfaces (account saved, order placed).",
+        "tonalRamp": [
+          "oklch(30% 0.090 167)",
+          "oklch(44% 0.120 167)",
+          "oklch(58% 0.140 167)",
+          "oklch(70% 0.150 167)",
+          "oklch(78% 0.150 167)",
+          "oklch(86% 0.125 167)",
+          "oklch(92% 0.080 167)",
+          "oklch(97% 0.040 167)"
+        ]
+      },
+      "warning-red": {
+        "role": "tertiary",
+        "displayName": "Warning Red",
+        "canonical": "oklch(60% 0.190 22)",
+        "purpose": "Form validation errors only.",
+        "tonalRamp": [
+          "oklch(26% 0.110 22)",
+          "oklch(38% 0.150 22)",
+          "oklch(50% 0.180 22)",
+          "oklch(60% 0.190 22)",
+          "oklch(72% 0.165 22)",
+          "oklch(83% 0.115 22)",
+          "oklch(91% 0.070 22)",
+          "oklch(97% 0.035 22)"
+        ]
+      },
+      "salt-mist": {
+        "role": "neutral",
+        "displayName": "Salt Mist",
+        "canonical": "oklch(96% 0.005 250)",
+        "purpose": "Rare alternate canvas for inverted surfaces.",
+        "tonalRamp": [
+          "oklch(20% 0.005 250)",
+          "oklch(40% 0.005 250)",
+          "oklch(60% 0.005 250)",
+          "oklch(75% 0.005 250)",
+          "oklch(85% 0.005 250)",
+          "oklch(92% 0.005 250)",
+          "oklch(96% 0.005 250)",
+          "oklch(100% 0.000 250)"
+        ]
+      },
+      "shallow-reef": {
+        "role": "secondary",
+        "displayName": "Shallow Reef",
+        "canonical": "oklch(94% 0.030 210)",
+        "purpose": "Subtle hover highlights inside data-viz contexts.",
+        "tonalRamp": [
+          "oklch(35% 0.060 210)",
+          "oklch(50% 0.080 210)",
+          "oklch(64% 0.080 210)",
+          "oklch(78% 0.060 210)",
+          "oklch(88% 0.045 210)",
+          "oklch(94% 0.030 210)",
+          "oklch(97% 0.020 210)",
+          "oklch(99% 0.008 210)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines on / and /about. One per page." },
+      "headline": { "displayName": "Headline", "purpose": "Section headers (h1)." },
+      "title": { "displayName": "Title", "purpose": "Subsection headers (h2)." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy. Cap line length at 60-65ch." },
+      "label": { "displayName": "Eyebrow / Label", "purpose": "UPPERCASE metadata above headlines, paired with a 1.5rem amber rule." },
+      "mono": { "displayName": "Telemetry Mono", "purpose": "Coordinates, timestamps, the live ticker, currency codes." },
+      "brand": { "displayName": "Brand Wordmark", "purpose": "Used only in the logo lockup. Never in body copy or headlines." }
+    },
+    "shadows": [
+      { "name": "floating-menu", "value": "0 16px 48px rgba(0, 0, 0, 0.5)", "purpose": "Currency dropdown, cart drawer, and other surfaces that intentionally hover above page flow." },
+      { "name": "amber-halo", "value": "0 0 60px rgba(245, 162, 93, 0.06)", "purpose": "Bracelet hero stage on / only. Disabled with prefers-reduced-motion." },
+      { "name": "focus-ring", "value": "0 0 0 3px rgba(245, 162, 93, 0.10)", "purpose": "Input focus state. Replaces the browser default outline." }
+    ],
+    "motion": [
+      { "name": "instant", "value": "0ms", "purpose": "Reduced-motion override target." },
+      { "name": "fast", "value": "120ms", "purpose": "Color, border, and hover state transitions." },
+      { "name": "base", "value": "240ms", "purpose": "Card hover translate and underline reveal." },
+      { "name": "slow", "value": "400ms", "purpose": "Larger surface transitions." },
+      { "name": "pulse", "value": "1200ms", "purpose": "Live ticker pulse cadence (data-viz only)." },
+      { "name": "breathe", "value": "2000ms", "purpose": "Bracelet halo breathe (disabled with prefers-reduced-motion)." },
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default ease for hover and reveal animations." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "State transitions on color and border." },
+      { "name": "ease-in", "value": "cubic-bezier(0.55, 0, 1, 0.45)", "purpose": "Exit transitions." },
+      { "name": "ease-pulse", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Ticker pulse easing." }
+    ],
+    "breakpoints": [
+      { "name": "sm-phone", "value": "480px", "purpose": "Small phones." },
+      { "name": "phone", "value": "680px", "purpose": "Mobile breakpoint, ticker hidden, 3D stage shrunk." },
+      { "name": "tablet", "value": "900px", "purpose": "Tablet portrait." },
+      { "name": "desktop", "value": "1240px", "purpose": "Max content width." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Single primary CTA per page. Rescue-beacon amber on open-ocean navy text.",
+      "html": "<button class=\"ds-btn-primary\">Preorder $150</button>",
+      "css": ".ds-btn-primary { background: #f5a25d; color: #0a1628; padding: 0.95rem 1.6rem; border-radius: 4px; font-weight: 600; font-size: 0.92rem; border: 1px solid #f5a25d; cursor: pointer; font-family: 'Inter', system-ui, sans-serif; letter-spacing: 0.01em; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 120ms cubic-bezier(0.65, 0, 0.35, 1), border-color 120ms cubic-bezier(0.65, 0, 0.35, 1); } .ds-btn-primary:hover { background: #ffb874; border-color: #ffb874; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(245, 162, 93, 0.30); } .ds-btn-primary:active { transform: scale(0.99); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary CTA, paired with primary. Transparent ground, foam-crest text.",
+      "html": "<button class=\"ds-btn-outline\">See specs</button>",
+      "css": ".ds-btn-outline { background: transparent; color: #f8faff; padding: 0.95rem 1.6rem; border-radius: 4px; font-weight: 500; font-size: 0.92rem; border: 1px solid rgba(30, 58, 95, 0.65); cursor: pointer; font-family: 'Inter', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 0.5rem; transition: border-color 120ms cubic-bezier(0.65, 0, 0.35, 1), color 120ms cubic-bezier(0.65, 0, 0.35, 1); } .ds-btn-outline:hover { border-color: #f8faff; color: #f8faff; } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(245, 162, 93, 0.30); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed control surface against the navy field. Abyssal-black background, hairline border, amber focus ring.",
+      "html": "<label class=\"ds-input-label\">Email <input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-input-label { display: flex; flex-direction: column; gap: 0.5rem; font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8a9bb5; } .ds-input { background: #050d1a; border: 1px solid rgba(30, 58, 95, 0.65); border-radius: 4px; padding: 0.85rem 1rem; color: #f8faff; font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; outline: none; transition: border-color 120ms cubic-bezier(0.65, 0, 0.35, 1), box-shadow 120ms cubic-bezier(0.65, 0, 0.35, 1); } .ds-input::placeholder { color: #8a9bb5; opacity: 0.65; } .ds-input:focus-visible { border-color: #f5a25d; box-shadow: 0 0 0 3px rgba(245, 162, 93, 0.10); }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "card-product",
+      "description": "Hero card for a product. Tonal-stepped navy with hairline border; amber underline reveals on hover.",
+      "html": "<article class=\"ds-card-product\"><div class=\"ds-card-product-img\"><span class=\"ds-card-product-badge\">PREORDER</span></div><div class=\"ds-card-product-body\"><h3 class=\"ds-card-product-name\">NAJDA Smart Bracelet</h3><p class=\"ds-card-product-desc\">Location, vitals, SOS over Iridium every 6 seconds.</p><div class=\"ds-card-product-price\">$150 <span>+ $9/mo</span></div></div></article>",
+      "css": ".ds-card-product { position: relative; background: rgba(17, 34, 64, 0.6); border: 1px solid rgba(30, 58, 95, 0.40); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms cubic-bezier(0.65, 0, 0.35, 1); } .ds-card-product::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #f5a25d; transform: scaleX(0); transform-origin: left; transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card-product:hover { transform: translateY(-4px); border-color: rgba(30, 58, 95, 0.65); } .ds-card-product:hover::after { transform: scaleX(1); } .ds-card-product-img { aspect-ratio: 16 / 9; background: #112240; position: relative; border-bottom: 1px solid rgba(30, 58, 95, 0.40); } .ds-card-product-badge { position: absolute; top: 1rem; left: 1rem; background: #050d1a; color: #f5a25d; border: 1px solid rgba(245, 162, 93, 0.30); padding: 0.35rem 0.7rem; border-radius: 2px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; } .ds-card-product-body { padding: 1.75rem; } .ds-card-product-name { font-family: 'Sora', system-ui, sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: #f8faff; margin: 0 0 0.6rem; letter-spacing: -0.01em; } .ds-card-product-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 0.94rem; color: #c5d0e0; line-height: 1.55; margin: 0 0 1.25rem; } .ds-card-product-price { font-family: 'Inter', system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: \"tnum\" 1; font-size: 1.5rem; font-weight: 700; color: #f8faff; letter-spacing: -0.01em; } .ds-card-product-price span { font-size: 0.78rem; color: #8a9bb5; font-weight: 400; letter-spacing: 0.02em; margin-left: 0.5rem; }"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "card-feature",
+      "description": "Specs / capability card. Same recipe as product card with an amber-bordered icon tile.",
+      "html": "<article class=\"ds-card-feature\"><div class=\"ds-card-feature-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3v9l5 3\"/></svg></div><h3 class=\"ds-card-feature-title\">6-second uplink</h3><p class=\"ds-card-feature-desc\">Position and vitals broadcast to Iridium every six seconds. Anywhere on Earth.</p></article>",
+      "css": ".ds-card-feature { position: relative; background: rgba(17, 34, 64, 0.6); border: 1px solid rgba(30, 58, 95, 0.40); border-radius: 6px; padding: 2rem 1.75rem; overflow: hidden; transition: transform 120ms cubic-bezier(0.65, 0, 0.35, 1), border-color 120ms cubic-bezier(0.65, 0, 0.35, 1); } .ds-card-feature::before { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #f5a25d; transform: scaleX(0); transform-origin: left; transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card-feature:hover { border-color: rgba(30, 58, 95, 0.65); transform: translateY(-4px); } .ds-card-feature:hover::before { transform: scaleX(1); } .ds-card-feature-icon { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: #f5a25d; border: 1px solid rgba(245, 162, 93, 0.30); border-radius: 4px; } .ds-card-feature-icon svg { width: 22px; height: 22px; } .ds-card-feature-title { font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; margin: 0 0 0.5rem; color: #f8faff; letter-spacing: -0.005em; } .ds-card-feature-desc { font-family: 'Inter', system-ui, sans-serif; font-size: 0.92rem; color: #c5d0e0; line-height: 1.6; margin: 0; }"
+    },
+    {
+      "name": "Use-Case Tag",
+      "kind": "chip",
+      "refersTo": "chip-use-case",
+      "description": "Static enumeration chip for diving, snorkeling, boating contexts. Hairline border, no fill.",
+      "html": "<span class=\"ds-chip-use-case\">Open-water diving</span>",
+      "css": ".ds-chip-use-case { display: inline-block; background: transparent; border: 1px solid rgba(30, 58, 95, 0.65); border-radius: 2px; padding: 0.35rem 0.8rem; font-family: 'Inter', system-ui, sans-serif; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.02em; color: #c5d0e0; }"
+    },
+    {
+      "name": "Product Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Status badge over the product image. Abyssal black with amber text and amber-tinted hairline.",
+      "html": "<span class=\"ds-badge\">Shipping July 2026</span>",
+      "css": ".ds-badge { display: inline-block; background: #050d1a; color: #f5a25d; border: 1px solid rgba(245, 162, 93, 0.30); padding: 0.35rem 0.7rem; border-radius: 2px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Eyebrow Label",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Uppercase label paired with a 1.5rem amber rule via ::before. The single ornament allowed for section eyebrows.",
+      "html": "<span class=\"ds-eyebrow\">Engineered in Cairo</span>",
+      "css": ".ds-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #8a9bb5; display: inline-flex; align-items: center; gap: 0.5rem; } .ds-eyebrow::before { content: ''; display: inline-block; width: 1.5rem; height: 1px; background: #f5a25d; }"
+    },
+    {
+      "name": "Nav Bar",
+      "kind": "nav",
+      "refersTo": "nav-cta",
+      "description": "Translucent navy bar with backdrop blur and amber CTA pill. The one place glassmorphism is allowed.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\"><span class=\"ds-nav-wordmark\">NAJDA</span></a><ul class=\"ds-nav-links\"><li><a href=\"#\">Bracelet</a></li><li><a href=\"#\">About</a></li><li><a href=\"#\">Contact</a></li></ul><a class=\"ds-nav-cta\" href=\"#\">Preorder</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 clamp(1rem, 4vw, 2.5rem); background: rgba(10, 22, 40, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(30, 58, 95, 0.40); font-family: 'Inter', system-ui, sans-serif; } .ds-nav-logo { text-decoration: none; } .ds-nav-wordmark { font-family: 'Sora', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.34em; color: #f8faff; text-transform: uppercase; padding-left: 0.34em; } .ds-nav-links { display: flex; gap: 2.25rem; list-style: none; padding: 0; margin: 0; } .ds-nav-links a { position: relative; color: #c5d0e0; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; transition: color 120ms cubic-bezier(0.65, 0, 0.35, 1); } .ds-nav-links a::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 1px; background: #f5a25d; transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-links a:hover { color: #f8faff; } .ds-nav-links a:hover::after { width: 100%; } .ds-nav-cta { background: #f5a25d; color: #0a1628; padding: 0.65rem 1.35rem; border-radius: 4px; font-family: 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.02em; text-decoration: none; border: none; transition: background 120ms cubic-bezier(0.65, 0, 0.35, 1); } .ds-nav-cta:hover { background: #ffb874; }"
+    },
+    {
+      "name": "Spec Stat",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Signature spec block. Tabular numerals, fog-light label, foam-crest figure. Used for 50m IP68, 6s uplink, 72h battery.",
+      "html": "<div class=\"ds-spec-stat\"><span class=\"ds-spec-label\">Uplink cadence</span><span class=\"ds-spec-figure\">6<span class=\"ds-spec-unit\">s</span></span></div>",
+      "css": ".ds-spec-stat { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem 0; font-family: 'Inter', system-ui, sans-serif; } .ds-spec-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8a9bb5; } .ds-spec-figure { font-family: 'Sora', system-ui, sans-serif; font-size: 2.5rem; font-weight: 700; line-height: 1; color: #f8faff; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; } .ds-spec-unit { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; font-weight: 500; color: #8a9bb5; margin-left: 0.15rem; letter-spacing: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Vigil",
+    "overview": "NAJDA looks like an instrument that watches without speaking. The aesthetic is the bridge of a working vessel at dusk: deep navy fields lit only by the reading light of a single warm filament. Every surface is calm; the one warm color in the palette belongs to the product itself, the rescue beacon, and is rationed accordingly. The system operates on the conviction that a safety brand should never raise the visitor's pulse. The visual language is dark, but it is not a dark-mode product theme. The darkness is environmental, the world the wearer is in: the sea at night, the deck before sunrise, the cabin before a dive. Surfaces are flat with hairline 1px navy borders; depth comes from tonal layering of three navy tints, not from drop shadows. Type is set in Sora for headlines and Inter for body, with JetBrains Mono reserved for telemetry. Numbers are tabular; specs lead. The system explicitly rejects four neighborhoods, all named in PRODUCT.md: the crypto/Web3 neon-on-black trap, the rugged outdoor-orange + chunky sans macho trap, the white-and-flat-blue medical sterile trap, and any Egypt-tourism cliche. Cairo is in the engineering, not in costume.",
+    "keyCharacteristics": [
+      "Restrained color: tinted navy neutrals plus one warm accent rationed below ~10% of any surface.",
+      "Flat by default: no drop shadows on resting elements, depth via three tonal navy steps and 1px hairlines.",
+      "Specs over slogans: every claim wears its number, set in tabular Inter or JetBrains Mono.",
+      "Calm motion: 120-400ms ease-out transitions only, no choreography, full prefers-reduced-motion support.",
+      "Small radii (2-6px), thin borders, generous gutters."
+    ],
+    "rules": [
+      { "name": "The One Warm Voice Rule", "body": "Amber appears on roughly one element per viewport, and never twice next to itself except in deliberate stat groups. If you can count three amber elements in one screen and one of them is decorative, remove it. The amber's authority comes from its rarity.", "section": "colors" },
+      { "name": "The Marketing-Without-Sirens Rule", "body": "SOS red, hi-vis yellow, and the in-product status colors do not appear on marketing pages. The brand surfaces are calm; the product surfaces alone get to be loud.", "section": "colors" },
+      { "name": "The Tinted Neutral Rule", "body": "No neutral is #000 or #fff. Every navy and every white carries a chroma trace toward the brand hue. Pure black and pure white look digital; tinted neutrals look engineered.", "section": "colors" },
+      { "name": "The Brand-Font-In-Lockup-Only Rule", "body": "'NAJDA Display' exists for one job: the wordmark. It never sets a paragraph, a headline, a button, or a form label.", "section": "typography" },
+      { "name": "The Spec-Number Rule", "body": "Any number that represents a product fact (50m IP68, 6s uplink, 72h battery, $150) is set in Inter or JetBrains Mono with tabular numerals enabled. Decimal-aligned numbers across rows reinforce the engineered, not marketed claim from PRODUCT.md.", "section": "typography" },
+      { "name": "The Eyebrow Discipline Rule", "body": "Eyebrow labels are paired with a 1.5rem x 1px amber rule. The rule is the only ornament; no chevrons, no decorative bullets. Letter-spacing 0.18em.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Cards, panels, hero blocks, and product surfaces use 1px hairline borders against tonal-stepped navy backgrounds, never drop shadows. If a designer reaches for box-shadow to lift a card, the card needs a different background tone or a stronger border instead.", "section": "elevation" },
+      { "name": "The Beacon-Halo Rule", "body": "The amber --glow exists for one element: the bracelet 3D stage. Re-using it on cards, buttons, or icons turns the rescue beacon into decoration and breaks The One Warm Voice Rule.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do ration the amber. One primary CTA, one focus ring, one badge, one halo on the bracelet hero. Counted in elements per viewport, amber sits at or under 10% of the surface.",
+      "Do use 1px hairline borders against tonal-stepped navy backgrounds for all cards and panels. Three navy steps (open-ocean -> bridge-console -> abyssal-black) carry the depth a shadow would.",
+      "Do set every product fact in tabular numerals (.tabular helper or font-variant-numeric: tabular-nums lining-nums). Numbers in NAJDA are evidence; misaligned digits read as marketing.",
+      "Do pair eyebrow labels with the 1.5rem x 1px amber rule (::before). The rule is the only decoration the system gives an eyebrow.",
+      "Do keep radii at 2-6px. Buttons 4px, badges 2px, cards 6px. The instrument feel breaks at 8px and above.",
+      "Do support prefers-reduced-motion. The auto-rotate on the bracelet WebGL stage, the amber halo breathe, and any ambient float all disable when the user has reduced-motion set; this is non-negotiable per PRODUCT.md.",
+      "Do keep transitions short (120-400ms) and ease-out. Use cubic-bezier(0.16, 1, 0.3, 1) for default; cubic-bezier(0.65, 0, 0.35, 1) for color/border state.",
+      "Do keep body line length at 60-65ch."
+    ],
+    "donts": [
+      "Don't use gradient text (background-clip: text over a gradient background). Per PRODUCT.md anti-reference: crypto/Web3 aesthetic.",
+      "Don't use neon glow, electric cyan accents, or dark-with-electric-purple-gradients. Crypto/Web3 trap.",
+      "Don't reach for glassmorphism on cards. The only backdrop-filter blur in the system is the nav bar.",
+      "Don't use rugged-orange + chunky display fonts, mountain silhouettes, or adventure stock photography. PRODUCT.md anti-reference: outdoor-gear-macho.",
+      "Don't use a flat clinical white-blue palette, ICU-style icon strips, or hospital iconography. PRODUCT.md anti-reference: medical-device-sterile.",
+      "Don't use pyramids, papyrus textures, hieroglyphic accents, or pharaonic ornament. Cairo is in the engineering, not in costume. PRODUCT.md anti-reference: Egypt-tourism-cliche.",
+      "Don't use border-left or border-right greater than 1px as a colored accent on cards, list items, callouts, or alerts. The canonical NAJDA pattern for state cues is a full-edge 1px border in the variant color plus a leading 8px status dot or icon (see .toast).",
+      "Don't use #000 or #fff. Use open-ocean-navy or abyssal-black for darks; foam-crest or salt-mist for lights.",
+      "Don't use SOS red, hi-vis yellow, or vital green on marketing pages. They belong to the in-product status surface only.",
+      "Don't use the amber --glow halo on cards, buttons, or icons. It belongs to the bracelet hero stage exclusively.",
+      "Don't use radii >= 8px or pill-shaped buttons. The instrument feel breaks.",
+      "Don't use 'NAJDA Display' outside the logo lockup.",
+      "Don't add scrolljacking, animated counters, blinking elements, or 'ENROLL NOW'-style pressure. PRODUCT.md's Calm under pressure principle reads as a hard prohibition.",
+      "Don't lift cards with drop shadows. Step the background tone or strengthen the border alpha instead. The Flat-By-Default Rule is the depth language."
+    ]
+  }
+}
